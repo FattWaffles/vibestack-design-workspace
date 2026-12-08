@@ -1,7 +1,0 @@
-1:10  error  No effect hooks: shared state lives in the spec-backed Machine (AGENTS.md, "Writing code")        code/effects
-5:3   error  No effect hooks: shared state lives in the spec-backed Machine (AGENTS.md, "Writing code")        code/effects
-6:17  error  No timers: wait with Effect in VibeLang, or let the Machine say when (AGENTS.md, "Writing code")  code/effects
-6:65  error  No timers: wait with Effect in VibeLang, or let the Machine say when (AGENTS.md, "Writing code")  code/effects
-7:16  error  No timers: wait with Effect in VibeLang, or let the Machine say when (AGENTS.md, "Writing code")  code/effects
-10:49  error  Literal color in "#ff0000". Use a token: var(--primary), bg-primary, text-muted-foreground …      design-system/no-literal-colors
-✖ 6 problems (6 errors, 0 warnings)

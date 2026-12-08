@@ -1,0 +1,20 @@
+{
+  "name": "vibestack-design",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "check": "spec check",
+    "gen": "spec gen",
+    "accept": "spec accept",
+    "new": "spec new",
+    "studio": "spec studio --open",
+    "postinstall": "vibestack link"
+  },
+  "devDependencies": {
+    "vibestack": "https://github.com/SlopDotCash/vibestack/releases/download/v0.4.0/vibestack-0.4.0.tgz"
+  }
+}

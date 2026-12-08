@@ -1,0 +1,892 @@
+{
+  "version": 1,
+  "specs": {
+    "spec/agents/index.md": {
+      "@document": [
+        "31d150b4fa02"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Actors, thirteen run phases, and run state": [
+        "dcd521657993",
+        "b36deed3ff4d"
+      ],
+      "Domain / A new agent run starts as a clean draft without touching main": [
+        "7995a49f377c",
+        "1edfbfbe4e32",
+        "16666f7ceb0c"
+      ],
+      "## Story: Orchestrate agent runs through the thirteen-state lifecycle": [
+        "e9322cd58612"
+      ],
+      "Story: Orchestrate agent runs through the thirteen-state lifecycle / A person queues a draft run with explicit dependency and concurrency-slot status": [
+        "38f475f21528",
+        "acfa3e0b17ad",
+        "16666f7ceb0c"
+      ],
+      "Story: Orchestrate agent runs through the thirteen-state lifecycle / Preparing starts only when dependencies are satisfied and a slot is available, allocating an isolated worktree": [
+        "f1848ef92018",
+        "c6850f33526b",
+        "16666f7ceb0c"
+      ],
+      "Story: Orchestrate agent runs through the thirteen-state lifecycle / A running agent can wait for human input or be paused and resumed without losing isolation": [
+        "26085cc47562",
+        "077f0b62783b",
+        "16666f7ceb0c"
+      ],
+      "Story: Orchestrate agent runs through the thirteen-state lifecycle / Completed work is checked by the host before review, or ends as failed or stopped": [
+        "b5d8b5ecccfd",
+        "d626a3860bce",
+        "16666f7ceb0c"
+      ],
+      "Story: Orchestrate agent runs through the thirteen-state lifecycle / The designer can edit the canvas freely even while an agent is actively running": [
+        "2205dfd06b6e",
+        "e9980ae8c4b6",
+        "16666f7ceb0c"
+      ],
+      "## Story: Enforce human-gated acceptance, parallel attempts, and selective merge": [
+        "100a8ceddc85"
+      ],
+      "Story: Enforce human-gated acceptance, parallel attempts, and selective merge / Parallel attempts run on isolated branches without modifying main": [
+        "5c703a541c25",
+        "b225fed29d96",
+        "16666f7ceb0c"
+      ],
+      "Story: Enforce human-gated acceptance, parallel attempts, and selective merge / Only a person can accept a verified run, selectively accept a subset of objects, or reject it": [
+        "50871cb213cd",
+        "574effb94894",
+        "16666f7ceb0c"
+      ],
+      "Story: Enforce human-gated acceptance, parallel attempts, and selective merge / Main advances only through explicit human acceptance and never on rejection": [
+        "2674c694a06c",
+        "0f5532612755",
+        "16666f7ceb0c"
+      ],
+      "Story: Enforce human-gated acceptance, parallel attempts, and selective merge / Active runs remain isolated in worktrees, outputs remain editable, and canvas editing is never blocked": [
+        "468e148333ac",
+        "9f2af247af1c",
+        "16666f7ceb0c"
+      ],
+      "Story: Enforce human-gated acceptance, parallel attempts, and selective merge / Every key lifecycle outcome and concurrent canvas editing state is reachable": [
+        "9191d168d141",
+        "fcea5d5b1767",
+        "16666f7ceb0c"
+      ]
+    },
+    "spec/commands/index.md": {
+      "@document": [
+        "edd2378a5908"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Command registry actors, kinds, outcomes, and store state": [
+        "313f69fdf762",
+        "0e4bb3061c02"
+      ],
+      "Domain / Empty initial command store": [
+        "8e8e4a87c523",
+        "bf35f7aca2e8",
+        "3acd5b51b877"
+      ],
+      "## Story: Execute all mutations through the shared command registry": [
+        "4a5e769a8334"
+      ],
+      "Story: Execute all mutations through the shared command registry / Execute a permitted command on an unlocked target atomically": [
+        "004dd87ce5c5",
+        "755920f822e4",
+        "3acd5b51b877"
+      ],
+      "Story: Execute all mutations through the shared command registry / Refuse locked, denied, invalid, and unknown commands with zero document mutation": [
+        "065d6126e76f",
+        "8b0c91393adc",
+        "3acd5b51b877"
+      ],
+      "Story: Execute all mutations through the shared command registry / Command surface stays unified and rejected commands never mutate state": [
+        "11f8b91d9e9c",
+        "589ec04cefe1",
+        "3acd5b51b877"
+      ],
+      "Story: Execute all mutations through the shared command registry / Both human and agent commands and refusals are reachable": [
+        "0a780e8299a9",
+        "fdf79e9f15b7",
+        "3acd5b51b877"
+      ],
+      "## Story: Undo and redo transactions losslessly": [
+        "8d2c8f82c77c"
+      ],
+      "Story: Undo and redo transactions losslessly / Undo pops the prior snapshot and pushes the current value to redo": [
+        "1277abec2004",
+        "159a1392d31c",
+        "3acd5b51b877"
+      ],
+      "Story: Undo and redo transactions losslessly / Redo pops the undone snapshot and restores it onto undo": [
+        "fe2ef62bdf3d",
+        "bb3bc94081cd",
+        "3acd5b51b877"
+      ],
+      "Story: Undo and redo transactions losslessly / Undo and redo are exact inverses and preserve journal monotonicity": [
+        "053bf09a4d30",
+        "5d2aac4a7cbf",
+        "9dd79f89d463"
+      ],
+      "Story: Undo and redo transactions losslessly / Undo leaving a redoable transaction is reachable": [
+        "689fb6b16ad2",
+        "4c44d3487c0e",
+        "3acd5b51b877"
+      ],
+      "## Story: Guarantee crash-safe autosave and bounded recovery": [
+        "f3ad3eb4bac0"
+      ],
+      "Story: Guarantee crash-safe autosave and bounded recovery / Flush pending transactions and document state to durable autosave storage": [
+        "fb0458dd4ae3",
+        "8d9b62cd8879",
+        "3acd5b51b877"
+      ],
+      "Story: Guarantee crash-safe autosave and bounded recovery / Recover from a crash using the latest durable autosave journal": [
+        "1b8a3212f93d",
+        "145238e2b9a7",
+        "3acd5b51b877"
+      ],
+      "Story: Guarantee crash-safe autosave and bounded recovery / Flushed journal transactions are never lost across normal steps or crash recovery": [
+        "aae74e9604f0",
+        "90ba8e3f8a93",
+        "3acd5b51b877"
+      ],
+      "Story: Guarantee crash-safe autosave and bounded recovery / Crash recovery after an autosave flush is reachable": [
+        "842e5b19ac2c",
+        "6111dc8ff5ed",
+        "3acd5b51b877"
+      ]
+    },
+    "spec/designSystem/index.md": {
+      "@document": [
+        "78a4eb5b74e4"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Dithering algorithms, export classifications, and design system state": [
+        "18513548b549",
+        "55eab280cfd1"
+      ],
+      "Domain / WCAG AA thresholds, dither bounds, and initial state": [
+        "f3b4d7a82493",
+        "7c24d55e7be7",
+        "c2ea7cd258ee"
+      ],
+      "Domain / Simulator parameter samples": [
+        "2bf6a58999e1",
+        "9ac4b317c6f6"
+      ],
+      "## Story: Enforce WCAG AA contrast on design token edits": [
+        "37b549e07475"
+      ],
+      "Story: Enforce WCAG AA contrast on design token edits / Updating a color token enforces WCAG AA and hot-syncs all bound nodes": [
+        "afd4c5e5200b",
+        "c783ab2f28de",
+        "9660e8d6335a"
+      ],
+      "Story: Enforce WCAG AA contrast on design token edits / Design tokens always satisfy WCAG AA contrast and stay synced without rebuild": [
+        "8ea42e45fbb7",
+        "31c4f8d92657",
+        "9660e8d6335a"
+      ],
+      "Story: Enforce WCAG AA contrast on design token edits / Token updates are reachable": [
+        "4240bc5a05c1",
+        "c9cf91e3c529",
+        "c2ea7cd258ee"
+      ],
+      "## Story: Maintain non-destructive appearance stacks and editable expansion": [
+        "be4bf6cfe280"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Adding an appearance item extends the live stack non-destructively": [
+        "7ee2f8cb1f91",
+        "d6d89effeda5",
+        "c2ea7cd258ee"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Applying a dither effect enforces deterministic seeding and bounded bit depth": [
+        "3d103d3abed8",
+        "bbd229fbe6b6",
+        "9660e8d6335a"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Hiding or removing an appearance item keeps stack counts consistent": [
+        "395d7eded445",
+        "817d7373c263",
+        "c2ea7cd258ee"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Expanding appearance bakes the live stack into an editable result and reports unsupported items": [
+        "231b2eb949ce",
+        "66f9b8b8f0e8",
+        "c2ea7cd258ee"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Active dither effects are always seeded and bit-depth bounded": [
+        "514783e20076",
+        "8a8afbde9235",
+        "9660e8d6335a"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Expanded results remain editable and appearance stack counts remain valid": [
+        "c707bddfd6fc",
+        "64ca1b597f22",
+        "c2ea7cd258ee"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Unsupported features are never silently dropped": [
+        "2d2fe46da565",
+        "2365734d5d24",
+        "c2ea7cd258ee"
+      ],
+      "Story: Maintain non-destructive appearance stacks and editable expansion / Dither application and appearance expansion are reachable": [
+        "8e02c4d477e3",
+        "ec3497d996c6",
+        "c2ea7cd258ee"
+      ],
+      "## Story: Declare export kind honestly and resolve prototype notes": [
+        "ed52aee55944"
+      ],
+      "Story: Declare export kind honestly and resolve prototype notes / Running an export declares its exact kind and discloses unsupported items": [
+        "9fc35de860b1",
+        "359280878984",
+        "c2ea7cd258ee"
+      ],
+      "Story: Declare export kind honestly and resolve prototype notes / Pinning and resolving prototype feedback notes gates the prototype check stage": [
+        "ee4b1d3dd64b",
+        "b9f63703c609",
+        "c2ea7cd258ee"
+      ],
+      "Story: Declare export kind honestly and resolve prototype notes / All three export kinds and prototype note pin-and-resolve flow are reachable": [
+        "f1f5c48155cb",
+        "0797adf667f1",
+        "3153fcb745db"
+      ]
+    },
+    "spec/document/index.md": {
+      "@document": [
+        "ace7c3090a2e"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Unified page kinds, node kinds, epistemic marks, and document state": [
+        "84f65f83e985",
+        "804edf9b1937"
+      ],
+      "Domain / Safe lookups and simulator domain values": [
+        "cf6abccfc9f0",
+        "a43bd9d73bc0",
+        "af471a49552e"
+      ],
+      "## Story: Organize folders, pages, and unified objects with persistent IDs": [
+        "39d7fb409abe"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Folders allocate fresh persistent identifiers": [
+        "393177c2272a",
+        "1dde07165158",
+        "af471a49552e"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Pages belong to existing folders and carry a page kind": [
+        "da13e2dba82e",
+        "673d7685e96c",
+        "af471a49552e"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Any non-evidence object kind can be created on any page": [
+        "fdfaea88de07",
+        "b0d421109880",
+        "af471a49552e"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Retiring an object records its identifier without reusing it": [
+        "1af6cfdb5738",
+        "b3bbc2d228c4",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Moving an object to another page keeps its identifier and content hash": [
+        "836a08462fa8",
+        "4a7c17140921",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Copying an object to another page allocates a fresh identifier and keeps it editable": [
+        "d01d944ee1d7",
+        "59605c8a256d",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Persistent identifiers are strictly monotonic and never reused": [
+        "e3a32b4f3410",
+        "58079863b08e",
+        "af471a49552e"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Every page and object conforms to one unified document schema": [
+        "d9512c6bb4f5",
+        "0ec0724a547d",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Organize folders, pages, and unified objects with persistent IDs / Copied objects always remain editable": [
+        "b89cb83b7e06",
+        "b7c7cbaef2a5",
+        "fcf3efbcb2c5"
+      ],
+      "## Story: Capture research evidence with provenance and epistemic marks": [
+        "0b4ac1b8dc7d"
+      ],
+      "Story: Capture research evidence with provenance and epistemic marks / Evidence requires a source citation and epistemic mark; sourceless agent findings are refused": [
+        "cd01b50945db",
+        "96941d7158f6",
+        "af471a49552e"
+      ],
+      "Story: Capture research evidence with provenance and epistemic marks / Every evidence object carries a source citation": [
+        "5d9c64b133c2",
+        "eaaa09178520",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Capture research evidence with provenance and epistemic marks / Every copied object records provenance to an earlier object": [
+        "d7008886d137",
+        "e53a9b43bee6",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Capture research evidence with provenance and epistemic marks / Sourced agent evidence with epistemic marks is reachable": [
+        "3121d29379d5",
+        "d3d303de0696",
+        "fcf3efbcb2c5"
+      ],
+      "## Story: Preserve cross-page continuity on move and copy": [
+        "8a6ebf7ba0ab"
+      ],
+      "Story: Preserve cross-page continuity on move and copy / Moving an object preserves its persistent identifier and content hash": [
+        "06dfbbbdb597",
+        "24de85053b1f",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Preserve cross-page continuity on move and copy / Copying an object allocates a fresh identifier, records provenance, and leaves originals untouched": [
+        "974d180a5cd5",
+        "6736aea56f05",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Preserve cross-page continuity on move and copy / Research objects can be copied onto a design page with provenance and editability intact": [
+        "e24540ab805b",
+        "8fa1a9297bb2",
+        "fcf3efbcb2c5"
+      ],
+      "Story: Preserve cross-page continuity on move and copy / Objects can be moved across pages and retired without reusing identifiers": [
+        "eb290d999565",
+        "9c859190478d",
+        "af471a49552e"
+      ]
+    },
+    "spec/index.md": {
+      "@document": [
+        "ade4d91fdee9"
+      ]
+    },
+    "spec/motion/index.md": {
+      "@document": [
+        "b812bcf835e4"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Canonical animation channel and resolution stages": [
+        "f6d4fd4f3e4d",
+        "754b8e0c65e5"
+      ],
+      "Domain / Sandbox budgets and initial channel state": [
+        "7e491e09e1c3",
+        "ce1e00908ade",
+        "42845c8ef8eb"
+      ],
+      "Domain / Simulator parameter samples": [
+        "c48fe9112744",
+        "7f1cb694a9e6"
+      ],
+      "## Story: Resolve animated properties in fixed five-stage order": [
+        "d00cc1ce5381"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Fixed five-stage resolution order and persisted value": [
+        "d9f0cd16dc05",
+        "9c16ce05a3d5",
+        "42845c8ef8eb"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Editing base value while shadowed stores the value and raises a shadow warning": [
+        "2726f587af01",
+        "34854220fb7b",
+        "c205cc3f5146"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Adding a keyframe preserves any attached driver and expression": [
+        "5bae02589247",
+        "4534285e47bc",
+        "42845c8ef8eb"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Attaching a node graph driver preserves keyframes and expressions": [
+        "465e97012b1d",
+        "8f72066a02ba",
+        "42845c8ef8eb"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Attaching an expression enforces strict sandbox limits": [
+        "10b609986230",
+        "3525853b927e",
+        "caf67d620022"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Interactive preview overrides display without persisting to the document": [
+        "c749f4042d97",
+        "3d216dc42b8c",
+        "42845c8ef8eb"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Attached expressions always satisfy sandbox constraints": [
+        "7ede2b2aa5cc",
+        "1ed0328e52e3",
+        "caf67d620022"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Interactive preview overrides are never persisted to saved document values": [
+        "d24a0263b267",
+        "41b5d6e31e6e",
+        "c205cc3f5146"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Shadow warnings always identify an overriding stage": [
+        "eb4004656d38",
+        "f290918cfb59",
+        "42845c8ef8eb"
+      ],
+      "Story: Resolve animated properties in fixed five-stage order / Every resolution stage and shadow warning is reachable": [
+        "9ea07562d4c1",
+        "256086b89d29",
+        "c205cc3f5146"
+      ],
+      "## Story: Preserve animation sources across paradigm toggles and baking": [
+        "fc257c88c171"
+      ],
+      "Story: Preserve animation sources across paradigm toggles and baking / Toggling a stage switches it off or on without deleting underlying data": [
+        "32a796f29126",
+        "c44ef222aa9a",
+        "42845c8ef8eb"
+      ],
+      "Story: Preserve animation sources across paradigm toggles and baking / Baking samples live sources into keyframes and saves pre-bake state for one-step undo": [
+        "19235dc53a6d",
+        "af42c9f8fd48",
+        "c205cc3f5146"
+      ],
+      "Story: Preserve animation sources across paradigm toggles and baking / Attached drivers and expressions are never silently deleted": [
+        "0c7930cfa90f",
+        "7cdb5a60b5eb",
+        "42845c8ef8eb"
+      ],
+      "Story: Preserve animation sources across paradigm toggles and baking / Stage attachment and pre-bake snapshots remain mutually consistent": [
+        "009af484a997",
+        "7a9e4fdeb67e",
+        "42845c8ef8eb"
+      ],
+      "Story: Preserve animation sources across paradigm toggles and baking / Baking and undoing a bake to restore live sources are both reachable": [
+        "e9a2e232244e",
+        "38b5a0077613",
+        "42845c8ef8eb"
+      ]
+    },
+    "spec/nodes/index.md": {
+      "@document": [
+        "de4161d7a97e"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Socket types, node categories, and graph state": [
+        "05bf6e7bfc75",
+        "73607fa494c0"
+      ],
+      "Domain / Initial empty graph": [
+        "75760d49d17a",
+        "2605bb47be1f",
+        "2550253dca61"
+      ],
+      "Domain / Simulator parameter samples": [
+        "64121e0632ca",
+        "243024e88fb8",
+        "2550253dca61"
+      ],
+      "## Story: Validate typed socket connections and feedback rules": [
+        "e0035edf8e76"
+      ],
+      "Story: Validate typed socket connections and feedback rules / Only implemented functional nodes may be added": [
+        "4f3988900ae1",
+        "56c704210636",
+        "2550253dca61"
+      ],
+      "Story: Validate typed socket connections and feedback rules / Socket connections enforce exact typing, single input, and feedback rules": [
+        "18c26a7e9032",
+        "8c6d3864460b",
+        "2550253dca61"
+      ],
+      "Story: Validate typed socket connections and feedback rules / Decorative or unimplemented nodes never exist in a graph": [
+        "76425db7aa34",
+        "04f47be6f2eb",
+        "2550253dca61"
+      ],
+      "Story: Validate typed socket connections and feedback rules / Every connection is type-safe and obeys the single-input wire rule": [
+        "8141c47d7438",
+        "5d3a4ef0f200",
+        "2550253dca61"
+      ],
+      "Story: Validate typed socket connections and feedback rules / Illegal cycles are never admitted and feedback loops require a PreviousFrame node": [
+        "6fcbe16fea3f",
+        "574fc8571161",
+        "2550253dca61"
+      ],
+      "Story: Validate typed socket connections and feedback rules / Valid connections and PreviousFrame feedback loops are both reachable": [
+        "8b485db0ddea",
+        "8378b09277e9",
+        "2550253dca61"
+      ],
+      "## Story: Evaluate graphs with caching and downstream-only invalidation": [
+        "376b1986ee52"
+      ],
+      "Story: Evaluate graphs with caching and downstream-only invalidation / Evaluating output uses cache when clean and runs strictly dirty nodes otherwise": [
+        "a5de48e17edc",
+        "77981d73e6aa",
+        "2550253dca61"
+      ],
+      "Story: Evaluate graphs with caching and downstream-only invalidation / Changing an input invalidates strictly downstream nodes": [
+        "967da9bc4f4f",
+        "6c4e0b3fb7a4",
+        "2550253dca61"
+      ],
+      "Story: Evaluate graphs with caching and downstream-only invalidation / Muting a node bypasses it cleanly without breaking graph validity": [
+        "d7c3db05ffa9",
+        "aab29b90fe1e",
+        "2550253dca61"
+      ],
+      "Story: Evaluate graphs with caching and downstream-only invalidation / Node counts, dirty counts, and evaluation counts remain non-negative and bounded": [
+        "53a12f40f076",
+        "822c80adfe31",
+        "2550253dca61"
+      ],
+      "Story: Evaluate graphs with caching and downstream-only invalidation / Clean evaluations always run zero nodes and increment cache hits": [
+        "c91b5e95fcc7",
+        "47ffee85a068",
+        "2550253dca61"
+      ],
+      "Story: Evaluate graphs with caching and downstream-only invalidation / Cached zero-eval repeats, downstream-only invalidations, and muting are reachable": [
+        "088d8f45a20d",
+        "54ebefa8707c",
+        "2550253dca61"
+      ]
+    },
+    "spec/permissions/index.md": {
+      "@document": [
+        "1f96d80e2aac"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Twelve permission classes, approval decisions, and classification helpers": [
+        "0af0bd0ed1dc",
+        "8a2be33805cc"
+      ],
+      "Domain / Default project policy allows routine in-scope work freely and gates protected classes": [
+        "b28acf4a158d",
+        "c0796b785504",
+        "e2b152abd4ff"
+      ],
+      "## Story: Configure approval policies across permission classes": [
+        "0a098f79e068"
+      ],
+      "Story: Configure approval policies across permission classes / Only a person can update a policy rule, and protected classes can never run freely": [
+        "2c68b6f468e2",
+        "fdba66e10f0c",
+        "e2b152abd4ff"
+      ],
+      "Story: Configure approval policies across permission classes / Protected classes are never configured for auto-approval": [
+        "430f8583540c",
+        "d2266c98db6d",
+        "e2b152abd4ff"
+      ],
+      "## Story: Run routine in-scope operations freely while gating protected actions": [
+        "256ed87b58c6"
+      ],
+      "Story: Run routine in-scope operations freely while gating protected actions / Action evaluation classifies every operation and logs audit counts": [
+        "b95a9a84ea6f",
+        "d0879d88aadb",
+        "e2b152abd4ff"
+      ],
+      "Story: Run routine in-scope operations freely while gating protected actions / Routine in-scope operations incur zero prompts, and protected actions never bypass approval": [
+        "664ffe21590d",
+        "8128655754ca",
+        "94de9904f0e9"
+      ],
+      "## Story: Prevent agent permission self-expansion and lockfile tampering": [
+        "3936c718c1b2"
+      ],
+      "Story: Prevent agent permission self-expansion and lockfile tampering / Only a person can update the review lockfile, and agent self-escalation attempts are blocked and logged": [
+        "6fd940b79b24",
+        "a2dadc64641e",
+        "e2b152abd4ff"
+      ],
+      "Story: Prevent agent permission self-expansion and lockfile tampering / Policy rules and spec lockfiles are strictly protected from agent mutation": [
+        "a43ae6af5d53",
+        "1d436865e9e6",
+        "e2b152abd4ff"
+      ],
+      "Story: Prevent agent permission self-expansion and lockfile tampering / Routine zero-prompt execution, human-approved protected actions, policy updates, and blocked escalations are reachable": [
+        "df410a2ffa6b",
+        "6a38bf9b1daa",
+        "e2b152abd4ff"
+      ]
+    },
+    "spec/shared/types.md": {
+      "@document": [
+        "bc12b23b294e"
+      ],
+      "## Story: Distinguish human designers from autonomous agents": [
+        "717304c209f9"
+      ],
+      "Story: Distinguish human designers from autonomous agents / Actors are either a human designer or an agent": [
+        "18a3b72f9fa4",
+        "e1371211ec5e"
+      ],
+      "## Story: Enforce honest capability status across every interface control": [
+        "828114e06271"
+      ],
+      "Story: Enforce honest capability status across every interface control / Controls are enabled only for implemented or verified capabilities": [
+        "f726bc90425f",
+        "934a39c4327c"
+      ],
+      "Story: Enforce honest capability status across every interface control / Planned, in-development, and blocked capabilities are never enabled": [
+        "181710a9dee5",
+        "adbd72de5505",
+        "5bd4fbb950f9"
+      ],
+      "## Story: Report verification rule status truthfully": [
+        "2162b94ad235"
+      ],
+      "Story: Report verification rule status truthfully / Only proved rules may be displayed as verified": [
+        "6b4abb600bbb",
+        "96b0f582f5b5"
+      ],
+      "## Story: Share one canonical document across all workspace presets": [
+        "f123b8da00ef"
+      ],
+      "Story: Share one canonical document across all workspace presets / Eleven workspace presets replace disconnected modes": [
+        "2c30123bd959",
+        "a30e61288906"
+      ],
+      "## Story: Distinguish export kinds explicitly": [
+        "46fd892cbf1a"
+      ],
+      "Story: Distinguish export kinds explicitly / Every export carries one of three explicit kinds": [
+        "60fea76a5ab9",
+        "f766017c9e2e"
+      ],
+      "## Story: Order synchronized motion resolution stages strictly": [
+        "7468f7be39d0"
+      ],
+      "Story: Order synchronized motion resolution stages strictly / Five animation stages resolve in fixed ascending precedence": [
+        "175690387091",
+        "567c18b15b9c"
+      ]
+    },
+    "spec/trace/index.md": {
+      "@document": [
+        "5e3d9a7cb1f2"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Trace link relations, drift states, entity records, and rule statuses": [
+        "f2cfe9ade5d5",
+        "3885f89d03db"
+      ],
+      "Domain / Total entity lookups and hash-based link state computation": [
+        "bd8e5334fe53",
+        "0ed6923a8d34",
+        "2b6035f07abf"
+      ],
+      "## Story: Maintain persistent trace links across design, stories, rules, and code": [
+        "4f7b9ece8d93"
+      ],
+      "Story: Maintain persistent trace links across design, stories, rules, and code / A persistent trace link records both endpoints and their live content hashes": [
+        "c481d455559d",
+        "ac9d0cfcfdf9",
+        "9ea291fe37e9"
+      ],
+      "Story: Maintain persistent trace links across design, stories, rules, and code / Moving a linked object across pages preserves hashes and keeps links current": [
+        "9b6e2af21504",
+        "efb4148ae411",
+        "9ea291fe37e9"
+      ],
+      "Story: Maintain persistent trace links across design, stories, rules, and code / Trace links are never silently deleted": [
+        "de3635c15680",
+        "aa022249fa58",
+        "2b6035f07abf"
+      ],
+      "Story: Maintain persistent trace links across design, stories, rules, and code / Tracked endpoints and recorded hashes remain well-formed": [
+        "038012e4f418",
+        "a5c17231a5b5",
+        "9ea291fe37e9"
+      ],
+      "## Story: Detect bidirectional drift without overwriting creative work": [
+        "2c0dfb722708"
+      ],
+      "Story: Detect bidirectional drift without overwriting creative work / Editing a linked design node marks current links stale": [
+        "61ba247b3cea",
+        "6f0af2da69b1",
+        "9ea291fe37e9"
+      ],
+      "Story: Detect bidirectional drift without overwriting creative work / Editing linked code marks current links stale without overwriting creative work": [
+        "c1334319ccda",
+        "76eb5c7db3ef",
+        "9ea291fe37e9"
+      ],
+      "Story: Detect bidirectional drift without overwriting creative work / Deleting a linked endpoint marks links broken instead of removing them": [
+        "5d84987f861b",
+        "b23603b908f0",
+        "9ea291fe37e9"
+      ],
+      "Story: Detect bidirectional drift without overwriting creative work / Human acceptance reconciles stale links when both endpoints exist": [
+        "6f69617f63e9",
+        "a016533e32f5",
+        "9ea291fe37e9"
+      ],
+      "Story: Detect bidirectional drift without overwriting creative work / Any link with a missing endpoint is always broken": [
+        "4be208686c9e",
+        "f29652a68682",
+        "9ea291fe37e9"
+      ],
+      "Story: Detect bidirectional drift without overwriting creative work / Any live link whose endpoint hash differs from its recorded hash is always stale": [
+        "fe1925807a52",
+        "5e1326e37484",
+        "9ea291fe37e9"
+      ],
+      "Story: Detect bidirectional drift without overwriting creative work / Design drift, code drift, broken endpoints, and human reconciliation are all reachable": [
+        "a55bf3429363",
+        "2bd2cb41dd39",
+        "9ea291fe37e9"
+      ],
+      "## Story: Report truthful VibeStack rule statuses and human sign-off": [
+        "e845c028c4e8"
+      ],
+      "Story: Report truthful VibeStack rule statuses and human sign-off / Only proved rules may be labeled verified": [
+        "0b0656a1ebdb",
+        "054953734ec7",
+        "2b6035f07abf"
+      ],
+      "Story: Report truthful VibeStack rule statuses and human sign-off / Updating a rule status records the check result and requires fresh sign-off": [
+        "b1699e73d899",
+        "4a7c16eea0ea",
+        "2b6035f07abf"
+      ],
+      "Story: Report truthful VibeStack rule statuses and human sign-off / Only a person can sign off changed rules, and never while a rule is failing": [
+        "a0b97f8b855a",
+        "7ce4514fe170",
+        "2b6035f07abf"
+      ],
+      "Story: Report truthful VibeStack rule statuses and human sign-off / Proved rules can reach human sign-off": [
+        "924cfe38875e",
+        "d4c805175e94",
+        "06fd96490916"
+      ]
+    },
+    "spec/workspace/index.md": {
+      "@document": [
+        "a4ccd6212394"
+      ],
+      "## Domain": [
+        "e3b0c44298fc"
+      ],
+      "Domain / Workspace types and Fibonacci layout constants": [
+        "87d497f9ceb6",
+        "464b074f62ea"
+      ],
+      "Domain / Default workspace state and layout arithmetic": [
+        "34683b11eef9",
+        "9ecb2da93e49",
+        "111526a49c1d"
+      ],
+      "## Story: Preserve fixed six-column workspace layout": [
+        "fdab1d9930c2"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Collapse and expand the Project Explorer independently": [
+        "88baf7ffe480",
+        "cd166338b5f8",
+        "7530bdf23539"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Collapse and expand the Dedicated Agent Window independently": [
+        "44b12cdf4f0c",
+        "9074d4cc583f",
+        "7530bdf23539"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Toggle the Layers and Property Inspector panels": [
+        "06a3c2903424",
+        "fb5c43434114",
+        "7530bdf23539"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Select bottom dock tabs and collapse the bottom dock": [
+        "f21e4dc30c5d",
+        "de51f8e7e420",
+        "111526a49c1d"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Resize the viewport with strict auto-collapse priority": [
+        "8c7538be5c4b",
+        "3facaae2c24f",
+        "7530bdf23539"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Restore the approved default six-column arrangement": [
+        "db5ea8022a42",
+        "1d87eb4e82e6",
+        "7530bdf23539"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Core layout invariants hold across every workspace state": [
+        "060cad166210",
+        "eca5cf273132",
+        "7530bdf23539"
+      ],
+      "Story: Preserve fixed six-column workspace layout / Explorer collapse and narrow auto-collapse states are reachable": [
+        "0215f5c27f3b",
+        "14d7917cc0fa",
+        "111526a49c1d"
+      ],
+      "## Story: Switch workspace presets without mutating the document": [
+        "7e033c3bfe82"
+      ],
+      "Story: Switch workspace presets without mutating the document / Switching a preset adjusts panels and bottom dock without mutating the document": [
+        "2ef0c00e7390",
+        "83a4253f018d",
+        "7530bdf23539"
+      ],
+      "Story: Switch workspace presets without mutating the document / Switching presets never mutates the underlying document": [
+        "e2a5b3b3857b",
+        "8785ff86f294",
+        "111526a49c1d"
+      ],
+      "Story: Switch workspace presets without mutating the document / Motion Graphics, Development, and Research presets are all reachable": [
+        "3f0fabd106ec",
+        "e56189b5f0ba",
+        "111526a49c1d"
+      ],
+      "## Story: Enforce capability honesty and planned-feature visibility": [
+        "c7d5b64347b1"
+      ],
+      "Story: Enforce capability honesty and planned-feature visibility / Toggle planned-feature visibility without enabling unimplemented controls": [
+        "9c7cbb9a0109",
+        "0a4073d031fb",
+        "111526a49c1d"
+      ],
+      "Story: Enforce capability honesty and planned-feature visibility / Advance or block capabilities without ever silently removing them": [
+        "ff6c5882b541",
+        "c9530902f129",
+        "111526a49c1d"
+      ],
+      "Story: Enforce capability honesty and planned-feature visibility / Only Implemented or Verified capabilities can be invoked as working controls": [
+        "49e8d8eab7f4",
+        "51f93292d881",
+        "3ba64842b4cb"
+      ],
+      "Story: Enforce capability honesty and planned-feature visibility / Capability registry never shrinks and every invoked control is honest": [
+        "1bf7a636a387",
+        "d3f78a5ffa4e",
+        "3ba64842b4cb"
+      ],
+      "Story: Enforce capability honesty and planned-feature visibility / Verified control invocation, blocking, and planned visibility are reachable": [
+        "4865fa00bb15",
+        "d35596bf844e",
+        "111526a49c1d"
+      ]
+    }
+  },
+  "contracts": {},
+  "unproved": {}
+}
