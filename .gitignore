@@ -1,19 +1,30 @@
-.DS_Store
 node_modules/
 dist/
+gen/
+.cache/
+.spec-cache/
+.studio/
+.DS_Store
+
+# vibestack:start
+.worktrees/
 .env
 .env.*
-*.local
-.worktrees/
-.worktrees.json
-
-# Phase 0 experiments: local toolchain and throwaway sandboxes
-experiments/.tools/
-experiments/.sandbox/
-
-# Local only: the local audit describes one machine
-LOCAL_INFRASTRUCTURE_AUDIT.md
-
-# Local only: in-flight notes between sessions on this machine
-SESSION_HANDOFF.md
-_local/
+!.env.example
+/.claude/skills
+/.claude/settings.json
+/.claude/settings.local.json
+/.claude/worktrees/
+/CLAUDE.md
+/.codex/skills
+/.cursor/skills
+/.droid/skills
+/.factory/skills
+/.gemini/skills
+/.grok/skills
+/.grokbot/skills
+/.muse/skills
+/.t3/skills
+/.muse/worktrees/
+/.worktrees.json*
+# vibestack:end
