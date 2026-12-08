@@ -4,6 +4,8 @@ A unified professional creative development environment: Illustrator-class creat
 
 **State on 2026-12-07: the specification is written, Josie's master amendment is folded in, and Phase 0 verification has been run. No product code exists. The Phase 0 findings and decisions 23 to 40 wait for Josie's review. Do not start production implementation before she approves.** Verification spikes and specification drafting listed in `HANDOFF.md` may proceed in parallel.
 
+If a file `SESSION_HANDOFF.md` exists in this folder, read it before anything else: it holds work that was in flight when the last session on this machine stopped. It is local and never committed.
+
 ## Read first
 
 One order of authority. A lower file never overrides a higher one.
