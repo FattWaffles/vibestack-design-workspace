@@ -1,0 +1,19 @@
+✓ node       v26.14.0 (<project>/experiments/.tools/node-v26.14.0-darwin-arm64/bin/node)
+✓ version    v0.4.0 (latest)
+✓ pnpm       10.24.0 (<home>/Library/pnpm/.tools/pnpm/10.24.0/bin/pnpm)
+✓ dafny      4.11.0 (<home>/.cache/vibestack/dafny/4.11/dafny)
+✓ z3         4.12.1 (<home>/.cache/vibestack/dafny/4.11/z3/bin/z3-4.12.1)
+✓ quint      CLI and Rust evaluator ready (<project>/experiments/.sandbox/vs-probe/node_modules/.pnpm/vibestack@https+++github.com+lalalune+vibestack+releases+download+v0.4.0+vibestack-0.4._f0f0c8b19c347cc8bdce2ae94ae4bf55/node_modules/vibestack/node_modules/.bin/quint)
+✓ chromium   <home>/Library/Caches/ms-playwright/chromium-1254/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+✓ stack      no dependency replaces a part of the stack
+✓ lint       code/* and no-console are errors in the 54 source files of the workspace packages
+✓ skills     all 10 agent skill links present
+✓ manifest   v0.4.0: 8 managed files clean
+! alchemy    CLI ready (<project>/experiments/.sandbox/vs-probe/node_modules/.bin/alchemy); local `alchemy dev` works offline — run `alchemy profile edit --add Cloudflare` or set CLOUDFLARE_API_TOKEN for live deploys
+✓ worktrees  none stale
+! worktree hook not installed: run `pnpm exec vibestack link`
+✓ tool guard Claude Code passes each tool call through it
+doctor exit=0
+start 2026-12-08T01:41:52Z
+check exit=0
+end 2026-12-08T01:43:02Z

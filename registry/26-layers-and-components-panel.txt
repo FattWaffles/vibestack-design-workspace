@@ -1,0 +1,29 @@
+section: 26. Layers and components panel
+source: Amendment section 6
+class: interface
+phase: 1
+depends: workspace.column.layers
+accept: On the layers fixture (5,000 objects) the panel shows the item for the active page and selection, and every change made in the panel is a registered, undoable command.
+verify: Interaction test.
+intro: The panel sits immediately after the creative toolbar and is independent of the project explorer.
+---
+layers.layerHierarchy | Layer hierarchy | d=shell.panel.layers | a=The tree equals the page's object tree in order, and 5,000 rows scroll at 60 frames a second
+layers.nestedGroups | Nested groups | a=Groups nest to any depth and each expands and collapses
+layers.frames | Frames | d=ui.frames | a=Frames show as containers with their children under them
+layers.components | Components | p=5 | d=ui.components
+layers.componentInstances | Component instances | p=5 | d=ui.components
+layers.componentVariants | Component variants | p=5 | d=component.createVariant
+layers.componentProperties | Component properties | p=5 | d=ui.componentProperties
+layers.componentLibraries | Component libraries | p=5 | d=ui.components | n=Shared libraries across projects are `ui.sharedLibraries`, Phase 12
+layers.assets | Assets | p=5 | d=shell.panel.assets
+layers.designTokens | Design tokens | p=2 | d=color.tokens | a=Lists the project's tokens from the token file with their current values
+layers.variables | Variables | p=5 | d=ui.variables
+layers.styles | Styles | p=5 | d=style.graphic
+layers.media | Media | p=10
+layers.savedSelections | Saved selections | p=3 | d=select.saved
+layers.visibility | Visibility | d=object.hide | a=The eye control runs the hide or reveal command for that row
+layers.locking | Locking | d=object.lock | a=The lock control runs the lock or unlock command for that row
+layers.layerSearch | Layer search | a=Typing filters rows by name within 100 ms on the fixture
+layers.dragReorder | Drag-and-drop reordering | a=Dragging a row moves the object in one undoable command, and the object keeps its id
+layers.agentAlternatives | Agent-generated alternatives | p=6 | d=agent.alternatives
+layers.reflectsPageAndSelection | The panel reflects the active page and the selection | a=Selecting on the canvas highlights the row, and selecting a row selects on the canvas, within one frame

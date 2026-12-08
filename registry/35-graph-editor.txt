@@ -1,0 +1,16 @@
+section: 35. Graph editor
+source: Amendment section 11, graph editor
+class: interface
+phase: 13
+depends: key.bezierInterpolation
+accept: The graph shows the channel's own keyframes and easing, and every edit made in it is the same registered command the timeline and inspector use.
+verify: Interaction test, and a unit test that the edit changed the channel data as stated.
+---
+grapheditor.valueGraphs | Value graphs
+grapheditor.speedGraphs | Speed graphs
+grapheditor.editableBezierHandles | Editable Bézier handles
+grapheditor.velocityControls | Velocity controls
+grapheditor.influenceControls | Influence controls
+grapheditor.springCurves | Spring curves
+grapheditor.multiplePropertyComparison | Multiple property comparison
+grapheditor.graphNavigation | Graph navigation

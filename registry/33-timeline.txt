@@ -1,0 +1,35 @@
+section: 33. Timeline
+source: Amendment section 11, timeline
+class: product
+phase: 13
+depends: composition.create
+accept: The layer feature is stored on the composition's layers in the document, edits through registered commands, undoes exactly, and gives the reference result when the composition is sampled headless.
+verify: Unit test of composition sampling, and an interaction test in the timeline panel.
+intro: The timeline is dockable beneath the central canvas.
+---
+timeline.multipleLayers | Multiple layers
+timeline.layerOrdering | Layer ordering
+timeline.layerTrimming | Layer trimming
+timeline.layerSplitting | Layer splitting
+timeline.layerDuplication | Layer duplication
+timeline.layerSequencing | Layer sequencing
+timeline.layerMarkers | Layer markers
+timeline.parenting | Parenting
+timeline.nullObjects | Null objects
+timeline.adjustmentLayers | Adjustment layers | p=15
+timeline.shapeLayers | Shape layers
+timeline.textLayers | Text layers
+timeline.imageLayers | Image layers
+timeline.videoLayers | Video layers | p=16
+timeline.audioLayers | Audio layers | p=16
+timeline.solidLayers | Solid layers
+timeline.cameraLayers | Camera layers | p=17 | c=future
+timeline.lightLayers | Light layers | p=17 | c=future
+timeline.trackMattes | Track mattes | p=15
+timeline.guideLayers | Guide layers
+timeline.layerLocking | Layer locking
+timeline.soloVisibility | Solo and visibility
+timeline.timeStretching | Time stretching | a=A layer's stretch scales the time of its source exactly on the fixture (shown as a probe in Phase 0)
+timeline.timeRemapping | Time remapping | p=15
+timeline.nestedTimelines | Nested timelines | d=comp.nestedCompositions
+timeline.dockableUnderCanvas | The timeline docks beneath the central canvas | c=interface | d=workspace.bottom.timeline | a=The timeline is a tab of the bottom area under the canvas, and floats or moves like any panel

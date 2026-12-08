@@ -1,0 +1,22 @@
+section: 36. Shape animation
+source: Amendment section 11, shape animation
+class: product
+phase: 15
+depends: key.allCompatibleProperties
+accept: The operator is a non-destructive item on the shape, its parameters can be keyframed, and each frame matches the reference geometry or image of the fixture.
+verify: Unit test of the geometry per frame, and a reference image test.
+---
+shapeanim.trimPaths | Trim paths | n=CanvasKit provides path trimming (demonstrated in the Phase 0 probe)
+shapeanim.repeaters | Repeaters
+shapeanim.mergePaths | Merge paths
+shapeanim.offsetPaths | Offset paths
+shapeanim.roundCorners | Round corners
+shapeanim.puckerBloat | Pucker and bloat
+shapeanim.twist | Twist
+shapeanim.wigglePaths | Wiggle paths
+shapeanim.wiggleTransforms | Wiggle transforms
+shapeanim.zigzag | Zigzag
+shapeanim.pathMorphing | Path morphing | n=CanvasKit interpolates paths of the same structure (demonstrated in the Phase 0 probe); paths of different structure need the product's own matching
+shapeanim.animatedStrokeWidths | Animated stroke widths
+shapeanim.animatedDashPatterns | Animated dash patterns | n=CanvasKit provides dashing (demonstrated in the Phase 0 probe)
+shapeanim.animatedGradients | Animated gradients

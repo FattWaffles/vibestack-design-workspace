@@ -1,0 +1,14 @@
+start 2026-12-08T01:38:54Z
+Scope: all 5 workspace projects
+Progress: resolved 1, reused 0, downloaded 0, added 0
+ ERR_PNPM_NO_MATCHING_VERSION  No matching version found for vibestack@0.4.0 while fetching it from https://registry.npmjs.org/
+
+This error happened while installing a direct dependency of <project>/experiments/.sandbox/vs-probe
+
+The latest release of vibestack is "0.1.2".
+
+If you need the full list of all 24 published versions run "$ pnpm view vibestack versions".
+Error: pnpm install --no-frozen-lockfile exited with status 1.
+pnpm dlx  create-vibestack vs-probe --no-dev --vibestack-version 0.4.0 <   1.34s user 0.57s system 40% cpu 4.705 total
+exit=1
+end 2026-12-08T01:38:58Z

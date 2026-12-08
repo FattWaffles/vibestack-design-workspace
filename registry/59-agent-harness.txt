@@ -1,0 +1,35 @@
+section: 59. Agent harness
+source: Amendment section 23; decision 31
+class: architectural
+phase: 6
+depends: agent.orchestration
+accept: Shown with a real driver on the reference story or the reference design task: the host provides the capability whichever driver is in use, and the driver can be replaced without changing the host's interface.
+verify: End-to-end journey with a real driver, and contract tests of the driver interface against a recorded event stream.
+intro: A thin host owned by the product, with a driver interface over a child process that streams events. No whole framework is adopted. `AGENT_HARNESS_AUDIT.md` holds the evidence.
+---
+harness.lifecycle | Agent lifecycle management | p=2 | a=A run moves through Draft, Queued, Preparing, Running, Checking and ReadyForReview, and ends Accepted, PartlyAccepted, Rejected, Stopped or Failed; every change of state is recorded
+harness.autonomousExecution | Autonomous execution | p=2 | a=After assignment a run reaches ReadyForReview on the reference story with no prompt to the person (one probe run in Phase 0 took 346 seconds)
+harness.taskDelegation | Task delegation
+harness.taskDependencies | Task dependencies
+harness.modelRouting | Model routing
+harness.modelStacking | Model stacking | l=Not tested in Phase 0
+harness.providerAdapters | Provider adapters | n=The driver interface arrives in Phase 2 with one driver; a second provider proves it in Phase 6. Codex was not installed in Phase 0
+harness.contextManagement | Context management | p=2 | a=The prompt holds exactly the assigned story, the design reference and the run's limits, and is stored with the run
+harness.persistentProjectMemory | Persistent project memory
+harness.scopedMemory | Scoped memory
+harness.toolRegistration | Tool registration
+harness.mcpIntegration | MCP integration | l=Which protocol revisions each driver accepts is unverified (audit)
+harness.skillsPlugins | Skills and plugins
+harness.permissions | Permissions | p=2 | a=The host sets allowed and denied tools per run; denied calls are counted and shown (10 were denied in the Phase 0 probe run)
+harness.executionBudgets | Execution budgets | p=2 | a=A time budget and a cost budget each stop the run when reached
+harness.tokenMonitoring | Token monitoring | p=2 | a=Token totals per run are read from the driver's result event
+harness.costMonitoring | Cost monitoring | p=2 | a=Cost per run is read from the driver's result event and summed across runs | l=Cost across different vendors is the host's own sum; no driver provides it (audit)
+harness.checkpointing | Checkpointing | l=Not tested in Phase 0
+harness.cancellation | Cancellation | p=2 | a=Stop ends the driver's process within 5 seconds and keeps the worktree
+harness.resumption | Resumption | l=Not tested in Phase 0
+harness.errorRecovery | Error recovery
+harness.evaluation | Evaluation
+harness.verification | Verification | p=2 | d=build.check | a=After the agent stops, the host runs the check itself and shows that result, not the agent's own claim
+harness.executionLogs | Execution logs | p=2 | a=The full event stream of every run is stored and can be replayed
+harness.visualOutputComparison | Visual output comparison | d=fidelity.report
+harness.subsystemReuse | Individual subsystems are reused without adopting a whole framework | p=2 | a=The host depends on a driver's command line and on the Model Context Protocol only through its own interfaces

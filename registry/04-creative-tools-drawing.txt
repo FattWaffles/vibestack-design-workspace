@@ -1,0 +1,28 @@
+section: 4. Creative tools: drawing
+source: section B, Drawing
+class: product
+depends: cmd.registry, shell.canvas
+accept: The tool creates or edits a path whose anchors and handles match the pointer input on the drawing fixture within 0.01 units, as one undoable transaction.
+verify: Unit test of the tool's commands and an interaction test.
+---
+tool.pen | Pen | p=1 | a=Clicks make corner anchors, drags make smooth anchors with the dragged handles; clicking the first anchor closes the path
+tool.curvature | Curvature | p=3
+tool.pencil | Pencil | p=3
+tool.brush | Brush | p=4
+tool.blobBrush | Blob brush | p=4
+tool.anchorEdit | Anchor-point editing | p=3
+tool.smooth | Smooth | p=3
+tool.join | Join | p=3
+tool.pathEraser | Path eraser | p=3
+tool.shaper | Shaper | p=11
+tool.line | Line | p=1 | a=Dragging creates the shape with the dragged bounds within 0.01 units; Shift constrains proportions or angle
+tool.arc | Arc | p=3
+tool.spiral | Spiral | p=3
+tool.rectangle | Rectangle | p=1 | a=Dragging creates the shape with the dragged bounds within 0.01 units; Shift constrains proportions or angle
+tool.roundedRectangle | Rounded rectangle | p=1 | a=Dragging creates the shape with the dragged bounds within 0.01 units; Shift constrains proportions or angle
+tool.ellipse | Ellipse | p=1 | a=Dragging creates the shape with the dragged bounds within 0.01 units; Shift constrains proportions or angle
+tool.polygon | Polygon | p=3
+tool.star | Star | p=3
+tool.flare | Flare | p=11
+tool.rectGrid | Rectangular grid | p=3
+tool.polarGrid | Polar grid | p=3

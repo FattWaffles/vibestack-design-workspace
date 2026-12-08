@@ -1,0 +1,25 @@
+section: 57. Product independence and modules
+source: Amendment section 21; decisions 1, 30 and 31
+class: architectural
+phase: 2
+depends: cmd.registry
+accept: The module is used only through its published interface; a second implementation or a stub passes the same contract tests; no other module imports its internals, checked by a dependency rule in the build.
+verify: Contract test, and a build rule on imports.
+---
+module.documentManagement | Independently replaceable module: Document management | p=1 | a=The document package is used only through its interface; the in-memory store and the file store pass the same contract tests
+module.rendering | Independently replaceable module: Rendering | p=1 | a=The renderer is used only through its interface; the CPU reference path and the GPU path pass the same contract tests
+module.geometry | Independently replaceable module: Geometry | p=3
+module.motion | Independently replaceable module: Motion | p=13
+module.nodeEvaluation | Independently replaceable module: Node evaluation | p=14
+module.mediaProcessing | Independently replaceable module: Media processing | p=16
+module.commandExecution | Independently replaceable module: Command execution | p=1 | a=Commands run through one dispatcher; the interface, the headless command line and agent tools pass the same contract tests
+module.agentOrchestration | Independently replaceable module: Agent orchestration | a=The host talks to a driver only through the driver interface; a stub driver that replays a recorded event stream passes the same contract tests as the real one
+module.research | Independently replaceable module: Research | p=9
+module.versioning | Independently replaceable module: Versioning | a=Checkpoints, branches and restore go through one interface; a stub store passes the same contract tests as the git store
+module.vibestackIntegration | Independently replaceable module: VibeStack integration | a=Only the adapter package names VibeStack; a stub adapter passes the same contract tests, so the product builds and tests with VibeStack absent
+vs.separateProduct | Built as a separate product with VibeStack as a modular dependency | p=1 | a=The product starts and every creative capability works with VibeStack absent; only the build and specification steps need it
+vs.pinnedRelease | VibeStack pinned to release 0.4.0, subject to Phase 0 verification | d=vs.setup | a=The adapter names one release by tarball address and refuses to run against another | n=Release 0.4.0 ran locally on 2026-12-07 (probe). The scaffolder's version flag looks on npm and fails, so the pin is the tarball address
+vs.versionedAdapter | VibeStack integration isolated behind a versioned adapter | d=vs.setup | a=No package other than the adapter names VibeStack; the adapter carries a version and contract tests for the pinned release
+vs.ownOrchestration | The product provides or integrates the orchestration layer; VibeStack provides specification and verification | d=agent.orchestration | a=A run starts, is watched and is stopped by the product's host with VibeStack Studio not running | n=Demonstrated as a probe on 2026-12-07
+vs.studioNotEmbedded | VibeStack Studio is not embedded | a=No frame or request of the product points at Studio
+vs.reuseFormats | Compatible VibeStack formats, infrastructure and patterns are reused | d=vs.setup | a=Stories, rules, tokens, the component catalog and prototype notes are read and written in VibeStack's own formats

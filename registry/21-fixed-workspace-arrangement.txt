@@ -1,0 +1,30 @@
+section: 21. Fixed workspace arrangement
+source: Amendment sections 1 and 2; decision 23
+class: interface
+phase: 1
+depends: none
+accept: Measured in the running shell at 1440 by 900 and at 1920 by 1080: the element is where its row says, and the saved layout restores it after restart.
+verify: Interaction test that reads element positions, as the Phase 0 layout probe did.
+intro: The six columns, the top bars and the bottom area were built as empty panels in the Phase 0 layout probe (`experiments/phase0/results/layout-probe.json`). That is a probe, not the product shell.
+---
+workspace.order | Default panel order, left to right: project explorer, creative toolbar, layers and components panel, canvas, property inspector, agent window | a=The six left edges are in this order at 1440 by 900 and wider
+workspace.column.explorer | Retractable project explorer as the outermost left panel | a=Its left edge is at 0, and it collapses to a rail without moving out of first position
+workspace.column.toolbar | Illustrator-style creative toolbar immediately after the project explorer | d=shell.toolRail | a=The rail's left edge equals the explorer's right edge, open or collapsed
+workspace.column.layers | Figma-style layers, components and assets panel immediately after the creative toolbar | d=shell.panel.layers | a=Its left edge equals the tool rail's right edge in the default layout
+workspace.column.canvas | Central infinite canvas between the layers panel and the inspector | d=shell.canvas | a=The canvas fills the space between the two panels and takes all space freed by a collapsed panel
+workspace.column.inspector | Figma-style property inspector immediately right of the canvas | d=shell.inspector.geometry | a=Its left edge equals the canvas's right edge in the default layout
+workspace.column.agents | Dedicated agent management window on the far right, after the property inspector | a=Its right edge is the window's right edge in the default layout
+workspace.top | Illustrator-inspired traditional application menu and contextual toolbar in the top application area | d=shell.controlBar | a=Menu bar at the top edge, contextual toolbar directly under it, both the full window width
+workspace.bottom | Bottom application area under the canvas, as a dock group with tabs | a=A tab group sits under the canvas only, between the layers panel and the inspector, and resizes in height
+workspace.bottom.timeline | After Effects-inspired timeline and graph editor in the bottom area | p=13 | d=workspace.bottom
+workspace.bottom.nodes | Access to Blender-inspired node editing from the bottom area | p=14 | d=workspace.bottom
+workspace.bottom.versions | Version history in the bottom area | p=6 | d=workspace.bottom, shell.drawer.history
+workspace.bottom.technical | Technical tools in the bottom area: run output and check results | p=2 | d=workspace.bottom, shell.drawer.terminal | a=The run's output and the check stages show in bottom tabs while the canvas stays visible
+workspace.panels.independent | Every major panel resizes, collapses and docks independently | d=shell.panels.resize, shell.panels.dock, shell.panels.collapse | a=Changing one panel's size or state changes no other panel's state, only the canvas or the neighbour that gives the space
+workspace.panels.float | Every major panel can be detached to float inside the window | d=shell.panels.dock | a=A panel floats above the layout, can be moved and resized, and docks back; shown for one panel in the Phase 0 probe
+workspace.panels.ownWindow | Every major panel can be detached into its own window, including on a second monitor | p=12 | d=workspace.panels.float | l=Unverified: the Phase 0 browser pane has no popup windows. Needs a test in an ordinary browser and in the desktop shell
+workspace.simultaneous | The canvas, property inspector, timeline and agent window can be displayed at the same time | a=All four are visible with nonzero area at 1440 by 900
+workspace.oneApplication | No capability requires switching to a separate application | c=product | a=Every Implemented capability is reachable inside the one window
+workspace.enginesAdapt | External engines and libraries adapt to this workspace; none dictates its interface | c=architectural | a=No library's own menus, toolbars or panels are shown: every visible control is the product's
+workspace.withoutAI | The application works as professional creative software without requiring AI | c=product | a=With no agent driver installed and the network off, every Implemented creative command passes its tests
+workspace.defaultByWidth | Default panel sizes, and which panels start collapsed, follow the window width | a=At every window width from 1280 px up, the default layout leaves the canvas at least the width Josie approves | l=A proposal that waits for Josie: with all six open at 233 px panels the canvas is 453 px wide at 1440, 741 at 1728 and 933 at 1920 (measured)

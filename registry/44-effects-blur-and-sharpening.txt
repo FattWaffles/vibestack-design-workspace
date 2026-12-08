@@ -1,0 +1,12 @@
+section: 44. Effects: blur and sharpening
+source: Amendment section 15, blur and sharpening
+class: product
+phase: 15
+depends: effect.system
+accept: The effect is a non-destructive stack item with editable, animatable parameters; on its fixture every frame matches the CPU reference image within tolerance, and the GPU path matches the CPU path within the looser stated tolerance.
+verify: Reference image test per frame; repeat render hash test.
+---
+effect.blur.directionalBlur | Blur and sharpening: directional blur
+effect.blur.lensBlur | Blur and sharpening: lens blur
+effect.blur.boxBlur | Blur and sharpening: box blur
+effect.blur.unsharpMasking | Blur and sharpening: unsharp masking | d=effect.raster.sharpen

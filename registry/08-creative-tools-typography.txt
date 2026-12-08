@@ -1,0 +1,21 @@
+section: 8. Creative tools: typography
+source: section B, Typography
+class: product
+depends: type.point
+accept: Text stays editable; line breaks, glyph positions and metrics match the shaping fixture for the test fonts within 0.01 units.
+verify: Unit test against shaping fixtures and a reference image test.
+---
+type.point | Point text | p=1 | a=Clicking creates editable text; family, size, weight and alignment apply; the text is still editable after save and load | n=With family, size, weight and alignment
+type.area | Area text | p=8
+type.vertical | Vertical text | p=8
+type.onPath | Text on a path | p=8 | l=Needs glyph positions from the shaping engine; outlines of the result need a font library
+type.glyphs | Individual glyph manipulation | p=8
+type.variableFonts | Variable fonts | p=8
+type.openType | OpenType features | p=8
+type.kerning | Kerning | p=8
+type.tracking | Tracking | p=8
+type.leading | Leading | p=8
+type.ligatures | Ligatures | p=8
+type.wrap | Text wrapping | p=8
+type.threading | Text threading | p=8
+text.createOutlines | Conversion to outlines | p=8 | l=CanvasKit 0.42 gives glyph ids and bounds but no glyph outlines (demonstrated): needs a font library | n=Example command in the brief

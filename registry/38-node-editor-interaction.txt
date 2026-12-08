@@ -1,0 +1,38 @@
+section: 38. Node editor interaction
+source: Amendment section 12, interaction; decision 28
+class: interface
+phase: 14
+depends: nodeengine.realEvaluation
+accept: The interaction works on a 500 node fixture graph, and every change to the graph is a registered, undoable command.
+verify: Interaction test.
+limits: xyflow (MIT) is the candidate for the editor interface only; it has no evaluation engine (audit). Not verified with large graphs
+---
+nodeeditor.bottomAccess | The node editor opens from the bottom workspace area | d=workspace.bottom.nodes
+nodeeditor.detachable | The node editor is independently detachable | d=workspace.panels.float
+nodeeditor.directManipulation | Click, drag, connect and configure nodes through dropdowns and editable controls
+nodeeditor.infiniteNodeCanvas | Infinite node canvas
+nodeeditor.draggableNodes | Draggable nodes
+nodeeditor.typedSockets | Typed sockets
+nodeeditor.dragConnectEdges | Drag-to-connect edges
+nodeeditor.searchableAddNodeMenus | Searchable Add Node menus
+nodeeditor.contextualDropdowns | Contextual dropdowns
+nodeeditor.inlineParameters | Inline parameters
+nodeeditor.colorPickers | Color pickers
+nodeeditor.numericFields | Numeric fields
+nodeeditor.sliders | Sliders
+nodeeditor.livePreviews | Live previews
+nodeeditor.nodeDuplication | Node duplication
+nodeeditor.nodeGrouping | Node grouping
+nodeeditor.nestedSubgraphs | Nested subgraphs
+nodeeditor.reusableNodeGroups | Reusable node groups
+nodeeditor.nodeLibraries | Node libraries
+nodeeditor.presets | Presets
+nodeeditor.frames | Frames
+nodeeditor.comments | Comments
+nodeeditor.rerouting | Rerouting
+nodeeditor.muting | Muting
+nodeeditor.bypassing | Bypassing
+nodeeditor.graphValidation | Graph validation | d=nodeengine.validation
+nodeeditor.errorVisualization | Error visualization
+nodeeditor.dependencyTracking | Dependency tracking | d=nodeengine.dependencyTracking
+nodeeditor.undoRedo | Undo and redo | d=doc.undoRedo

@@ -6,3 +6,14 @@ dist/
 *.local
 .worktrees/
 .worktrees.json
+
+# Phase 0 experiments: local toolchain and throwaway sandboxes
+experiments/.tools/
+experiments/.sandbox/
+
+# Local only: the local audit describes one machine
+LOCAL_INFRASTRUCTURE_AUDIT.md
+
+# Local only: in-flight notes between sessions on this machine
+SESSION_HANDOFF.md
+_local/

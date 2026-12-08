@@ -1,0 +1,25 @@
+section: 14. Color management
+source: section F
+class: product
+depends: color.space.rgb
+accept: Conversions match the reference values of the color fixture within a Delta E of 1 (2000 formula), and values round trip through save and load unchanged.
+verify: Unit test against reference values.
+---
+color.space.rgb | RGB | p=1 | a=A value entered in this notation stores the same color, and reading it back gives the entered value within rounding
+color.space.hsl | HSL | p=1 | a=A value entered in this notation stores the same color, and reading it back gives the entered value within rounding
+color.space.hsv | HSV | p=1 | a=A value entered in this notation stores the same color, and reading it back gives the entered value within rounding
+color.space.hex | HEX | p=1 | a=A value entered in this notation stores the same color, and reading it back gives the entered value within rounding
+color.space.cmyk | CMYK | p=10 | l=CanvasKit has no CMYK (demonstrated): needs a color management library
+color.space.lab | Lab | p=10
+color.space.perceptual | Perceptual color spaces (OKLCH, OKLab) | p=2 | a=OKLCH values convert to sRGB within a Delta E of 1 of the reference values | n=VibeStack tokens are oklch
+color.swatches.global | Global swatches | p=5
+color.libraries | Color libraries | p=10
+color.tokens | Design tokens for color | p=2 | a=A color bound to a token shows the token's value and follows it when the token changes | n=Through VibeStack tokens.json
+color.semantic | Semantic colors | p=5
+color.harmonies | Color harmonies | p=10
+color.recolor | Recolor artwork | p=10
+color.extractPalette | Palette extraction | p=10
+color.spot | Spot color architecture | p=10 | n=Schema field reserved from Phase 1
+color.icc | ICC color-profile architecture | p=10 | l=CanvasKit has no ICC profile support (demonstrated): needs a color management library | n=Schema field reserved from Phase 1
+color.preview.print | Print preview mode | p=10 | l=Depends on CMYK and ICC support, which CanvasKit lacks (demonstrated)
+color.preview.screen | Screen preview mode | p=10

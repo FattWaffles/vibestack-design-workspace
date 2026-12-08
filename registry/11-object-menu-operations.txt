@@ -1,0 +1,52 @@
+section: 11. Object menu operations
+source: section C. Every row is a command family in the registry
+class: product
+depends: cmd.registry
+accept: Each command validates its parameters, changes only the selected objects, returns editable geometry or objects, lists the identifiers it affected, and undoes exactly.
+verify: Unit test, undo round trip property test, and the same test headless.
+---
+object.transform | Transform: move, rotate, reflect, scale and shear by number, transform again, transform each | p=3 | n=Move, scale, rotate in Phase 1
+object.arrange | Arrange and stacking order: bring to front, bring forward, send backward, send to back | p=1 | a=Each of the four commands gives the stated order among siblings; undo restores the order
+object.align | Align | p=1 | a=The chosen edges or centres of the selection agree within 0.001 units after the command
+object.distribute | Distribute | p=3
+object.group | Group | p=1 | a=Group keeps world positions and stacking order; ungroup restores the earlier tree exactly
+object.ungroup | Ungroup | p=1 | a=Group keeps world positions and stacking order; ungroup restores the earlier tree exactly
+object.lock | Lock | p=1 | a=A locked object cannot be selected or changed by pointer tools; a command on it is refused with a reason
+object.unlock | Unlock | p=1 | a=A locked object cannot be selected or changed by pointer tools; a command on it is refused with a reason
+object.hide | Hide | p=1 | a=A hidden object is neither drawn nor hit; reveal restores it
+object.reveal | Reveal | p=1 | a=A hidden object is neither drawn nor hit; reveal restores it
+object.expand | Expand | p=4
+appearance.expand | Expand appearance: procedural appearances become editable geometry or raster data | p=4 | a=Every supported procedural appearance item becomes editable vector geometry, or raster data where the item is raster by nature; the expanded result renders within tolerance of the live one; unsupported items are named, not dropped | n=Example command in the brief. Hard requirement
+object.flattenTransparency | Flatten transparency | p=10 | l=Depends on print color support, which CanvasKit lacks (demonstrated)
+object.rasterize | Rasterize | p=4
+path.outlineStroke | Outline stroke | p=3 | alias=1 | n=Same command as section 6
+path.offset | Offset path | p=3 | alias=1 | n=Same command as section 6
+path.join | Join paths | p=3 | alias=1 | n=Same command as section 6
+path.average | Average paths | p=3
+path.simplify | Simplify paths | p=3 | alias=1 | l=See `path.simplify` | n=Same command as section 6
+path.addAnchors | Add anchor points | p=3
+path.removeAnchors | Remove anchor points | p=3
+path.convertAnchors | Convert anchor points | p=3
+path.reverse | Reverse path direction | p=3
+shape.booleanUnion | Unite | p=3 | a=Returns editable paths: on the boolean corpus fewer than 1 sample point in 10,000 disagrees with the set definition of the operation, and curves stay curves | n=Example command in the brief
+shape.booleanSubtract | Subtract | p=3 | a=Returns editable paths: on the boolean corpus fewer than 1 sample point in 10,000 disagrees with the set definition of the operation, and curves stay curves
+shape.booleanIntersect | Intersect | p=3 | a=Returns editable paths: on the boolean corpus fewer than 1 sample point in 10,000 disagrees with the set definition of the operation, and curves stay curves
+shape.booleanExclude | Exclude | p=3 | a=Returns editable paths: on the boolean corpus fewer than 1 sample point in 10,000 disagrees with the set definition of the operation, and curves stay curves
+pathfinder.divide | Divide | p=3
+pathfinder.trim | Trim | p=3
+pathfinder.merge | Merge | p=3
+pathfinder.crop | Crop | p=3
+pathfinder.outline | Outline | p=3
+blend.make | Blend objects | p=4
+blend.expand | Expand blends | p=4
+object.envelopeDistort | Envelope distortion | p=11
+mask.clipping | Clipping masks | p=4 | n=Frames clip their content from Phase 1
+mask.opacity | Opacity masks | p=4
+path.compound | Compound paths: make and release | p=3 | alias=1 | n=Same command as section 6
+image.trace | Image tracing | p=11
+gradient.createMesh | Gradient mesh creation | p=4 | n=Example command in the brief
+pattern.create | Pattern creation | p=4
+repeat.radial | Radial repetition | p=7
+repeat.grid | Grid repetition | p=7
+repeat.mirror | Mirrored repetition | p=7
+object.alongPath | Objects distributed along paths | p=7

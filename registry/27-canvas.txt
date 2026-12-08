@@ -1,0 +1,29 @@
+section: 27. Canvas
+source: Amendment section 7
+class: interface
+phase: 1
+depends: workspace.column.canvas
+accept: The item works on the canvas fixture at zoom levels from 1 percent to 6,400 percent and writes to the document only through registered commands.
+verify: Interaction test, and a frame time benchmark on the reference machine where the row gives a time.
+---
+canvas.infiniteCanvas | Infinite canvas | d=shell.canvas | a=There are no fixed bounds: objects at coordinates of 1,000,000 units draw and hit test correctly
+canvas.artboards | Artboards | d=ui.frames | a=Top-level frames act as artboards that can be named, moved and resized
+canvas.frames | Frames | d=ui.frames | a=Frames draw with clipping and nest
+canvas.multipleCompositions | Multiple compositions | p=13
+canvas.directManipulation | Direct manipulation | a=Objects move, resize and rotate by their handles with feedback on every frame
+canvas.panZoom | Pan and zoom | d=tool.hand, tool.zoom | a=Pan by drag and scroll, zoom about the pointer; panning a cached 10,000 object page costs under 1 ms a frame on the reference machine (measured under 0.1 ms in Phase 0)
+canvas.rulers | Rulers | p=3 | d=view.rulers
+canvas.guides | Guides | p=3 | d=view.guides
+canvas.snapping | Snapping | p=3 | d=view.snapping
+canvas.layoutGrids | Layout grids | p=5 | d=ui.grids
+canvas.alignmentGuides | Alignment guides | p=3 | d=view.smartGuides
+canvas.pixelPreview | Pixel preview | p=3
+canvas.outlinePreview | Outline preview | p=3
+canvas.motionPreview | Motion preview | p=13
+canvas.applicationPreview | Application preview | p=2 | d=preview.app | a=The run's application shows beside or inside its frame; the dev preview embedded in the canvas panel in the Phase 0 probe | l=The deployed application sends X-Frame-Options DENY, so only the development preview embeds (demonstrated)
+canvas.researchObjects | Research objects | p=2 | d=research.stickyNotes | a=Sticky notes and connectors draw and edit in place on any page
+canvas.visualComparisons | Visual comparisons | p=6 | d=version.visualDiff
+canvas.branchComparisons | Branch comparisons | p=6 | d=version.branches
+canvas.objectAnnotations | Object annotations | p=9
+canvas.agentActivityOverlays | Agent activity overlays | p=6 | d=agent.trace
+canvas.editWhileAgentsRun | The canvas stays editable while agents perform isolated background tasks | p=2 | c=product | d=agent.isolation | a=During a run, document commands keep a 99th percentile dispatch time under 1 ms and frames under 25 ms on the reference machine (Phase 0 measured 0.42 ms and 25.1 ms in probes)

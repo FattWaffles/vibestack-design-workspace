@@ -1,0 +1,47 @@
+section: 29. Agent window
+source: Amendment section 9; decision 23
+class: interface
+phase: 2
+depends: workspace.column.agents
+accept: The item is shown or done in the agent window for a real run on the reference story, from the driver's own events, and the canvas stays usable meanwhile.
+verify: End-to-end journey with a recorded driver event stream, and an interaction test.
+intro: The agent window is a dock panel on the far right, after the inspector. It is not only a bottom drawer or a modal. It shows execution state and results, not only conversation.
+---
+agentwin.collapse | Independent collapse and expansion | p=1 | a=The window collapses to a rail and back without changing any other panel's state
+agentwin.adjustableWidth | Adjustable width | p=1 | a=Dragging its edge resizes it between 233 and 610 px
+agentwin.detachment | Detachment | p=1 | d=workspace.panels.float | a=The window floats inside the application window and docks back
+agentwin.secondMonitor | Second-monitor placement | p=12 | d=workspace.panels.ownWindow | l=Unverified: popout windows could not be tested in Phase 0
+agentwin.persistentLayout | Persistent layout preferences | p=1 | a=Its width, dock position and collapsed state are the same after restart
+agentwin.agentConversations | Individual agent conversations | a=Each run has its own thread showing the agent's messages as they stream
+agentwin.teamConversations | Team conversations | p=6
+agentwin.agentCreation | Agent creation | p=6
+agentwin.agentConfiguration | Agent configuration | p=6
+agentwin.modelSelection | Model selection | p=6
+agentwin.providerSelection | Provider selection | p=6
+agentwin.modelStacking | Model stacking | p=6
+agentwin.taskAssignment | Task assignment | d=agent.assign.frame | a=The selection and a story are assigned from the window, which creates a run in the Draft state
+agentwin.taskQueues | Task queues | p=6 | d=agent.orchestration
+agentwin.agentStates | Active and idle agent states | a=Each agent's state shows within 1 second of a change
+agentwin.parallelExecution | Parallel execution | p=6 | d=agent.parallel
+agentwin.executionProgress | Execution progress | a=The run's stage and elapsed time update at least once a second
+agentwin.toolActivity | Tool activity | a=Each tool call is listed with its tool name and target as it happens
+agentwin.contextInspection | Context inspection | p=6
+agentwin.permissionConfiguration | Permission configuration | p=6 | d=perm.policies
+agentwin.tokenCostMonitoring | Token and cost monitoring | a=Tokens and cost per run are shown as the driver reports them
+agentwin.errorReporting | Error reporting | a=A failed run shows the driver's error text and its end state
+agentwin.cancellation | Cancellation | d=agent.orchestration | a=Stop ends the agent's process within 5 seconds and keeps the worktree for inspection
+agentwin.pauseResume | Pause and resume | p=6 | l=Not tested in Phase 0
+agentwin.checkpointRecovery | Checkpoint recovery | p=6 | l=Not tested in Phase 0
+agentwin.branchManagement | Branch management | p=6 | d=version.branches
+agentwin.versionComparison | Version comparison | p=6 | d=version.visualDiff
+agentwin.selectiveAcceptance | Selective acceptance | p=6 | d=version.selectiveAccept
+agentwin.rejection | Rejection | d=agent.reject | a=One action rejects the run and leaves main unchanged
+agentwin.merging | Merging | d=agent.accept | a=Merging happens only on a person's action in the window
+agentwin.dockable | Independently dockable panel, not exclusively a bottom drawer or modal | p=1 | a=Docked at the far right by default, and can be moved to another dock position
+agentwin.assign.layers | Assign agents to selected layers | p=6 | d=agent.assign.object
+agentwin.assign.pages | Assign agents to pages | p=6 | d=agent.assign.frame
+agentwin.assign.compositions | Assign agents to compositions | p=13 | d=composition.create
+agentwin.assign.nodeGraphs | Assign agents to node graphs | p=14 | d=nodeengine.realEvaluation
+agentwin.assign.specifications | Assign agents to specifications | d=agent.assign.story | a=A story can be assigned from the window without a frame
+agentwin.assign.projects | Assign agents to entire projects | p=6 | d=agent.assign.application
+agentwin.executionState | The panel exposes execution state and meaningful results, not merely conversational responses | a=At any moment the window shows the run's state, its current step, the files changed and the host's own check result

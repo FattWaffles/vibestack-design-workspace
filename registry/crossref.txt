@@ -1,0 +1,186 @@
+# group | item as the amendment writes it | identifiers that carry it
+Amendment section 5, application menus | File | shell.menu.file
+Amendment section 5, application menus | Edit | shell.menu.edit
+Amendment section 5, application menus | Object | shell.menu.object
+Amendment section 5, application menus | Type | shell.menu.type
+Amendment section 5, application menus | Select | shell.menu.select
+Amendment section 5, application menus | Composition | menu.composition
+Amendment section 5, application menus | Layer | menu.layer
+Amendment section 5, application menus | Effect | shell.menu.effect
+Amendment section 5, application menus | Animation | menu.animation
+Amendment section 5, application menus | View | shell.menu.view
+Amendment section 5, application menus | Window | shell.menu.window
+Amendment section 5, application menus | Agents | shell.menu.agents
+Amendment section 5, application menus | Help | shell.menu.help
+Amendment section 5, application menus | Customizable keyboard shortcuts | shell.shortcuts
+Amendment section 5, creative toolbar | Selection and direct selection | tool.select, tool.directSelect
+Amendment section 5, creative toolbar | Group selection | tool.groupSelect
+Amendment section 5, creative toolbar | Magic wand and lasso | tool.magicWand, tool.lasso
+Amendment section 5, creative toolbar | Pen and curvature tools | tool.pen, tool.curvature
+Amendment section 5, creative toolbar | Anchor-point editing | tool.anchorEdit
+Amendment section 5, creative toolbar | Pencil and smooth tools | tool.pencil, tool.smooth
+Amendment section 5, creative toolbar | Paintbrush and blob brush | tool.brush, tool.blobBrush
+Amendment section 5, creative toolbar | Shape creation | tool.rectangle, tool.roundedRectangle, tool.ellipse, tool.polygon, tool.star
+Amendment section 5, creative toolbar | Shape builder | tool.shapeBuilder
+Amendment section 5, creative toolbar | Line and arc tools | tool.line, tool.arc
+Amendment section 5, creative toolbar | Spiral tools | tool.spiral
+Amendment section 5, creative toolbar | Grid tools | tool.rectGrid, tool.polarGrid
+Amendment section 5, creative toolbar | Typography | type.point
+Amendment section 5, creative toolbar | Area type | type.area
+Amendment section 5, creative toolbar | Type on a path | type.onPath
+Amendment section 5, creative toolbar | Eyedropper | tool.eyedropper
+Amendment section 5, creative toolbar | Gradient editing | tool.gradient
+Amendment section 5, creative toolbar | Mesh editing | tool.gradientMesh
+Amendment section 5, creative toolbar | Width tools | tool.width
+Amendment section 5, creative toolbar | Rotation and reflection | tool.rotate, tool.reflect
+Amendment section 5, creative toolbar | Scaling and shearing | tool.scale, tool.shear
+Amendment section 5, creative toolbar | Free transformation | tool.freeTransform
+Amendment section 5, creative toolbar | Perspective transformation | tool.perspectiveTransform
+Amendment section 5, creative toolbar | Warp and distortion | tool.warp, tool.twirl, tool.pucker, tool.bloat, tool.scallop, tool.crystallize, tool.wrinkle
+Amendment section 5, creative toolbar | Scissors | tool.scissors
+Amendment section 5, creative toolbar | Knife | tool.knife
+Amendment section 5, creative toolbar | Eraser | tool.eraser
+Amendment section 5, creative toolbar | Artboards | tool.artboard, artboard.manage
+Amendment section 5, creative toolbar | Hand and zoom | tool.hand, tool.zoom
+Amendment section 5, creative toolbar | Research objects | tool.researchObjects
+Amendment section 5, creative toolbar | Animation tools | tool.animation
+Amendment section 5, object and path operations | Outline stroke | path.outlineStroke
+Amendment section 5, object and path operations | Offset path | path.offset
+Amendment section 5, object and path operations | Simplify path | path.simplify
+Amendment section 5, object and path operations | Join and average | path.join, path.average
+Amendment section 5, object and path operations | Reverse path direction | path.reverse
+Amendment section 5, object and path operations | Expand | object.expand
+Amendment section 5, object and path operations | Expand appearance | appearance.expand
+Amendment section 5, object and path operations | Compound paths | path.compound
+Amendment section 5, object and path operations | Clipping masks | mask.clipping
+Amendment section 5, object and path operations | Opacity masks | mask.opacity
+Amendment section 5, object and path operations | Boolean operations | shape.boolean, shape.booleanUnion, shape.booleanSubtract, shape.booleanIntersect, shape.booleanExclude
+Amendment section 5, object and path operations | Pathfinder-style operations | pathfinder.divide, pathfinder.trim, pathfinder.merge, pathfinder.crop, pathfinder.outline
+Amendment section 5, object and path operations | Blend operations | blend.make, blend.expand
+Amendment section 5, object and path operations | Repetition | repeat.radial, repeat.grid, repeat.mirror
+Amendment section 5, object and path operations | Pattern creation | pattern.create
+Amendment section 5, object and path operations | Envelope distortion | object.envelopeDistort
+Amendment section 5, object and path operations | Live shape modification | shape.liveEdit
+Amendment section 5, object and path operations | Alignment | object.align
+Amendment section 5, object and path operations | Distribution | object.distribute
+Amendment section 5, object and path operations | Grouping and isolation | object.group, object.ungroup, object.isolationMode
+Amendment section 5, object and path operations | Text outlining | text.createOutlines
+Amendment section 5, appearance | Multiple fills | appearance.multipleFills
+Amendment section 5, appearance | Multiple strokes | appearance.multipleStrokes
+Amendment section 5, appearance | Non-destructive appearance stacks | appearance.stack.object, appearance.stack.group, appearance.stack.fill, appearance.stack.stroke
+Amendment section 5, appearance | Gradient fills and strokes | paint.gradient, gradient.onStroke
+Amendment section 5, appearance | Gradient meshes | gradient.mesh, gradient.createMesh
+Amendment section 5, appearance | Patterns | paint.pattern, pattern.use
+Amendment section 5, appearance | Textures | paint.texture
+Amendment section 5, appearance | Blend modes | appearance.blendModes
+Amendment section 5, appearance | Transparency | appearance.opacity
+Amendment section 5, appearance | Variable-width strokes | stroke.variableWidth
+Amendment section 5, appearance | Dashed strokes | stroke.dashes
+Amendment section 5, appearance | Brushes | brush.custom, tool.brush
+Amendment section 5, appearance | Graphic styles | style.graphic
+Amendment section 5, appearance | Reusable appearance presets | appearance.presets, style.graphic.reuse
+Amendment section 5, appearance | RGB and CMYK workflows where technically feasible | color.workflow.rgbCmyk, color.space.rgb, color.space.cmyk
+Amendment section 5, appearance | Color profiles | color.icc
+Amendment section 5, appearance | Swatches and palettes | color.swatches.global, color.palettes
+Amendment section 5, dithering | Ordered dithering | effect.dither.ordered
+Amendment section 5, dithering | Bayer matrices | effect.dither.bayerMatrices, effect.dither.bayer
+Amendment section 5, dithering | Floyd-Steinberg | effect.dither.floydSteinberg
+Amendment section 5, dithering | Atkinson | effect.dither.atkinson
+Amendment section 5, dithering | Random dithering | effect.dither.random
+Amendment section 5, dithering | Blue-noise dithering | effect.dither.blueNoise
+Amendment section 5, dithering | Adjustable palettes | effect.dither.palette.mono, effect.dither.palette.multi, effect.dither.palette.custom
+Amendment section 5, dithering | Bit depth | effect.dither.bitDepth
+Amendment section 5, dithering | Scale | effect.dither.patternScale, effect.dither.pixelSize
+Amendment section 5, dithering | Intensity | effect.dither.intensity
+Amendment section 5, dithering | Seed | effect.dither.seed
+Amendment section 5, dithering | Live preview | effect.dither.livePreview
+Amendment section 9, assignment targets | Selected objects | agent.assign.object
+Amendment section 9, assignment targets | Frames | agent.assign.frame
+Amendment section 9, assignment targets | Components | agent.assign.component
+Amendment section 9 | Agent outputs must remain editable | agent.editableResults
+Amendment section 15, blur and sharpening | Gaussian blur | effect.raster.gaussianBlur
+Amendment section 15, blur and sharpening | Radial blur | effect.raster.radialBlur
+Amendment section 15, blur and sharpening | Motion blur | effect.raster.motionBlur
+Amendment section 15, blur and sharpening | Sharpening | effect.raster.sharpen
+Amendment section 15, distortion | Displacement maps | effect.raster.displacement
+Amendment section 15, stylization | Glow | effect.raster.innerGlow, effect.raster.outerGlow
+Amendment section 15, stylization | Shadows | effect.raster.dropShadow
+Amendment section 15, stylization | Posterization | effect.raster.posterize
+Amendment section 15, stylization | Threshold | effect.raster.threshold
+Amendment section 15, stylization | Halftone | effect.raster.halftone
+Amendment section 15, stylization | Pixelation | effect.raster.pixelate
+Amendment section 15, stylization | Chromatic aberration | effect.raster.chromaticAberration
+Amendment section 15, stylization | Glitch | effect.raster.glitch
+Amendment section 15, stylization | Film grain | effect.raster.grain
+Amendment section 15, stylization | Dithering | effect.dither.apply, effect.dither.update
+Amendment section 15, stylization | Textures | effect.raster.textureOverlay
+Amendment section 15, procedural generation | Seeded randomness | effect.reproducible
+Amendment section 15, keying and masking | Mask tracking | track.maskTracking
+Amendment section 15, keying and masking | Rotoscoping architecture | track.rotoscoping
+Amendment section 15, temporal effects | Time remapping | timeline.timeRemapping
+Amendment section 17 | Cameras | three.camera
+Amendment section 17 | Lights | three.lighting
+Amendment section 17 | Extrusion | three.extrude
+Amendment section 17 | Beveling | three.bevel
+Amendment section 17 | Revolving | three.revolve
+Amendment section 17 | Inflation | three.inflate
+Amendment section 17 | Materials | three.materials
+Amendment section 17 | Texture mapping | three.textureMapping
+Amendment section 19, formats to evaluate | SVG | io.svg.export, io.svg.import
+Amendment section 19, formats to evaluate | PDF | io.pdf.export, io.pdf.import
+Amendment section 19, formats to evaluate | PNG | io.png
+Amendment section 19, formats to evaluate | JPEG | io.jpeg
+Amendment section 19, formats to evaluate | WebP | io.webp
+Amendment section 19, formats to evaluate | TIFF | io.tiff
+Amendment section 19, formats to evaluate | React components | io.react
+Amendment section 19, formats to evaluate | Native project files | io.native
+Amendment section 19, interoperability | AI | io.eval.ai
+Amendment section 19, interoperability | PSD | io.eval.psd
+Amendment section 19, interoperability | Figma | io.eval.figma
+Amendment section 20 | Research | mode.research
+Amendment section 20 | Prototyping | mode.prototype
+Amendment section 20 | Motion graphics | mode.motion
+Amendment section 20 | Development | mode.build
+Amendment section 20 | Testing | mode.test
+Amendment section 20 | All presets operate on the same underlying project architecture | page.presetsKeepFormat, mode.sharedModel
+Amendment section 22, example commands | page.create | page.create
+Amendment section 22, example commands | page.moveObject | page.moveObject
+Amendment section 22, example commands | path.outlineStroke | path.outlineStroke
+Amendment section 22, example commands | path.offset | path.offset
+Amendment section 22, example commands | path.simplify | path.simplify
+Amendment section 22, example commands | shape.booleanUnion | shape.booleanUnion
+Amendment section 22, example commands | text.createOutlines | text.createOutlines
+Amendment section 22, example commands | effect.dither.apply | effect.dither.apply
+Amendment section 22, example commands | appearance.expand | appearance.expand
+Amendment section 22, example commands | component.createVariant | component.createVariant
+Amendment section 22, example commands | layout.applyAutoLayout | layout.applyAutoLayout
+Amendment section 22, example commands | research.linkEvidence | research.linkEvidence
+Amendment section 22, example commands | composition.create | composition.create
+Amendment section 22, example commands | layer.precompose | layer.precompose
+Amendment section 22, example commands | animation.addKeyframe | animation.addKeyframe
+Amendment section 22, example commands | animation.setInterpolation | animation.setInterpolation
+Amendment section 22, example commands | animation.applyExpression | animation.applyExpression
+Amendment section 22, example commands | graph.createNode | graph.createNode
+Amendment section 22, example commands | graph.connectSockets | graph.connectSockets
+Amendment section 22, example commands | graph.evaluate | graph.evaluate
+Amendment section 22, example commands | render.queueComposition | render.queueComposition
+Amendment section 22, example commands | agent.createBranch | agent.createBranch
+Amendment section 23, required orchestration capabilities | Parallel execution | agent.parallel
+Amendment section 23, required orchestration capabilities | Isolated worktrees | agent.isolation
+Amendment section 23, required orchestration capabilities | Human-controlled merging | agent.accept
+Amendment section 23 | Agents work independently while the user continues designing | canvas.editWhileAgentsRun
+Amendment section 23 | Agents use the shared command registry to modify creative objects | cmd.surface.agentTools, cmd.noHiddenEditing
+Amendment section 23 | Users are not required to approve every routine operation | perm.routineNoPrompts
+Amendment section 25, architecture for future collaboration | Persistent identifiers | doc.ids.object, doc.ids.layer, doc.ids.component
+Amendment section 25, architecture for future collaboration | Transactions | doc.transactions
+Amendment section 25, architecture for future collaboration | Conflict detection | version.conflicts
+Amendment section 25, architecture for future collaboration | Object-level history | version.objectHistory
+Amendment section 25, storage and history | Undo and redo | doc.undoRedo
+Amendment section 25, storage and history | Object-level history | version.objectHistory
+Amendment section 25, storage and history | Named snapshots | version.snapshots
+Amendment section 25, storage and history | Visual diffs | version.visualDiff
+Amendment section 25, storage and history | Branches | version.branches
+Amendment section 25, storage and history | Agent-generated alternatives | agent.alternatives, layers.agentAlternatives
+Amendment section 25, storage and history | Selective acceptance | version.selectiveAccept
+Amendment section 25, storage and history | Reproducible procedural effects | effect.reproducible
+Amendment section 25, persistent relationships | Designs | trace.designToCode, doc.model

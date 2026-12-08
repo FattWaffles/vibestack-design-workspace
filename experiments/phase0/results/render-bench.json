@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-08T01:53:07.298Z",
+ "machine": "Apple M3 Pro, 18 GB",
+ "node": "v26.14.0",
+ "renderer": "CanvasKit 0.42 full build, CPU raster surface, 2048 by 2048, single thread",
+ "memory": {
+  "processRssAfterInitMB": 106,
+  "initAddedMB": 33,
+  "wasmHeapMB": 184,
+  "processRssAtEndMB": 315
+ },
+ "scenes": {
+  "1000 filled and stroked curved shapes": {
+   "fullFrameMs": 125.09,
+   "replayRecordedPictureMs": 118.14,
+   "zoomedInFrameWithBoundsCullingMs": 45.19,
+   "thousandPointerHitTestsMs": 4.33
+  },
+  "10000 filled and stroked curved shapes": {
+   "fullFrameMs": 702.92,
+   "replayRecordedPictureMs": 725.5,
+   "zoomedInFrameWithBoundsCullingMs": 131.98,
+   "thousandPointerHitTestsMs": 55.33
+  },
+  "50000 filled and stroked curved shapes": {
+   "fullFrameMs": 2279.1,
+   "replayRecordedPictureMs": 2772.37,
+   "zoomedInFrameWithBoundsCullingMs": 205,
+   "thousandPointerHitTestsMs": 251.11
+  }
+ },
+ "booleans": {
+  "union of two 500 point shapes, ms": 3.04,
+  "difference of two 500 point shapes, ms": 3.15,
+  "outline a 500 point stroke, ms": 0.16,
+  "result segments of the union": 2581
+ },
+ "gaussian blur, sigma 24, 1600 square, ms": 159.96,
+ "read back 2048 square pixels, ms": 1.8
+}

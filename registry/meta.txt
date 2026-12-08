@@ -1,0 +1,24 @@
+# Dates, phase names and the change log for FEATURE_REGISTRY.md. Phase names follow ROADMAP.md.
+date: 2026-12-07
+baseline: 412
+phase 0: Verification
+phase 1: Workspace foundation
+phase 2: End-to-end proof of concept
+phase 3: Geometry and vector editing
+phase 4: Appearance
+phase 5: Interface design: components, layout, design systems, responsive behaviour
+phase 6: Agents and visual version control
+phase 7: Effects and dithering
+phase 8: Typography
+phase 9: Research, prototype and test workspaces
+phase 10: Color, import and export, interoperability
+phase 11: Advanced creative tools, charts, procedural graphics
+phase 12: Desktop shell, deployment, shared libraries
+phase 13: Motion foundation: compositions, timeline, keyframes, graph editor
+phase 14: Node editor, expressions, synchronized motion editing
+phase 15: Motion effects, compositing, shape animation, type animation
+phase 16: Media: audio, video, render queue, video export
+phase 17: Tracking, 2.5D, 3D and materials
+phase 18: Collaboration
+log: 2026-12-07 | First registry written from the two briefs: 412 capabilities, all Planned.
+log: 2026-12-07 | Master amendment folded in. All 412 first capabilities kept with their identifiers and text. Sections 21 to 62 added. The registry is now generated from `registry/` by `tools/build_registry.py` (decision 37). Every row gained class, dependencies, acceptance, verification and limits. Three first rows changed phase with the motion work: `mode.motion` and `motion.timeline` from 9 to 13, `motion.export` from 9 to 16. Notes on first rows were amended where decisions 23 and 24 moved the agent window and turned modes into workspace presets; no capability text changed. Phase 0 limits recorded. No status changed: Phase 0 built probes, not product code.

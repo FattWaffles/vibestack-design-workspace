@@ -1,0 +1,24 @@
+section: 17. Document and version architecture
+source: section I, and the canonical data model of the first brief
+class: architectural
+depends: doc.model
+accept: A test on the document fixture shows that identifiers never change on move or save, that the operation leaves a valid document, and that history can restore any earlier state.
+verify: Property test and unit test.
+---
+doc.model | Canonical data model connecting visual elements, components, user stories, specifications, generated code and versions | p=1 | a=One schema holds pages, nodes, animation channels and links; the document fixture validates, saves and reloads to an equal document | n=Schema in Phase 1, live links in Phase 2
+doc.ids.object | Persistent identifier for every object | p=1 | a=An id never changes on move, reparenting, save or load; a duplicate gets a new id and records its origin
+doc.ids.layer | Persistent identifier for every layer | p=1 | a=An id never changes on move, reparenting, save or load; a duplicate gets a new id and records its origin
+doc.ids.component | Persistent identifier for every component | p=1 | a=An id never changes on move, reparenting, save or load; a duplicate gets a new id and records its origin
+doc.ids.story | Persistent identifier for every user story | p=2 | a=The id maps to its story heading, rule or file and survives a rename made through the product
+doc.ids.specification | Persistent identifier for every specification | p=2 | a=The id maps to its story heading, rule or file and survives a rename made through the product
+doc.ids.artifact | Persistent identifier for every implementation artifact | p=2 | a=The id maps to its story heading, rule or file and survives a rename made through the product
+doc.undoRedo | Undo and redo | p=1 | a=Undo after any command restores the exact earlier document, shown by a random session of at least 300 commands
+doc.transactions | Transaction-based editing | p=1 | a=A command that fails part way leaves the document unchanged
+version.snapshots | Named snapshots | p=2 | a=A named snapshot is a git commit; restoring it gives the same document bytes
+version.branches | Branches | p=2 | a=Run branches are listed and can be opened read only | n=Run branches in Phase 2, designer branches in Phase 6
+version.visualDiff | Visual diffs | p=6
+version.objectHistory | Object-level change history | p=6
+version.selectiveAccept | Selective acceptance of agent changes | p=6
+version.conflicts | Conflict detection | p=6
+trace.designToCode | Design-to-code traceability | p=2 | a=After a run, the frame links to its story and to the code file and line that carries its id; an edit on either side marks the link stale
+vcs.git | Git integration | p=2 | a=The project is a git repository; checkpoints are commits; the product never pushes on its own

@@ -1,0 +1,27 @@
+section: 61. Agent permissions and autonomy
+source: Amendment section 24; decision 32
+class: architectural
+phase: 2
+depends: harness.permissions
+accept: A test tries the action as an agent: inside the run's approved scope it proceeds with no prompt; outside it, it is refused and waits for a person's explicit action.
+verify: Unit test of the policy, and an end-to-end journey with a real driver that attempts each refused action.
+---
+perm.class.autonomousResearch | Distinct permission class: autonomous research | p=9
+perm.class.creativeExperimentation | Distinct permission class: autonomous creative experimentation | p=6
+perm.class.implementation | Distinct permission class: autonomous implementation | a=An implementation run edits files only inside its worktree and runs only its allowed commands, with no prompt
+perm.class.testing | Distinct permission class: autonomous testing | a=A testing run may run checks and tests and write test files, and cannot change rules or delete tests
+perm.class.draftSpecChanges | Distinct permission class: draft specification changes | a=An agent may write new stories and rules as drafts; they stay review items until a person accepts them
+perm.class.approvedRequirements | Distinct permission class: changes to approved behavioral requirements | a=A change to a rule a person has accepted is refused for an agent unless the assignment names that rule, and always waits for sign-off
+perm.class.sharedDesignSystems | Distinct permission class: changes to shared design systems | p=6
+perm.class.destructiveOperations | Distinct permission class: destructive operations | a=Deleting objects outside the assignment's scope, deleting files outside the worktree and rewriting history are refused for an agent
+perm.class.externalActions | Distinct permission class: external actions | p=6
+perm.class.deployment | Distinct permission class: deployment | p=12
+perm.class.mergingMain | Distinct permission class: merging into main | a=An agent cannot merge, commit to main or push: the git commands are denied and only a person's action merges (the denials held in the Phase 0 probe run)
+perm.routineNoPrompts | Routine operations within an approved scope run without repeated approval interruptions | a=A run inside its approved scope finishes the reference story with zero approval prompts (zero in the Phase 0 probe run)
+perm.approval.requirements | Human approval for material changes to approved requirements | d=spec.signOff | a=Changed rules stay failing review items until a person accepts them (shown in the Phase 0 probe run with sign-off on)
+perm.approval.destructive | Human approval for destructive operations | a=A destructive command from an agent returns a refusal that names the approval it needs
+perm.approval.merge | Human approval for merging into main | d=agent.accept | a=Main changes only through the accept action of a person
+perm.approval.external | Human approval for unauthorized external actions | p=6 | a=Network requests, messages and publishing are denied unless the assignment's policy names the target
+perm.policies | Configurable approval policies | p=6 | a=A policy is data: it maps each permission class to run freely, ask or refuse, per project, and a person edits it
+perm.noSelfExpansion | An agent cannot expand its own permissions | a=An agent call that tries to change settings, policies or its own allowed tools is refused, for every driver; settings files an agent can write are not trusted for permissions | l=Suspected gap from the harness audit: a driver may run an edited check script under an allow rule. To be tested before Phase 2 ends
+perm.reversibleAttributable | Agent-generated changes are reversible and attributable | d=agent.reversible, agent.trace | a=Every agent change names its run, and reverting the run restores the earlier state

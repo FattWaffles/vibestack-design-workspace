@@ -1,0 +1,23 @@
+section: 45. Effects: color correction
+source: Amendment section 15, color correction
+class: product
+phase: 15
+depends: effect.system
+accept: The effect is a non-destructive stack item with editable, animatable parameters; on the color fixture its output matches the reference values within a Delta E of 1.
+verify: Unit test against reference values, and a reference image test.
+---
+effect.color.levels | Color correction: levels
+effect.color.curves | Color correction: curves
+effect.color.exposure | Color correction: exposure
+effect.color.brightness | Color correction: brightness
+effect.color.contrast | Color correction: contrast
+effect.color.hue | Color correction: hue
+effect.color.saturation | Color correction: saturation
+effect.color.colorBalance | Color correction: color balance
+effect.color.tint | Color correction: tint
+effect.color.tritone | Color correction: tritone
+effect.color.vibrance | Color correction: vibrance
+effect.color.selectiveColor | Color correction: selective color
+effect.color.luts | Color correction: LUTs
+effect.color.colorGrading | Color correction: color grading
+effect.color.channelMixing | Color correction: channel mixing

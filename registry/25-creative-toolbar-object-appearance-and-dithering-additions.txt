@@ -1,0 +1,24 @@
+section: 25. Creative toolbar, object, appearance and dithering additions
+source: Amendment section 5
+class: product
+phase: 3
+depends: cmd.registry
+accept: The rule of the first registry section that holds the related capability named in Depends on: editable results, exact undo, and agreement with the reference fixtures.
+verify: Unit test, property test or reference image test, as the related section states.
+intro: Most of section 5 of the amendment repeats the first registry. The table at the end of this file maps every item of its four lists to the rows that carry it. The rows here are the items that are new.
+---
+tool.researchObjects | Research objects in the creative toolbar: sticky note, connector, section | p=2 | d=shell.toolRail, research.stickyNotes | a=Choosing the tool and clicking a page creates a sticky note or a connector through a registered command, on any page
+tool.animation | Animation tools in the creative toolbar | p=13 | d=shell.toolRail, animation.addKeyframe
+tool.artboard | Artboards tool | d=artboard.manage, tool.artboardSelect
+shape.liveEdit | Live shape modification: corner radius, side count and angles stay editable after drawing | d=tool.rectangle
+object.isolationMode | Isolation of a group or component for editing | d=object.group
+paint.texture | Textures as paint | p=4 | d=paint.pattern
+appearance.presets | Reusable appearance presets | p=4 | d=style.graphic.reuse
+appearance.freeValues | Artistic freedom: any paint or value may be free; design tokens are never forced on creative work | p=4 | d=paint.fill | a=Every paint and numeric property accepts a free value with no token bound, on any page | l=A value that reaches generated application code must be a token, because VibeStack's lint refuses literal colors (demonstrated). The designer's artwork is not limited by it
+color.palettes | Palettes | p=5 | d=color.swatches.global
+color.workflow.rgbCmyk | RGB and CMYK workflows where technically feasible | p=10 | d=color.space.cmyk, color.icc | l=CanvasKit has sRGB, Display P3 and Adobe RGB only, no CMYK and no ICC (demonstrated). CMYK needs a color management library and stays a preview and export concern
+effect.dither.ordered | Ordered dithering with a selectable threshold matrix | p=7 | d=effect.dither.apply | a=Output holds only palette colors; mean brightness of a grey ramp stays within 2 percent of the source for two colors; two renders give the same hash (met by the Phase 0 probe)
+effect.dither.bayerMatrices | Bayer matrices of selectable size | p=7 | d=effect.dither.bayer | a=Sizes 2, 4 and 8 each give their reference pattern on the grey ramp fixture
+effect.access.menus | Effects reachable from traditional dropdown menus | p=7 | d=shell.menu.effect
+effect.access.inspector | Effects reachable from property controls | p=7 | d=shell.inspector.appearance
+effect.access.nodes | Effects reachable from compatible node graphs | p=14 | d=nodeengine.realEvaluation

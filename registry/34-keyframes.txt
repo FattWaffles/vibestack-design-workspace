@@ -1,0 +1,23 @@
+section: 34. Keyframes
+source: Amendment section 11, keyframes; decision 27
+class: product
+phase: 13
+depends: composition.create
+accept: The keyframe feature is stored in the property's animation channel, edits through registered commands, and sampling matches the reference curve within 0.000001 at 1,000 sample times.
+verify: Unit test against reference curves.
+---
+key.allCompatibleProperties | Animation of all compatible properties | a=Every property the schema marks as animatable accepts a keyframe and plays; a test walks them all
+key.linearInterpolation | Linear interpolation | n=Exercised in the Phase 0 probe
+key.bezierInterpolation | Bézier interpolation | n=Exercised in the Phase 0 probe
+key.holdKeyframes | Hold keyframes | n=Exercised in the Phase 0 probe
+key.spatialInterpolation | Spatial interpolation
+key.temporalInterpolation | Temporal interpolation
+key.customEasing | Custom easing
+key.autoBezierHandles | Automatic Bézier handles
+key.keyframeCopying | Keyframe copying
+key.keyframeSequencing | Keyframe sequencing
+key.staggering | Staggering
+key.looping | Looping
+key.animationPresets | Animation presets
+key.motionPaths | Motion paths
+key.rovingKeyframes | Roving keyframes where applicable

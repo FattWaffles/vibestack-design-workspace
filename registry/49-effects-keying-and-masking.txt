@@ -1,0 +1,19 @@
+section: 49. Effects: keying and masking
+source: Amendment section 15, keying and masking
+class: product
+phase: 15
+depends: effect.system
+accept: On the keying fixture the matte matches the reference matte within tolerance on every frame, and the mask or key stays an editable, animatable item.
+verify: Reference image test per frame against reference mattes.
+---
+effect.key.chromaKey | Keying and masking: chroma key
+effect.key.lumaKey | Keying and masking: luma key
+effect.key.colorKey | Keying and masking: color key
+effect.key.differenceMatte | Keying and masking: difference matte
+effect.key.alphaMatte | Keying and masking: alpha matte | d=timeline.trackMattes
+effect.key.lumaMatte | Keying and masking: luma matte | d=timeline.trackMattes
+effect.key.feathering | Keying and masking: feathering
+effect.key.maskExpansion | Keying and masking: mask expansion
+effect.key.animatedMasks | Keying and masking: animated masks | d=mask.clipping
+effect.key.edgeRefinement | Keying and masking: edge refinement
+effect.key.spillSuppression | Keying and masking: spill suppression

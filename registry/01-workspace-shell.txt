@@ -1,0 +1,48 @@
+section: 1. Workspace shell
+source: workspace list, and section A
+class: interface
+depends: cmd.registry
+accept: The control sits in its approved position, every enabled item in it dispatches a registered command, and it offers only capabilities whose status is Implemented or Verified.
+verify: Interaction test in the browser shell.
+---
+shell.menu.file | File menu | p=1 | a=Create, open, save and close a project from the menu; each item dispatches one registered command
+shell.menu.edit | Edit menu | p=1 | a=Undo, redo, cut, copy, paste and delete from the menu give the same document as their shortcuts
+shell.menu.object | Object menu | p=1 | a=Every enabled item runs the same command as its shortcut and the palette, shown by one shared test | n=Fills as object commands land in Phases 1, 3, 4, 7
+shell.menu.type | Type menu | p=1 | a=Lists only type commands that are Implemented; each sets its property on the selected text | n=Fills in Phase 8
+shell.menu.select | Select menu | p=1 | a=All, none, inverse and same kind selections match the selection fixture
+shell.menu.effect | Effect menu | p=7
+shell.menu.view | View menu | p=1 | a=Zoom in, zoom out, fit and actual size set the stated zoom; no document change is recorded
+shell.menu.window | Window menu | p=1 | a=Every panel can be shown and hidden from the menu, and the menu shows each panel's current state
+shell.menu.agents | Agents menu | p=2 | a=Assign, stop, review, accept and reject run their commands from the menu
+shell.menu.help | Help menu | p=1 | a=Opens the command search and the list of shortcuts, both generated from the registry
+shell.controlBar | Context-sensitive horizontal control toolbar | p=1 | a=Shows the controls for the active tool and selection within 50 ms of a selection change
+shell.toolRail | Far-left vertical creative toolbar | p=1 | a=A 55 px rail directly right of the explorer; choosing a tool sets the active tool; it stays in place when the explorer is collapsed | n=Position amended by decision 23: immediately right of the project explorer, see `workspace.column.toolbar`
+shell.toolFlyouts | Nested tool flyouts | p=1 | a=Press and hold opens the flyout; the chosen tool becomes the rail's tool for that slot
+shell.panel.layers | Layers panel | p=1 | a=Shows the active page's tree in document order and follows the selection in both directions
+shell.panel.pages | Pages panel | p=1 | a=Lists every page of the project in explorer order; choosing one opens it | n=Pages now live in the project explorer, section 22 (decision 23)
+shell.panel.components | Components panel | p=2 | a=Lists the coded components from the generated application's catalog with name, props and stories | n=Coded components listed in Phase 2, design components in Phase 5
+shell.panel.assets | Assets panel | p=5
+shell.panel.research | Research panel | p=9
+shell.canvas | Infinite, zoomable central canvas | p=1 | a=Pan and zoom from 1 percent to 6,400 percent; panning a 1,000 object page holds 60 frames a second on the reference machine
+shell.inspector.geometry | Inspector: geometry | p=1 | a=Position, size and rotation read and write the selection through commands; a typed value applies on Enter and undoes in one step
+shell.inspector.typography | Inspector: typography | p=1 | a=Family, size, weight and alignment of point text read and write through commands | n=Basic in Phase 1, full in Phase 8
+shell.inspector.grids | Inspector: grids | p=5
+shell.inspector.autoLayout | Inspector: auto layout | p=5
+shell.inspector.constraints | Inspector: constraints | p=5
+shell.inspector.appearance | Inspector: appearance | p=1 | a=One fill and one stroke can be set, changed and removed through commands | n=Single fill and stroke in Phase 1, stacks in Phase 4
+shell.inspector.behaviors | Inspector: behaviors | p=9
+shell.inspector.specifications | Inspector: specifications | p=2 | a=Shows the story attached to the selection and each rule's state as VibeStack reported it
+shell.drawer.agents | Bottom drawer: agents | p=2 | a=A run's state and result are visible while it runs and afterward | n=Placement superseded by decision 23: agents have the far right window, section 29. The capability stays
+shell.drawer.branches | Bottom drawer: Git branches | p=2 | a=Lists run branches with their base and state | n=Run branches in Phase 2, full branch tools in Phase 6. Shown in the bottom Versions tab and the agent window (decision 23)
+shell.drawer.history | Bottom drawer: version history | p=6 | n=The bottom Versions tab (decision 23)
+shell.drawer.terminal | Bottom drawer: terminal output | p=2 | a=Shows the run's command output as it arrives, read only | n=Part of the bottom technical tools area (decision 23)
+shell.drawer.testing | Bottom drawer: testing | p=2 | a=Shows every check stage with pass or fail and its summary | n=Part of the bottom technical tools area (decision 23)
+shell.drawer.collapse | Bottom drawer collapses | p=2 | a=The bottom area collapses to its tab strip and reopens at its last height | n=Applies to the bottom area of decision 23
+shell.panels.resize | Resizable panels | p=1 | a=Each panel resizes by dragging its edge; sizes are the same after restart
+shell.panels.dock | Dockable panels | p=1 | a=A panel can be moved to another dock position, and the saved layout restores it after restart | l=Popout to a second window is unverified; floating inside the window was demonstrated in the layout probe
+shell.panels.collapse | Collapsible panels | p=1 | a=Each panel collapses and expands on its own; the canvas takes the freed space
+shell.workspaces | Customizable workspaces | p=5
+shell.shortcuts | Customizable keyboard shortcuts | p=5 | n=Listed again in the amendment, section 5
+shell.palette | Command palette exposing all registered operations | p=1 | a=Lists every Implemented command from the registry and none that is not; runs the chosen one
+shell.contextMenus | Context-sensitive right-click menus | p=1 | a=Right-click lists only commands whose condition holds for the target
+shell.plannedView | Planned features shown only on request, greyed, with their status | p=1 | a=Off by default; when on, Planned items appear greyed with their status and cannot run | n=Decision 7

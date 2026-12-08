@@ -1,0 +1,14 @@
+section: 2. Workspace modes
+source: workspace modes. One data model under all six
+class: interface
+depends: mode.sharedModel
+accept: Each mode is delivered as a workspace preset (decision 24): choosing it shows its tools and panels and leaves every document file byte for byte unchanged.
+verify: Interaction test plus a comparison of the files before and after.
+---
+mode.research | Research mode | p=9 | n=Scope set by the amendment, section 30. Delivered as the Research workspace preset (decision 24)
+mode.design | Design mode | p=1 | a=The default preset shows the approved six columns; switching to it writes no document change | n=Delivered as a workspace preset (decision 24)
+mode.prototype | Prototype mode | p=9 | n=Delivered as the Prototyping workspace preset (decision 24)
+mode.motion | Motion mode | p=13 | n=Scope set by the amendment, sections 31 to 37. Delivered as the Motion graphics workspace preset (decision 24). Moved from Phase 9 to Phase 13 with the motion foundation
+mode.build | Build mode | p=2 | a=The preset shows specification, run and check panels; switching to it writes no document change | n=Delivered as the Development workspace preset (decision 24)
+mode.test | Test mode | p=2 | a=The preset shows check stages and results by story; switching to it writes no document change | n=Check results in Phase 2, full in Phase 9. Delivered as the Testing workspace preset (decision 24)
+mode.sharedModel | All modes read and write one canonical project data model | p=1 | a=One schema validates every kind of page; switching presets writes no document change | n=Decision 25; the same rule as `page.presetsKeepFormat`

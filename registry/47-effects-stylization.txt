@@ -1,0 +1,12 @@
+section: 47. Effects: stylization
+source: Amendment section 15, stylization
+class: product
+phase: 15
+depends: effect.system
+accept: The effect is a non-destructive stack item with editable, animatable parameters; on its fixture every frame matches the CPU reference image within tolerance, and seeded effects repeat exactly.
+verify: Reference image test per frame; repeat render hash test.
+---
+effect.stylize.emboss | Stylization: emboss
+effect.stylize.edgeDetection | Stylization: edge detection
+effect.stylize.mosaic | Stylization: mosaic
+effect.stylize.scanlines | Stylization: scanlines

@@ -1,0 +1,18 @@
+section: 46. Effects: distortion
+source: Amendment section 15, distortion
+class: product
+phase: 15
+depends: effect.system
+accept: The effect is a non-destructive stack item with editable, animatable parameters; on its fixture every frame matches the CPU reference image within tolerance.
+verify: Reference image test per frame.
+---
+effect.distort.turbulentDisplacement | Distortion: turbulent displacement
+effect.distort.waveWarp | Distortion: wave warp
+effect.distort.meshWarp | Distortion: mesh warp | d=effect.vector.warp
+effect.distort.liquifyDistortion | Distortion: liquify-style distortion
+effect.distort.bulge | Distortion: bulge
+effect.distort.twirl | Distortion: twirl | d=tool.twirl
+effect.distort.opticsCompensation | Distortion: optics compensation
+effect.distort.polarCoordinates | Distortion: polar coordinates
+effect.distort.cornerPinning | Distortion: corner pinning
+effect.distort.perspectiveDistortion | Distortion: perspective distortion

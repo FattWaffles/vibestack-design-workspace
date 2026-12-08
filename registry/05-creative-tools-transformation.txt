@@ -1,0 +1,24 @@
+section: 5. Creative tools: transformation
+source: section B, Transformation
+class: product
+depends: cmd.registry, shell.canvas
+accept: Applied with stated numbers, the result equals the matrix result within 0.001 units, and undo restores the exact earlier document.
+verify: Property test.
+---
+tool.move | Move | p=1 | a=Dragging moves the selection by the pointer distance in document units at any zoom
+tool.rotate | Rotate | p=1 | a=The result about the chosen origin equals the matrix result within 0.001 units
+tool.reflect | Reflect | p=3
+tool.scale | Scale | p=1 | a=The result about the chosen origin equals the matrix result within 0.001 units
+tool.shear | Shear | p=3
+tool.freeTransform | Free transform | p=3
+tool.perspectiveTransform | Perspective transform | p=3
+tool.reshape | Reshape | p=3
+tool.width | Variable-width stroke | p=4
+tool.warp | Warp | p=11
+tool.twirl | Twirl | p=11
+tool.pucker | Pucker | p=11
+tool.bloat | Bloat | p=11
+tool.scallop | Scallop | p=11
+tool.crystallize | Crystallize | p=11
+tool.wrinkle | Wrinkle | p=11
+tool.puppetWarp | Puppet warp | p=11

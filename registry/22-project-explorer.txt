@@ -1,0 +1,37 @@
+section: 22. Project explorer
+source: Amendment section 3
+class: interface
+phase: 1
+depends: workspace.column.explorer
+accept: On the explorer fixture (3 projects, 1,000 pages, folders 8 deep) the item works as its row says through registered commands, and its state is the same after restart.
+verify: Interaction test, and unit tests of the project commands.
+intro: The explorer combines the organization of a desktop file manager, an IDE project explorer and Figma's project organization. It is the outermost left panel and is not the layers and components panel.
+---
+explorer.multipleProjects | Multiple projects | a=Two projects are open at once, each with its own tree and tabs
+explorer.nestedFolders | Nested folders | a=Folders nest at least 8 deep; a page keeps its id when its folder changes
+explorer.expandFolders | Expandable folder trees | a=A folder expands to show its children, and the state is the same after restart
+explorer.collapseFolders | Collapsible folder trees | a=A folder collapses to hide its children, and the state is the same after restart
+explorer.panelCollapse | Independent panel collapse | a=Collapsing the explorer changes no other panel's state
+explorer.retractableDrawer | Retractable drawer behavior | a=One click or one shortcut retracts the explorer to its rail and restores it to its last width
+explorer.adjustableWidth | Adjustable width | a=Dragging its edge resizes it between 144 and 377 px
+explorer.persistentPreferences | Persistent panel preferences | a=Width, collapsed state and expanded folders are the same after restart
+explorer.dragAndDrop | Drag-and-drop organization | a=Dragging a page or folder onto a folder moves it in one undoable command
+explorer.customOrdering | Custom ordering | a=Dragging between siblings sets a manual order that is the same after restart
+explorer.sorting | Sorting by name, modification date and type | p=5
+explorer.search | Search | a=Typing narrows the tree to matching names within 100 ms on the fixture
+explorer.filtering | Filtering | p=5
+explorer.favorites | Favorites | p=5
+explorer.pinnedPages | Pinned pages | p=5
+explorer.recentProjects | Recently opened projects | a=The last 10 opened projects are listed, most recent first
+explorer.documentTabs | Multiple open document tabs | a=Several pages are open as tabs; switching tabs keeps each page's view and selection
+explorer.agentIndicators | Project-level agent indicators | p=2 | a=A project with a running agent shows a mark that clears within 2 seconds of the run ending
+explorer.versionIndicators | Version indicators | p=2 | a=A page changed since the last checkpoint shows a mark, and a page opened from a run branch names the branch
+explorer.unsavedIndicators | Unsaved-change indicators | a=A page with operations not yet on disk shows a mark within 1 second
+explorer.contextMenus | Contextual menus | d=shell.contextMenus | a=Right-click on a project, folder or page lists only commands valid for it
+explorer.duplicatePage | Page duplication | a=The copy has a new id for every object and records which object each came from
+explorer.duplicateProject | Project duplication | p=5
+explorer.importExport | Import and export | p=10
+explorer.collapsedRail | When collapsed, a minimal navigation rail or an accessible expansion control remains | a=A 34 px rail with an expand control stays, reachable by keyboard
+explorer.toolbarStaysVisible | The Illustrator toolbar stays visible and usable when the project explorer is collapsed | d=workspace.column.toolbar | a=With the explorer collapsed the tool rail starts at 34 px and every tool can be chosen (measured in the Phase 0 probe)
+explorer.neverCoversToolbar | The project explorer never obscures or replaces the creative toolbar | d=workspace.column.toolbar | a=At every explorer width the tool rail is fully visible and no explorer pixel overlaps it
+explorer.separateFromLayers | The project explorer is a different panel from the contextual layers and components panel | d=workspace.column.layers | a=Both panels are open together and each can be collapsed without the other

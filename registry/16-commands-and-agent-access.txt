@@ -1,0 +1,33 @@
+section: 16. Commands and agent access
+source: section H, and the agent paragraph of the workspace brief. The twelve example command identifiers in the brief are rows in this registry: path.outlineStroke, path.offset, path.simplify (section 6), shape.booleanUnion, appearance.expand, gradient.createMesh (section 11), text.createOutlines (section 8), effect.dither.apply, effect.dither.update (section 13), component.createVariant, layout.applyAutoLayout (section 15), agent.createBranch (below)
+class: architectural
+depends: cmd.registry
+accept: A test shows that the surface or agent action goes through the command registry, is validated, permission checked, recorded with who ran it, and undone exactly.
+verify: Unit test, contract test and an end-to-end journey.
+---
+cmd.registry | Centralized registry of creative tools and commands | p=1 | a=Every enabled menu item, shortcut, inspector field and tool action maps to a registered command id; a test walks them all
+cmd.validation | Structured, validated command interface for every implemented operation | p=1 | a=For every command, bad parameters are refused with a readable message and change nothing
+cmd.surface.menus | Menus invoke the command system | p=1 | a=The surface holds no document logic: its result equals dispatching the same command headless
+cmd.surface.shortcuts | Keyboard shortcuts invoke the command system | p=1 | a=The surface holds no document logic: its result equals dispatching the same command headless
+cmd.surface.inspector | The property inspector invokes the command system | p=1 | a=The surface holds no document logic: its result equals dispatching the same command headless
+cmd.surface.agentTools | Agent tools invoke the same command system | p=6 | n=Restated in the amendment, sections 22 and 23: agents use the shared command registry
+cmd.surface.headless | Headless command line runs the same commands | p=1 | a=Every Implemented command runs from the command line with no interface loaded | n=Needed for agents and tests
+agent.orchestration | Agent orchestration: queue, status, stop, budgets | p=2 | a=One run can be queued, started, watched and stopped; a budget stops it when reached | n=One run at a time in Phase 2, many in Phase 6
+agent.assign.object | Assignment scoped to individual objects | p=6
+agent.assign.component | Assignment scoped to components | p=6
+agent.assign.frame | Assignment scoped to frames | p=2 | a=An assignment records the frame id, and the run's commit names that id in its trailer
+agent.assign.story | Assignment scoped to user stories | p=2 | a=An assignment records the story heading and file, and the run's prompt contains exactly that story
+agent.assign.application | Assignment scoped to an entire application | p=6
+agent.isolation | Isolated execution | p=2 | a=The run works in its own worktree and branch; the main checkout's files are unchanged while it runs | n=Worktree and branch per run. Demonstrated as a probe in Phase 0, not yet product code
+agent.parallel | Parallel iterations | p=6
+agent.trace | Traceable changes | p=2 | a=Every file a run changed is listed with the run id; links from frame to story and code carry the commit
+agent.accept | Human-controlled acceptance | p=2 | a=Accepting merges the run branch into main only on a person's action, recorded with who and when
+agent.reject | Human-controlled rejection | p=2 | a=Rejecting leaves main unchanged and removes or archives the worktree
+agent.inspect | Agents inspect objects | p=6
+agent.execute | Agents execute permitted commands | p=6
+agent.alternatives | Agents generate alternative versions | p=6
+agent.modifyParams | Agents modify parameters | p=6
+agent.editableResults | Agents return editable results | p=6 | n=Restated in the amendment, section 9: agent outputs remain editable
+agent.reversible | Agent changes are reversible | p=2 | a=Reverting an accepted run restores the files and the document to their state before the merge
+agent.isolatedUntilAccepted | Agent changes stay isolated until the user accepts them | p=2 | a=Nothing a run wrote is in main or in the open document before acceptance
+agent.createBranch | Create a branch for agent work | p=2 | a=Creates a branch and worktree named for the run in under 2 seconds | n=Example command in the brief

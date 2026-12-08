@@ -1,0 +1,16 @@
+section: 3. Creative tools: selection
+source: section B, Selection
+class: product
+depends: cmd.registry, shell.canvas
+accept: The tool selects exactly the objects its rule names on the selection fixture, through a registered command, and the same command gives the same selection headless.
+verify: Unit test of the command and an interaction test.
+---
+tool.select | Selection | p=1 | a=Click selects the topmost object under the pointer; drag selects by marquee; both match the selection fixture
+tool.directSelect | Direct selection | p=1 | a=Click selects an anchor or segment within 4 px; dragging moves only that anchor or segment
+tool.groupSelect | Group selection | p=3
+tool.magicWand | Magic wand | p=3
+tool.lasso | Lasso | p=3
+tool.artboardSelect | Artboard selection | p=3
+tool.multiSelect | Multi-selection | p=1 | a=Shift-click adds and removes; a command applies to all selected objects in one transaction
+select.sameAttributes | Selection by shared attributes | p=3
+select.saved | Saved selections | p=3

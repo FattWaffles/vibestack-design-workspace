@@ -1,0 +1,18 @@
+section: 9. Creative tools: navigation and precision
+source: section B, Navigation and precision
+class: interface
+depends: shell.canvas
+accept: The view aid behaves as stated at zoom levels from 1 percent to 6,400 percent and never changes document content.
+verify: Interaction test.
+---
+tool.hand | Hand | p=1 | a=Dragging pans by the pointer distance; nothing is written to the document
+tool.zoom | Zoom | p=1 | a=Click zooms about the pointer, and the point under the pointer stays under it
+view.rotateCanvas | Rotate canvas | p=3
+view.rulers | Rulers | p=3
+view.guides | Guides | p=3
+view.smartGuides | Smart guides | p=3
+view.snapping | Snapping | p=3 | n=Pixel and object snapping basics in Phase 1
+tool.measure | Measurement | p=3
+tool.dimension | Dimensioning | p=11
+view.perspectiveGrid | Perspective grids | p=11
+artboard.manage | Artboard management | p=3 | n=A top-level frame is an artboard; create and resize in Phase 1

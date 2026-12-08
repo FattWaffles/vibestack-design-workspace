@@ -1,0 +1,28 @@
+section: 62. Versioning and local-first storage
+source: Amendment section 25; decision 26
+class: architectural
+phase: 1
+depends: doc.model
+accept: Shown by test on the document fixture: the property holds for every operation in a random session, and the document is valid after every step.
+verify: Property test, and a crash test that kills the process during a session.
+---
+local.singleUserFirst | A single-user, local-first workspace comes first | a=Everything works with the network off and no account; all project data is in files the person owns
+local.structuredOperations | Structured operations | a=Every change is a list of typed operations, each with an exact inverse (shown as a probe in Phase 0)
+local.versionedSchemas | Versioned schemas | a=Every file carries a schema version; the loader refuses an unknown version and never loads a file half; each version step has a migration test
+local.crdtCompatible | CRDT-compatible architecture where appropriate | a=The document follows the written rules that keep a later CRDT possible: ids are never reused, every property change is its own operation, and order among siblings does not depend on array positions alone | n=No CRDT library now (decision 26). Yjs has no tree move; Loro claims one (audit, suspected)
+local.autosave | Autosave | a=Operations reach disk within 2 seconds of the edit
+local.crashRecovery | Crash recovery | a=Killing the process during a session loses at most 2 seconds of work and never leaves an invalid document
+local.conflictResolution | Conflict resolution | p=6 | d=version.conflicts
+local.restoration | Restoration | p=2 | d=version.snapshots | a=Restoring a snapshot, or one object's earlier state, is one undoable command
+local.gitCheckpoints | Git manages durable project checkpoints and implementation branches | p=2 | d=vcs.git | a=A checkpoint, a snapshot and an agent run each make exactly one commit or branch; nothing else does
+local.notGitPerOperation | Git is not the mechanism for every interactive canvas operation | a=An interactive edit writes only the operation log; a session of 1,000 edits makes zero commits
+trace.rel.research | Persistent relationships reach research | p=9 | d=research.evidence
+trace.rel.components | Persistent relationships reach components | p=5 | d=ui.components
+trace.rel.animationGraphs | Persistent relationships reach animation graphs | p=14 | d=nodeengine.realEvaluation
+trace.rel.specifications | Persistent relationships reach specifications | p=2 | d=story.attach | a=A frame links to its story by id; the link survives move, save and load
+trace.rel.code | Persistent relationships reach code | p=2 | d=trace.designToCode | a=A frame links to the file and line that carry its id, with the commit
+trace.rel.tests | Persistent relationships reach tests | p=2 | d=trace.designToCode | a=A story links to the tests that cite it, read from the citations in the code
+trace.rel.agentActions | Persistent relationships reach agent actions | p=2 | d=agent.trace | a=Every object an agent created or changed names the run
+trace.drift | Design-to-code drift is detected | p=2 | c=product | d=trace.designToCode | a=Editing a linked frame, or the code linked to it, marks the link stale at the next refresh; a deleted end marks it broken (shown on real agent output in the Phase 0 probe)
+trace.noAutoOverwrite | Creative work is never overwritten automatically when the implementation changes | p=2 | c=product | d=trace.drift | a=A code change marks links stale and proposes; it never writes to a design object without a person's command
+collab.future | Future collaboration by several people on one project | p=18 | c=future | d=local.crdtCompatible | a=Two people edit one page at once and converge to the same document | l=Not designed yet. The single-user document keeps the rules that make it possible

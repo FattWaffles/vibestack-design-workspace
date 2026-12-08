@@ -1,0 +1,73 @@
+section: 13. Effects engine
+source: section E. Built only after the geometry and appearance engines are verified
+class: product
+depends: effect.system
+accept: The effect is stored as parameters and a seed in the appearance stack; it can be edited, reordered, hidden and removed with the source untouched; the same parameters render the same pixels twice; Expand Appearance turns it into editable geometry or raster data.
+verify: Reference image test and a repeat render hash test.
+---
+effect.system | Modular effect system for vector and raster processing | p=7
+effect.nonDestructive | Effects are non-destructive and reorderable in the appearance stack | p=7 | a=Removing the effect restores the exact earlier render; the same parameters and seed give the same pixel hash twice
+effect.reproducible | Reproducible procedural effects: parameters and seed stored | p=7 | a=Removing the effect restores the exact earlier render; the same parameters and seed give the same pixel hash twice | n=Also required by section I of the brief
+effect.vector.offsetPath | Vector effect: offset paths | p=7
+effect.vector.outlineStroke | Vector effect: outline strokes | p=7
+effect.vector.transform | Vector effect: transform | p=7
+effect.vector.roughen | Vector effect: roughen | p=7
+effect.vector.zigzag | Vector effect: zigzag | p=7
+effect.vector.twist | Vector effect: twist | p=7
+effect.vector.puckerBloat | Vector effect: pucker and bloat | p=7
+effect.vector.roundedCorners | Vector effect: rounded corners | p=7
+effect.vector.warp | Vector effect: warp | p=7
+effect.vector.distort | Vector effect: distortion | p=7
+effect.vector.repeat | Vector effect: repetition | p=7
+effect.vector.procedural | Vector effect: procedural geometry | p=7
+effect.raster.gaussianBlur | Raster effect: Gaussian blur | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.motionBlur | Raster effect: motion blur | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.radialBlur | Raster effect: radial blur | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.sharpen | Raster effect: sharpening | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.grain | Raster effect: grain | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.noise | Raster effect: noise | p=7
+effect.raster.pixelate | Raster effect: pixelation | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.halftone | Raster effect: color halftone | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.posterize | Raster effect: posterization | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.threshold | Raster effect: threshold | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.quantize | Raster effect: color quantization | p=7
+effect.raster.chromaticAberration | Raster effect: chromatic aberration | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.displacement | Raster effect: displacement | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.glitch | Raster effect: glitch effects | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.textureOverlay | Raster effect: texture overlays | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.dropShadow | Raster effect: drop shadows | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.innerGlow | Raster effect: inner glow | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.raster.outerGlow | Raster effect: outer glow | p=7 | n=Also required for motion and compositing by the amendment, section 15; the shared rules of section 43 apply
+effect.dither.menu | Dedicated Effect, Dither submenu | p=7
+effect.dither.inspector | Editable dither effect inspector | p=7
+effect.dither.apply | Apply dither | p=7 | a=The dither is stored as parameters and a seed; the source object is unchanged; updating a parameter re-renders; the same parameters give the same pixels on every run and machine on the CPU path | n=Example command in the brief
+effect.dither.update | Update dither parameters | p=7 | a=The dither is stored as parameters and a seed; the source object is unchanged; updating a parameter re-renders; the same parameters give the same pixels on every run and machine on the CPU path | n=Example command in the brief
+effect.dither.bayer | Ordered Bayer dithering | p=7 | a=Output holds only palette colors; mean brightness of a grey ramp stays within 2 percent of the source for a two color palette; two renders give the same hash
+effect.dither.floydSteinberg | Floyd-Steinberg error diffusion | p=7 | a=Output holds only palette colors; mean brightness of a grey ramp stays within 2 percent of the source for a two color palette; two renders give the same hash
+effect.dither.atkinson | Atkinson dithering | p=7 | a=Output holds only palette colors; mean brightness of a grey ramp stays within 2 percent of the source for a two color palette; two renders give the same hash
+effect.dither.random | Random dithering | p=7 | a=Output holds only palette colors; mean brightness of a grey ramp stays within 2 percent of the source for a two color palette; two renders give the same hash
+effect.dither.blueNoise | Blue-noise dithering | p=7 | a=Output holds only palette colors; mean brightness of a grey ramp stays within 2 percent of the source for a two color palette; two renders give the same hash | l=Not tested in Phase 0: needs a generated threshold texture
+effect.dither.palette.mono | Monochromatic palettes | p=7
+effect.dither.palette.multi | Multicolor palettes | p=7
+effect.dither.palette.custom | Custom palette mapping | p=7
+effect.dither.bitDepth | Adjustable bit depth | p=7
+effect.dither.pixelSize | Pixel size | p=7
+effect.dither.threshold | Threshold | p=7
+effect.dither.intensity | Intensity | p=7
+effect.dither.seed | Seed | p=7
+effect.dither.patternScale | Pattern scale | p=7
+effect.dither.livePreview | Live preview | p=7
+effect.dither.on.vector | Dither on vector objects, non-destructive | p=7
+effect.dither.on.image | Dither on images, non-destructive | p=7
+effect.dither.on.gradient | Dither on gradients, non-destructive | p=7
+effect.dither.on.group | Dither on groups, non-destructive | p=7
+effect.dither.on.artboard | Dither on complete artboards, non-destructive | p=7
+three.extrude | 3D: extrusion | p=11 | n=Render interface leaves room from Phase 4
+three.bevel | 3D: beveling | p=11 | n=Render interface leaves room from Phase 4
+three.revolve | 3D: revolving | p=11 | n=Render interface leaves room from Phase 4
+three.inflate | 3D: inflation | p=11 | n=Render interface leaves room from Phase 4
+three.lighting | 3D: lighting | p=11 | n=Render interface leaves room from Phase 4
+three.materials | 3D: material properties | p=11 | n=Render interface leaves room from Phase 4
+three.textureMapping | 3D: texture mapping | p=11 | n=Render interface leaves room from Phase 4
+three.camera | 3D: camera positioning | p=11 | n=Render interface leaves room from Phase 4
+three.perspective | 3D: perspective | p=11 | n=Render interface leaves room from Phase 4

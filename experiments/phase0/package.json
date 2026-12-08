@@ -1,0 +1,16 @@
+{
+  "name": "phase0-probes",
+  "private": true,
+  "type": "module",
+  "description": "Phase 0 feasibility probes. Throwaway experiments, not product code.",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "render": "node render/render-probe.ts",
+    "bench": "node --expose-gc render/bench.ts"
+  },
+  "dependencies": {
+    "canvaskit-wasm": "^0.42.0",
+    "dockview-core": "^8.11.1",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,38 @@
+section: 12. Appearance and rendering engine
+source: section D
+class: product
+depends: paint.fill, paint.stroke
+accept: The appearance fixture matches its reference image on the CPU path within tolerance, the GPU path matches the CPU path within the looser stated tolerance, and every item stays editable and reorderable.
+verify: Reference image test.
+---
+appearance.stack.object | Ordered, non-destructive appearance stack on an object | p=4
+appearance.stack.group | Appearance stack on a group | p=4
+appearance.stack.fill | Appearance stack on a fill | p=4
+appearance.stack.stroke | Appearance stack on a stroke | p=4
+appearance.multipleFills | Multiple fills | p=4
+appearance.multipleStrokes | Multiple strokes | p=4
+stroke.alignment | Stroke alignment | p=4
+stroke.caps | Caps | p=4
+stroke.joins | Joins | p=4
+stroke.miterLimit | Miter limits | p=4
+stroke.dashes | Dashed strokes | p=4
+stroke.arrowheads | Arrowheads | p=4
+stroke.variableWidth | Variable stroke widths | p=4
+stroke.brushProfiles | Brush profiles | p=4
+appearance.opacity | Opacity | p=1 | a=Opacity 0.5 over white gives the reference pixel within 1 level of 255
+appearance.blendModes | Blend modes | p=4
+appearance.masks | Clipping and opacity masks | p=4 | n=Same engine as mask.clipping and mask.opacity
+paint.gradient | Gradients as paint | p=4
+paint.pattern | Patterns as paint | p=4
+style.graphic.reuse | Reusable graphic styles | p=4
+gradient.linear | Linear gradient | p=4
+gradient.radial | Radial gradient | p=4
+gradient.conic | Conic gradient | p=4
+gradient.freeform | Freeform gradient | p=4
+gradient.mesh | Mesh gradient | p=4
+gradient.onStroke | Gradient strokes | p=4
+gradient.colorStops | Multiple color stops | p=4
+gradient.opacityStops | Multiple opacity stops | p=4
+gradient.interpolation.rgb | RGB interpolation | p=4
+gradient.interpolation.perceptual | Perceptual interpolation | p=4
+gradient.dither | Adjustable gradient dithering | p=7 | n=Uses the dither engine

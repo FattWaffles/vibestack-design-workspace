@@ -1,0 +1,18 @@
+section: 6. Creative tools: cutting and geometry
+source: section B, Cutting and geometry. Commands of the same name are in section 11
+class: product
+depends: cmd.registry
+accept: The result is editable vector geometry, never a picture: point membership of the result matches the definition of the operation on the geometry corpus, and undo restores the earlier document.
+verify: Property test on the geometry corpus and a reference image test.
+---
+tool.eraser | Eraser | p=3
+tool.scissors | Scissors | p=3
+tool.knife | Knife | p=3
+tool.shapeBuilder | Shape builder | p=3
+path.join | Path joining | p=3
+path.split | Path splitting | p=3
+path.compound | Compound paths | p=3
+shape.boolean | Boolean operations | p=3 | a=Returns editable paths: on the boolean corpus fewer than 1 sample point in 10,000 disagrees with the set definition of the operation, and curves stay curves | n=The four commands are in section 11
+path.simplify | Path simplification | p=3 | l=CanvasKit has no point-reducing simplify (demonstrated): needs the product's own curve fitting or another library | n=Example command in the brief
+path.offset | Offset paths | p=3 | a=Returns editable paths whose bounds grow or shrink by the distance within 0.01 units on the offset corpus, for miter, round and bevel joins, outward and inward | n=Example command in the brief
+path.outlineStroke | Stroke outlining, as editable vector geometry | p=3 | a=Returns filled paths with editable anchors: every sample point within half the stroke width of the source lies inside the result and every point farther away lies outside, on the stroke corpus with all caps and joins; no raster output | n=Example command in the brief. Hard requirement

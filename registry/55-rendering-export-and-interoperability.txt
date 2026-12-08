@@ -1,0 +1,37 @@
+section: 55. Rendering, export and interoperability
+source: Amendment section 19
+class: product
+phase: 16
+depends: composition.create
+accept: The render or export finishes on the fixture, the output opens in two independent readers, and a report lists everything that could not be carried.
+verify: Round trip or playback test on the format corpus, and manual opening in reference readers.
+---
+render.queue.multipleCompositions | Render queue: multiple compositions
+render.queue.batchRendering | Render queue: batch rendering
+render.queue.renderPresets | Render queue: render presets
+render.queue.resolution | Render queue: resolution
+render.queue.frameRates | Render queue: frame rates
+render.queue.frameRanges | Render queue: frame ranges
+render.queue.qualitySettings | Render queue: quality settings
+render.queue.backgroundRendering | Render queue: background rendering
+render.queue.progressReporting | Render queue: progress reporting
+render.queue.cancellation | Render queue: cancellation
+render.queue.renderLogs | Render queue: render logs
+render.queue.cacheManagement | Render queue: cache management
+io.gif | GIF: evaluate, then export | l=None of the image encoders in CanvasKit writes GIF; needs its own encoder
+io.apng | APNG: evaluate, then export | l=Needs its own encoder
+io.imageSequences | Image sequences: evaluate, then export
+io.mp4 | MP4: evaluate, then export | l=H.264 and AAC carry patents: only the platform's own encoder is used, never a shipped one (audit)
+io.webm | WebM: evaluate, then export
+io.mov | MOV: evaluate, then export | l=ProRes needs native work (audit, suspected)
+io.transparentVideo | Transparent video: evaluate, then export | l=Alpha video encoding is untested and may need native work (audit)
+io.lottie | Lottie: evaluate, then export | n=CanvasKit's full build can play Lottie (demonstrated); writing Lottie is the product's own code
+io.cssAnimation | CSS animation: evaluate, then export
+io.svgAnimation | SVG animation: evaluate, then export
+io.jsAnimationSpec | JavaScript animation specifications: evaluate, then export
+io.gltfGlb | glTF and GLB: evaluate, then export | p=17 | c=future
+io.eval.aep | Evaluate AEP interoperability separately | p=10 | d=io.native | n=An evaluation, not a promise of support
+io.eval.blender | Evaluate Blender interoperability separately | p=10 | d=io.native | n=An evaluation, not a promise of support
+export.kinds | Exports are labelled as one of three kinds: editable export, rendered output, executable application | p=10 | d=io.native | a=Every export dialog and report names the kind, and the three never share one label
+export.noLosslessPromise | No promise of lossless conversion between incompatible formats | p=10 | d=io.native | a=Every export states before it runs what it cannot carry, from a table kept per format
+export.noSilentDiscard | Unsupported creative effects are never silently discarded during export or implementation | p=2 | d=io.png | a=An export or an agent run that cannot carry an effect lists it in its report and offers to expand or rasterize it; a test exports the effect fixture and compares the report

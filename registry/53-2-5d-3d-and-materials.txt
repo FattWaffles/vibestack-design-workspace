@@ -1,0 +1,29 @@
+section: 53. 2.5D, 3D and materials
+source: Amendment section 17; decision 34
+class: future
+phase: 17
+depends: three.camera
+accept: The architecture leaves room first: 3D data is stored in the shared document and rendered by a separate engine behind an interface. Delivery is accepted when the feature matches its reference image on the 3D fixture.
+verify: Contract test of the 3D engine interface; later reference image tests.
+limits: A separate 3D engine is the suspected route (three.js or Babylon.js, audit). Sharing frames between it and the 2D renderer is untested
+intro: Full Blender modeling and simulation parity is not an MVP requirement. The nine 3D rows of section 13 stay in Phase 11 as effects on vector objects.
+---
+three.layers25d | 2.5D layers
+three.transformations3d | 3D transformations
+three.projection | Perspective and orthographic projection | d=three.perspective
+three.cameraAnimation | Camera animation
+three.depthOfField | Depth of field
+three.shadows | Shadows
+three.environmentLighting | Environment lighting
+three.reflections | Reflections
+three.normalMaps | Normal maps
+three.roughness | Roughness
+three.metallicMaterials | Metallic materials
+three.proceduralMaterials | Procedural materials
+three.nodeMaterialEditing | Node-based material editing | d=nodeengine.realEvaluation
+three.importedAssets | Imported 3D assets
+three.typography3d | 3D typography
+three.particleSystems | Particle systems
+three.instancing | Instancing
+three.renderPasses | Render passes
+three.evaluateSeparateEngine | Evaluate whether 3D rendering should use a separate modular engine | c=architectural | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07: a separate engine is the suspected answer

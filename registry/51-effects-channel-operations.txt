@@ -1,0 +1,14 @@
+section: 51. Effects: channel operations
+source: Amendment section 15, channel operations
+class: product
+phase: 15
+depends: effect.system
+accept: The operation's output channels equal the reference values on the channel fixture exactly, for straight and for premultiplied alpha.
+verify: Unit test on pixel values.
+---
+effect.channel.alphaExtraction | Channel operation: alpha extraction
+effect.channel.channelSwapping | Channel operation: channel swapping
+effect.channel.channelIsolation | Channel operation: channel isolation
+effect.channel.channelCombining | Channel operation: channel combining
+effect.channel.premultiplication | Channel operation: premultiplication
+effect.channel.matteManipulation | Channel operation: matte manipulation

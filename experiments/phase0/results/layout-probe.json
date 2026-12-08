@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-07",
+ "what": "The approved workspace arrangement built in a dock layout library (dockview-core 8.11.1, MIT) with a CanvasKit WebGL canvas, driven in the Claude desktop browser pane. Panels are empty placeholders.",
+ "browser": "Chromium based browser pane, ANGLE Metal renderer on Apple M3 Pro, device pixel ratio 2",
+ "viewport": [1440, 900],
+ "columnOrderLeftToRight": [["explorer", 0], ["toolrail", 233], ["layers", 288], ["canvas", 521], ["inspector", 1107], ["agents", 1207]],
+ "top": {"menubar": {"y": 0, "h": 34}, "contextualToolbar": {"y": 34, "h": 34}},
+ "bottomUnderCanvas": {"tabs": ["Timeline", "Graph editor", "Node editor", "Versions"], "x": 521, "y": 702, "w": 586, "h": 198},
+ "canvasInspectorTimelineAgentsVisibleTogether": true,
+ "explorerCollapsed": {"explorerWidth": 34, "toolrailX": 34, "toolrailVisible": true},
+ "independentResize": {"agentsTo377": true, "timelineTo342High": true, "note": "setting one panel's size takes the space from its neighbour first, not from the canvas, so default sizes should be written as a saved layout, not as a series of size calls"},
+ "floatingPanelInsideWindow": {"panel": "nodes", "location": "floating", "worked": true},
+ "popoutToOwnWindow": {"worked": null, "note": "not verified. The library opens /popout.html in a new window; the browser pane has no popup windows and navigated the tab instead. Needs a test in an ordinary browser and in the desktop shell."},
+ "saveAndRestoreLayout": {"savedBytes": 1287, "afterReload": {"agentsWidthBefore": 233, "agentsWidthAfter": 377, "timelineHeightBefore": 198, "timelineHeightAfter": 342}, "worked": true},
+ "canvasWidthByWindowWidth": {
+  "note": "arithmetic from the measured column widths: explorer 233, tool rail 55, layers 233, inspector 233, agents 233",
+  "allSixOpen": {"1440": 453, "1728": 741, "1920": 933, "2560": 1573},
+  "explorerCollapsedToRail": {"1440": 652, "1728": 940, "1920": 1132, "2560": 1772},
+  "agentsAt377": {"1440": 309, "1728": 597, "1920": 789, "2560": 1429}
+ },
+ "gpuFrameTimes2048Square": {
+  "note": "every shape filled and stroked, redrawn from scratch each frame, gl.finish() after each so the time includes the GPU. First run was in a hidden pane; the 1000 shape figure repeated in a visible pane.",
+  "1000 shapes": {"fullFrameMsP50": 17.5, "repeatVisiblePaneP50": 17.6, "zoomedInP50": 1.2},
+  "10000 shapes": {"fullFrameMsP50": 170.8, "zoomedInP50": 9.2},
+  "50000 shapes": {"fullFrameMsP50": 847, "zoomedInP50": 38.1},
+  "panACachedImageOfTheScene": {"10000 shapes": "under 0.1 ms", "50000 shapes": "under 0.1 ms"}
+ },
+ "interfaceWhileAgentEventsArrive": {
+  "note": "visible pane. A synthetic stream of about 200 events a second, far busier than the real agent run, while the canvas redraws 1000 shapes every frame",
+  "framesIn5Seconds": 292, "frameIntervalMs": {"p50": 16.7, "p99": 25.1, "max": 25.5}, "eventsReceived": 970,
+  "mainThreadLongestGapMs": {"quiet": 5.9, "withStream": 6.4, "p99Both": 0.1}
+ },
+ "generatedAppEmbeddedInCanvasPanel": {"worked": true, "how": "an iframe to the Vite dev server of the worktree, from another origin. The dev server sends no X-Frame-Options and no Content-Security-Policy header. The deployed app's public/_headers file sets X-Frame-Options DENY, so only the dev preview embeds."},
+ "narrowWindow": "at the pane's own narrow width the six columns squeeze the canvas to 100 px. The shell needs a minimum window width or rules for which panels collapse first."
+}

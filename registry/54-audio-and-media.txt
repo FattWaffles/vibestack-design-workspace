@@ -1,0 +1,29 @@
+section: 54. Audio and media
+source: Amendment section 18; decision 33
+class: product
+phase: 16
+depends: composition.create
+accept: On the media fixture the item works with the test audio and video files, stays in sync within one frame over 60 seconds, and stores only references and parameters in the document.
+verify: Unit test of timing and analysis values, and an interaction test with playback.
+limits: Codec patents: the candidate route uses the platform's own decoders and encoders through WebCodecs with a muxing library, so no patented codec ships in the product; FFmpeg only as a separate process in an LGPL build (audit). Which codecs each device offers is unverified
+---
+media.audioImport | Audio import
+media.videoImport | Video import
+media.waveforms | Waveforms
+media.audioScrubbing | Audio scrubbing
+media.playback | Playback
+media.volumeControls | Volume controls
+media.audioKeyframes | Audio keyframes
+media.fadeControls | Fade controls
+media.markers | Markers
+media.audioReactive | Audio-reactive animation | d=expr.input.audioAmplitude
+media.frequencyBands | Frequency-band analysis
+media.amplitudeDriven | Amplitude-driven animation | d=expr.input.audioAmplitude
+media.beatDetection | Beat detection
+media.audioSynchronization | Audio synchronization
+media.mediaTrimming | Media trimming
+media.mediaRelinking | Media relinking
+media.proxyGeneration | Proxy generation
+media.mediaCaching | Media caching
+media.frameSequences | Frame sequences
+media.evaluateCodecs | Evaluate codec licensing and platform compatibility | c=architectural | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; device support was not tested

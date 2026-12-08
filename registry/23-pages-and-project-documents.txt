@@ -1,0 +1,33 @@
+section: 23. Pages and project documents
+source: Amendment section 4; decision 25
+class: architectural
+phase: 1
+depends: doc.model
+accept: Shown by test on the mixed fixture: the object kind can be created, saved, reloaded, moved and copied on a page in any folder, under the one schema.
+verify: Unit test and property test in the document package; the Phase 0 probe tests are the model (`experiments/phase0/test/document.test.ts`).
+intro: Example folders and pages, as conventions only: Research (Research board, Interviews, Affinity mapping, User journeys); Brand (Logo exploration, Typography, Visual identity); Product (Design system, Application UI, Prototypes); Motion (Hero animation, Sizzle reel, Motion studies); Development (Specifications, Implementation, Testing).
+---
+page.oneDocumentSystem | One document system for research, illustration, UI design and motion graphics; no separate document types | a=One schema and one file format validate every page of the mixed fixture; shown as a probe in Phase 0
+page.inFolders | Every project contains pages organized within folders | d=doc.model | a=A page belongs to exactly one folder path and keeps its id when the path changes
+page.folderConventions | Folder categories (Research, Brand, Product, Motion, Development) are organizational conventions, never restrictive document types | a=Every object kind can be created on a page in every folder
+page.holds.stickyNotes | Pages hold sticky notes | p=2 | d=research.stickyNotes | a=A sticky note is created, edited and saved on a page in any folder
+page.holds.researchEvidence | Pages hold research evidence | p=9
+page.holds.diagrams | Pages hold diagrams | p=9
+page.holds.connectors | Pages hold connectors | p=2 | d=research.connectors | a=A connector joins two objects on a page in any folder and follows them when they move
+page.holds.vectorArtwork | Pages hold vector artwork | a=Paths with fills and strokes are created, edited and saved on any page
+page.holds.typography | Pages hold typography | d=type.point | a=Editable text is created and saved on any page
+page.holds.images | Pages hold images | p=3
+page.holds.video | Pages hold video | p=16
+page.holds.components | Pages hold components | p=5
+page.holds.applicationFrames | Pages hold application frames | d=ui.frames | a=A frame marked as an application frame is created on any page and keeps the mark through save and load
+page.holds.animationObjects | Pages hold animation objects | p=13
+page.holds.compositions | Pages hold compositions | p=13
+page.holds.nodeGraphs | Pages hold node graphs | p=14
+page.holds.specifications | Pages hold specifications | p=2 | d=story.attach | a=A story reference object sits on a page and opens its story
+page.holds.annotations | Pages hold annotations | p=9
+page.copyPasteBetweenPages | Copy and paste editable objects between pages | p=2 | a=Pasted objects are editable objects of the same kinds, with new ids and a recorded origin
+page.researchOntoDesign | FigJam-style research copies directly onto production design pages | p=2 | d=page.copyPasteBetweenPages | a=Sticky notes and a connector copied onto a design page stay editable text, and the connector joins the copies (shown as a probe in Phase 0)
+page.movePreservesIds | Moving objects preserves persistent identifiers and relationships | d=doc.ids.object | a=After a move between pages the id, the trace links and the animation channels are unchanged
+page.duplicateNewIds | Duplicating objects generates new identities and preserves provenance | d=doc.ids.object | a=Every copied object has a new id and names the object it was copied from; links inside the copied set point at the copies
+page.compositionsReusable | Compositions hold their own timing and rendering information and stay reusable objects in the shared project | p=13 | a=One composition is used as a layer in two other compositions and on a page, and moves between pages with its id
+page.presetsKeepFormat | Workspace presets change available tools and panel arrangements, never the fundamental document format | c=interface | d=mode.sharedModel | a=Switching through every preset writes no byte to any document file

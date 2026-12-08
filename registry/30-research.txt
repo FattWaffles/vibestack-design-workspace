@@ -1,0 +1,41 @@
+section: 30. Research
+source: Amendment section 10
+class: product
+phase: 9
+depends: doc.model
+accept: The research object or workflow is made of ordinary editable objects on any compatible page, keeps its links and sources, and survives save, load, move and copy.
+verify: Interaction test, and unit tests of the research commands.
+intro: Research is a first-class capability. Research objects live in the same document as design objects (decision 25).
+---
+research.freeformWhiteboarding | Freeform whiteboarding | d=research.board
+research.stickyNotes | Sticky notes | p=2 | a=A sticky note is created, its text edited, recolored and moved, and it stays editable text after being copied to another page
+research.connectors | Connectors | p=2 | d=research.stickyNotes | a=A connector attaches to two objects and follows them when they move
+research.mindMaps | Mind maps
+research.flowcharts | Flowcharts
+research.affinityMapping | Affinity mapping
+research.userJourneys | User journeys
+research.serviceBlueprints | Service blueprints
+research.personas | Personas
+research.informationArchitecture | Information architecture
+research.competitiveAnalysis | Competitive analysis
+research.interviewNotes | Interview notes
+research.transcripts | Transcripts
+research.researchRepositories | Research repositories
+research.evidenceManagement | Evidence management
+research.citations | Citations
+research.researchSynthesis | Research synthesis
+research.behavioralHypotheses | Behavioral hypotheses
+research.userStories | User stories | p=2 | d=story.author | a=A story drafted on a research page becomes a spec story through one command
+research.acceptanceCriteria | Acceptance criteria | p=2 | d=spec.view | a=The story's rules are listed under it as its acceptance criteria, with their state
+research.prioritization | Prioritization
+research.voting | Voting | l=Voting by several people needs collaboration, Phase 18; a single person's marks come first
+research.annotations | Annotations
+research.traceToDesign | Research-to-design traceability | d=research.evidence | n=The link model is in the Phase 1 schema
+research.editableAnyPage | Research objects are editable on any compatible project page | p=2 | d=page.researchOntoDesign | a=A research object is created and edited on a page in every folder
+research.link.designDecisions | Evidence links directly to design decisions | d=research.evidence
+research.link.components | Evidence links directly to components | d=research.evidence
+research.link.userStories | Evidence links directly to user stories | d=research.evidence
+research.link.implementationArtifacts | Evidence links directly to implementation artifacts | d=research.evidence
+research.link.testResults | Evidence links directly to test results | d=research.evidence
+research.agentsKeepProvenance | Research agents preserve source provenance | d=research.evidence | a=Every finding an agent writes names its sources by link; a finding without a source is refused
+research.observedVsInferred | Observed evidence is distinguished from inferred findings | d=research.evidence | a=Every evidence object is marked observed or inferred; what an agent writes defaults to inferred and shows its sources

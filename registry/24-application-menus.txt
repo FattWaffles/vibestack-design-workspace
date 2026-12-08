@@ -1,0 +1,14 @@
+section: 24. Application menus
+source: Amendment section 5, application menus
+class: interface
+phase: 1
+depends: cmd.registry
+accept: The menu or menu behaviour exists in the top menu bar, and every enabled item dispatches a registered command whose capability is Implemented or Verified.
+verify: Interaction test that walks every menu item.
+---
+menu.composition | Composition menu | p=13 | d=composition.create
+menu.layer | Layer menu | p=13 | d=timeline.multipleLayers
+menu.animation | Animation menu | p=13 | d=animation.addKeyframe
+menu.nestedDropdowns | Nested dropdown menus | a=Submenus open to at least 3 levels, by pointer and by keyboard, and every leaf dispatches a command
+menu.contextualCommands | Contextual commands: an item is offered only where it applies | d=shell.contextMenus | a=An item is enabled only while its command's condition holds for the selection, checked for every item
+menu.searchableCommands | Searchable commands | d=shell.palette | a=Search finds any Implemented command by title or identifier within 50 ms

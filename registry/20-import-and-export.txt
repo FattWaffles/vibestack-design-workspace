@@ -1,0 +1,29 @@
+section: 20. Import and export
+source: section J
+class: product
+depends: io.native
+accept: A fixture file imports to editable objects, or exports to a file that opens in two independent readers; whatever cannot be carried is listed in a report and never dropped silently.
+verify: Round trip test on the format corpus and manual opening in reference readers.
+---
+io.native | Native project files | p=1 | a=Save writes deterministic files, one per page; saving twice gives the same bytes; an edit on one page changes only that page's file
+io.svg.import | SVG import | p=3 | l=CanvasKit converts path data only (demonstrated): SVG files need the product's own reader
+io.svg.export | SVG export | p=3 | l=CanvasKit converts path data only and writes circles as many quadratic curves (demonstrated): SVG files need the product's own writer
+io.pdf.import | PDF import | p=10 | l=CanvasKit has no PDF support (demonstrated): needs another library
+io.pdf.export | PDF export | p=10 | l=CanvasKit has no PDF support (demonstrated): needs another library
+io.png | PNG | p=2 | a=A frame exports to PNG at 1x and 2x with pixels equal to the canvas reference | n=Export in Phase 2, import in Phase 10
+io.jpeg | JPEG | p=10
+io.webp | WebP | p=10
+io.tiff | TIFF | p=10
+io.eps | EPS | p=10 | l=No GPL code may be linked (decision 18); Inkscape as a separate converter process is the candidate route | n=No GPL code, decision 18
+io.css | CSS | p=2 | a=Token values export as CSS variables equal to the token file
+io.html | HTML | p=2 | a=The prototype HTML opens standalone in a browser
+io.react | React components | p=6 | n=Written by agents from Phase 2
+io.tokens | Design tokens | p=2 | a=Tokens round trip with VibeStack's `tokens.json` without loss
+io.eval.ai | Evaluate AI interoperability: format availability, licensing, feasibility | p=10 | n=An evaluation, not a promise of support
+io.eval.psd | Evaluate PSD interoperability: format availability, licensing, feasibility | p=10 | n=An evaluation, not a promise of support
+io.eval.figma | Evaluate Figma interoperability: format availability, licensing, feasibility | p=10 | n=An evaluation, not a promise of support
+export.artboards | Artboard export | p=10
+export.batch | Batch export | p=10
+export.resolutions | Multiple resolutions | p=10
+export.transparent | Transparent backgrounds | p=10
+export.editableVector | Editable vector output | p=3

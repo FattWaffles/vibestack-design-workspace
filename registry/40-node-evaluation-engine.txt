@@ -1,0 +1,17 @@
+section: 40. Node evaluation engine
+source: Amendment section 12, closing; decision 28
+class: architectural
+phase: 14
+depends: cmd.registry
+accept: Shown by unit test on the engine with its own counters and reference graphs.
+verify: Unit test; the Phase 0 probe tests are the model (`experiments/phase0/test/motion.test.ts`).
+intro: The engine is the product's own. The Phase 0 probe ran a small one with 16 node types; that is a probe, not the product engine.
+---
+nodeengine.realEvaluation | A real evaluation engine: every node computes | a=Every registered node type has an evaluation function and a fixture graph with reference outputs; the build fails for a node type without them
+nodeengine.typedDataFlow | Typed data flow between sockets | d=nodeengine.realEvaluation | a=Connecting sockets of different types is refused with a message naming both types; conversion happens only through explicit conversion nodes (shown as a probe in Phase 0)
+nodeengine.evaluationOrder | Defined evaluation order | d=nodeengine.realEvaluation | a=Nodes evaluate in dependency order, the same order on every run, and only nodes the requested output depends on are run
+nodeengine.caching | Caching of node results | d=nodeengine.realEvaluation | a=Asking the same question twice runs zero nodes the second time, by the engine's own counters (shown as a probe in Phase 0)
+nodeengine.dependencyTracking | Dependency tracking | d=nodeengine.caching | a=After one input changes, only the nodes downstream of it run again: 3 of 7 on the fixture graph (shown as a probe in Phase 0)
+nodeengine.validation | Graph validation | d=nodeengine.typedDataFlow | a=Unknown node types, missing sockets, wrong types, doubled inputs and cycles are each reported with the node or edge at fault, and a refused edit leaves the graph valid
+nodeengine.feedbackRules | Explicit feedback-loop rules | d=nodeengine.validation | a=A cycle is refused unless it passes through an explicit previous-frame node; with one, the loop reads the value of the frame before and gives the same result on every run | l=The Phase 0 probe only refuses cycles; the previous-frame node is not built
+nodeengine.noDecorativeNodes | No decorative nodes without functional behavior | d=nodeengine.realEvaluation | a=The Add Node menu lists only node types whose capability is Implemented or Verified

@@ -1,0 +1,14 @@
+section: 43. Effects and compositing: shared requirements
+source: Amendment section 15, closing list
+class: product
+phase: 15
+depends: effect.system
+accept: Shown on the effect fixture for every effect of sections 44 to 51 and of section 13 that is marked compatible: a test walks them all.
+verify: Unit test that walks the effect registry, and reference image tests per effect.
+---
+effect.shared.stacking | Compatible effects support non-destructive stacking | d=effect.nonDestructive
+effect.shared.editableParameters | Compatible effects support editable parameters
+effect.shared.animation | Compatible effects support animation | d=key.allCompatibleProperties
+effect.shared.nodeConnections | Compatible effects support node connections | d=nodeengine.realEvaluation
+effect.shared.reusablePresets | Compatible effects support reusable presets
+effect.shared.agentCommands | Compatible effects support agent-accessible commands | d=cmd.surface.agentTools

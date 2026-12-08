@@ -1,0 +1,33 @@
+section: 58. Command architecture
+source: Amendment section 22; decision 6
+class: architectural
+phase: 1
+depends: cmd.registry
+accept: A test walks every registered command and fails if one lacks the item or breaks the rule.
+verify: Unit test over the registry; the Phase 0 probe tests are the model (`experiments/phase0/test/document.test.ts`).
+---
+command.contract.inputSchemas | Every command defines: input schemas | a=Every command publishes a parameter schema that an agent tool can use directly; the walk finds none without one
+command.contract.validation | Every command defines: validation | d=cmd.validation | a=Parameters that break the schema are refused with a readable message and change nothing
+command.contract.permissions | Every command defines: permissions | a=Every command names one permission; a dispatch without it is refused and changes nothing
+command.contract.affectedIdentifiers | Every command defines: affected identifiers | a=Every result lists the ids of the objects it changed
+command.contract.transactionBoundaries | Every command defines: transaction boundaries | d=doc.transactions | a=All operations of one command apply, or none do
+command.contract.undoBehavior | Every command defines: undo behavior | d=doc.undoRedo | a=One undo restores the exact earlier document for every command
+command.contract.errorHandling | Every command defines: error handling | a=An error is a result with a code and a message, and leaves the document unchanged
+command.contract.executionResults | Every command defines: execution results | a=A command returns a structured value, never only a side effect
+command.contract.provenance | Every command defines: provenance | a=Every transaction records whether a person or an agent ran it, the run, and the command with its version
+command.contract.versionCompatibility | Every command defines: version compatibility | a=Every command has a version; a saved operation log replays under a newer registry or names the command it cannot replay
+page.create | Command: create a page | c=product | d=page.inFolders | a=Creates a page with a name and a folder path in one undoable transaction, and returns its id
+page.moveObject | Command: move objects to another page or parent | c=product | d=page.movePreservesIds | a=Moves the objects and keeps their ids, links and animation channels; a move into the object itself is refused
+research.linkEvidence | Command: link evidence to a target | p=9 | c=product | d=research.evidence | a=Links an evidence object to an object, story, artifact or test result; refuses a source that is not evidence
+composition.create | Command: create a composition | p=13 | c=product | d=page.compositionsReusable
+layer.precompose | Command: precompose layers | p=13 | c=product | d=comp.precompositions
+animation.addKeyframe | Command: add a keyframe | p=13 | c=product | d=composition.create
+animation.setInterpolation | Command: set a keyframe's interpolation | p=13 | c=product | d=animation.addKeyframe
+animation.applyExpression | Command: apply an expression to a property | p=14 | c=product | d=expr.secureSystem
+graph.createNode | Command: create a node in a graph | p=14 | c=product | d=nodeengine.realEvaluation
+graph.connectSockets | Command: connect two sockets | p=14 | c=product | d=nodeengine.typedDataFlow
+graph.evaluate | Command: evaluate a graph output | p=14 | c=product | d=nodeengine.realEvaluation
+render.queueComposition | Command: queue a composition for rendering | p=16 | c=product | d=render.queue.multipleCompositions
+cmd.surface.timeline | The timeline and graph editor invoke the command system | p=13 | d=cmd.registry
+cmd.surface.nodes | The node editor invokes the command system | p=14 | d=cmd.registry
+cmd.noHiddenEditing | No separate hidden editing system for agents | d=cmd.registry | a=A test fails if any code path other than the command registry changes the document; agents get the same commands as menus, with their own permissions

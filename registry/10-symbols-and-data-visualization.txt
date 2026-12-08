@@ -1,0 +1,13 @@
+section: 10. Symbols and data visualization
+source: section B, Symbols and data visualization
+class: product
+depends: ui.components
+accept: Editing the master or the data updates every instance or mark, and the results stay editable.
+verify: Unit test and a reference image test.
+---
+symbol.reusable | Reusable symbols | p=5 | n=Same model as components
+symbol.distribute | Symbol distribution | p=11
+symbol.transform | Symbol transformations | p=11
+chart.editable | Editable charts | p=11
+chart.dataDriven | Data-driven graphics | p=11
+chart.generate | Graph generation | p=11

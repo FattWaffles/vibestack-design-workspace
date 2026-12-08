@@ -1,0 +1,28 @@
+section: 18. VibeStack, build, preview, test and deploy
+source: the product pillars and the proof of concept. Each row names what VibeStack provides in VIBESTACK_INTEGRATION.md
+class: product
+depends: vs.setup
+accept: The step runs against the pinned VibeStack release through the adapter only, its result is shown as VibeStack reported it, and a failure is shown with its output.
+verify: Adapter contract test and an end-to-end journey.
+---
+vs.setup | First-run setup and health check | p=2 | a=Doctor's result is shown item by item, and a failing item names its fix | n=vibestack doctor
+vs.scaffold | Create a project from a VibeStack template | p=2 | a=Creates the application as its own git repository, pinned to the VibeStack release by tarball address (decisions 1 and 38) | n=create-vibestack
+story.author | Write and edit user stories | p=2 | a=A story written in the product appears in `spec/**/*.md` in VibeStack's format and passes the model stage once it has rules | n=spec files
+story.attach | Attach a user story to an object, component or frame | p=2 | a=Attaching links the story to the object's id, and the link survives move, save and load
+spec.view | Read behavioral specifications: each rule shown as proved, simulated or assumed | p=2 | a=Each rule shows proved, simulated or assumed exactly as the check reported
+spec.signOff | Review and sign off changed rules | p=2 | a=Changed rules wait as review items until a person accepts; an agent cannot run accept | n=vibestack accept, by a person only
+build.implement | Invoke VibeStack to implement a story through an agent run | p=2 | a=A run started on a frame with a story ends on a branch whose check fails only on review items, on the reference story
+build.check | Run the check and show every stage | p=2 | a=Every stage result of `vibestack check --json` is shown with passed or failed and its summary | n=vibestack check
+build.counterexample | Show a counterexample as the steps that break a rule | p=6
+preview.app | Functional application preview beside the frame | p=2 | a=The run's application is running beside its frame within 10 seconds of opening the preview
+preview.device | Preview on a phone, simulator or emulator | p=9 | n=vibestack device
+test.verify | Testing and verification: story journeys and page exploration results by story | p=9 | n=vibestack qa, explore stage
+fidelity.report | Design against build comparison | p=2 | a=The frame and the running application are shown side by side at the same size | n=Side by side in Phase 2, overlay difference in Phase 6
+tokens.bridge | Edit design tokens with validation and live update in the preview | p=2 | a=A token edit is validated, refused when contrast fails, and updates the preview without a reload
+catalog.sync | Coded components listed with their props and stories | p=2 | a=The component list equals `catalog.json` after each check | n=catalog.json
+proto.export | Export a frame as prototype HTML for the agent | p=2 | a=A frame exports to prototype HTML that the prototype check stage accepts
+proto.notes | Pinned notes on a frame handed to the agent | p=6 | n=prototype/.notes.json
+spec.stateGraph | State machine view and step-through | p=9
+deploy.plan | Deployment plan | p=12 | n=pnpm deploy:plan
+deploy.run | Deployment | p=12 | n=pnpm run deploy
+vs.remote | Run checks on remote boxes | p=12 | n=vibestack remote

@@ -1,0 +1,45 @@
+section: 28. Property inspector
+source: Amendment section 8
+class: interface
+phase: 1
+depends: workspace.column.inspector
+accept: The section appears only when it applies to the selection, reads the selection's values, and writes them through registered commands in one undoable step.
+verify: Interaction test.
+intro: The inspector sits immediately right of the canvas. It is never replaced by an agent chat window.
+---
+inspector.position | Inspector section: position | a=X and Y show and set the selection's position in page units; Enter applies in one undoable command
+inspector.dimensions | Inspector section: dimensions | a=Width and height show and set the selection's size, with an optional proportion lock
+inspector.rotation | Inspector section: rotation | a=Degrees show and set rotation about the selection's centre
+inspector.anchorPoints | Inspector section: anchor points | p=3 | d=tool.anchorEdit
+inspector.geometry | Inspector section: geometry | d=shell.inspector.geometry | a=Shows the shape's own parameters, such as corner radius, and edits them through commands
+inspector.typography | Inspector section: typography | d=shell.inspector.typography | a=Family, size, weight and alignment of the selected text read and write through commands
+inspector.autoLayout | Inspector section: auto layout | p=5 | d=shell.inspector.autoLayout
+inspector.flexbox | Inspector section: flexbox | p=5 | d=layout.applyAutoLayout
+inspector.gridLayout | Inspector section: grid layout | p=5 | d=layout.applyAutoLayout
+inspector.constraints | Inspector section: constraints | p=5 | d=shell.inspector.constraints
+inspector.responsiveBehavior | Inspector section: responsive behavior | p=5 | d=ui.responsive
+inspector.layoutGrids | Inspector section: layout grids | p=5 | d=shell.inspector.grids
+inspector.spacing | Inspector section: spacing | p=5 | d=layout.applyAutoLayout
+inspector.alignment | Inspector section: alignment | d=object.align | a=The align controls run the align command on the selection
+inspector.fill | Inspector section: fill | d=paint.fill | a=Shows the fill and edits it through commands
+inspector.stroke | Inspector section: stroke | d=paint.stroke | a=Shows the stroke and its width and edits them through commands
+inspector.appearance | Inspector section: appearance | p=4 | d=shell.inspector.appearance
+inspector.effects | Inspector section: effects | p=7 | d=effect.system
+inspector.variables | Inspector section: variables | p=5 | d=ui.variables
+inspector.designTokens | Inspector section: design tokens | p=2 | d=color.tokens | a=A property can be bound to a token and unbound, and shows the token's value while bound
+inspector.componentProperties | Inspector section: component properties | p=5 | d=ui.componentProperties
+inspector.materials | Inspector section: materials | p=17 | c=future
+inspector.animation | Inspector section: animation | p=13 | d=animation.addKeyframe
+inspector.expressions | Inspector section: expressions | p=14 | d=expr.secureSystem
+inspector.interactions | Inspector section: interactions | p=9 | d=shell.inspector.behaviors
+inspector.applicationStates | Inspector section: application states | p=9 | d=ui.interactiveStates
+inspector.userStories | Inspector section: user stories | p=2 | d=story.attach | a=Shows the story attached to the selection and edits its text, written to the spec file through the adapter
+inspector.acceptanceCriteria | Inspector section: acceptance criteria | p=2 | d=spec.view | a=Lists the story's rules with each rule's state as the check reported it
+inspector.researchEvidence | Inspector section: research evidence | p=9 | d=research.evidence
+inspector.implementationReferences | Inspector section: implementation references | p=2 | d=trace.designToCode | a=Lists the code files and lines linked to the selection, with each link's state
+inspector.agentAssignments | Inspector section: agent assignments | p=2 | d=agent.assign.frame | a=Shows the runs assigned to the selection with their state, and starts an assignment
+inspector.collapsibleSections | Collapsible inspector sections | a=Each section collapses and expands, and the state is the same after restart
+inspector.contextSensitive | Context-sensitive controls | a=Only sections that apply to the kinds of object selected are shown, checked for every object kind
+inspector.multiSelection | Multi-selection editing | a=A typed value applies to every selected object in one transaction
+inspector.mixedValues | Mixed property values across a selection | a=Differing values show as mixed; typing a value replaces all of them
+inspector.notReplacedByChat | The inspector is never replaced by an agent chat window | d=workspace.column.agents | a=With the agent window open at 1440 px wide the inspector is still visible and usable

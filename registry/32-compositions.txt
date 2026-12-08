@@ -1,0 +1,21 @@
+section: 32. Compositions
+source: Amendment section 11, compositions; decision 27
+class: product
+phase: 13
+depends: page.compositionsReusable
+accept: On the motion fixture the item is stored in the document, edits through registered commands, and evaluates headless to the reference values at the composition's frame rate.
+verify: Unit test of the motion engine against reference values, and an interaction test.
+---
+comp.nestedCompositions | Nested compositions | a=A composition used as a layer plays on its own clock: local time equals time minus the layer's start, divided by its stretch, exact on the fixture; a composition cannot contain itself (shown as a probe in Phase 0)
+comp.precompositions | Precompositions
+comp.dimensions | Composition dimensions
+comp.frameRates | Frame rates
+comp.duration | Duration
+comp.timecode | Timecode
+comp.workAreas | Work areas
+comp.markers | Markers
+comp.multipleViewers | Multiple composition viewers
+comp.dependencies | Composition dependencies
+comp.proxyAssets | Proxy assets | p=16
+comp.previewQuality | Preview quality
+comp.resolutionControls | Resolution controls

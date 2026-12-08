@@ -1,0 +1,33 @@
+section: 42. Expressions
+source: Amendment section 14; decision 29
+class: product
+phase: 14
+depends: key.allCompatibleProperties
+accept: The expression feature evaluates to the reference values on the expression fixture, gives the same result on every run for the same seed, and passes the hostile input suite.
+verify: Unit test against reference values, and the hostile input suite.
+---
+expr.secureSystem | A secure After Effects-inspired expression system | c=architectural | a=Expressions are parsed and run by the product's own evaluator with a fixed list of names and functions; no JavaScript evaluation exists anywhere in the path
+expr.sandbox.noFilesystem | Expressions run without filesystem access | c=architectural | d=expr.secureSystem | a=Every file, module and global access attempt in the hostile input suite is refused; the Phase 0 probe refused 16 of 16 hostile inputs
+expr.sandbox.noNetwork | Expressions run without network access | c=architectural | d=expr.secureSystem | a=Every network attempt in the hostile input suite is refused
+expr.sandbox.noSystemCommands | Expressions cannot run arbitrary system commands | c=architectural | d=expr.secureSystem | a=Every process and command attempt in the hostile input suite is refused
+expr.sandbox.bounded | Expressions are bounded in length and in work | c=architectural | d=expr.secureSystem | a=An over-long or over-costly expression is refused with a message, and no expression can run forever
+expr.linkCycles | A cycle of property links is an error, never a hang | d=expr.secureSystem | a=Two properties that read each other give an error naming the cycle (shown as a probe in Phase 0)
+expr.nodeEquivalents | Visual node equivalents for expression functions where feasible | d=nodeengine.realEvaluation
+expr.input.time | Expressions driven by time | n=Ran in the Phase 0 probe
+expr.input.mathematics | Expressions driven by mathematics | n=Ran in the Phase 0 probe
+expr.input.variables | Expressions driven by variables
+expr.input.otherProperties | Expressions driven by other object properties | n=Ran in the Phase 0 probe
+expr.input.componentStates | Expressions driven by component states
+expr.input.randomValues | Expressions driven by random values | n=Ran in the Phase 0 probe
+expr.input.noise | Expressions driven by noise | n=Ran in the Phase 0 probe
+expr.input.audioAmplitude | Expressions driven by audio amplitude | p=16
+expr.input.keyframes | Expressions driven by keyframes | n=Ran in the Phase 0 probe
+expr.input.dataInputs | Expressions driven by data inputs
+expr.fn.wiggle | Expression equivalent for wiggle | n=Ran in the Phase 0 probe
+expr.fn.loop | Expression equivalent for loop | n=Ran in the Phase 0 probe
+expr.fn.valueAtTime | Expression equivalent for value at time | n=Ran in the Phase 0 probe
+expr.fn.linearInterpolation | Expression equivalent for linear interpolation | n=Ran in the Phase 0 probe
+expr.fn.easing | Expression equivalent for easing | n=Ran in the Phase 0 probe
+expr.fn.propertyLinking | Expression equivalent for property linking | n=Ran in the Phase 0 probe
+expr.fn.conditionalBehavior | Expression equivalent for conditional behavior | n=Ran in the Phase 0 probe
+expr.fn.seededRandomness | Expression equivalent for seeded randomness | n=Ran in the Phase 0 probe

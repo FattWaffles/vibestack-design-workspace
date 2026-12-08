@@ -1,0 +1,24 @@
+section: 37. Typography animation
+source: Amendment section 11, typography animation
+class: product
+phase: 15
+depends: key.allCompatibleProperties
+accept: The animator changes per unit properties of live text, the text stays editable, and each frame matches the reference image of the fixture.
+verify: Unit test of per unit values, and a reference image test.
+---
+typeanim.characterAnimation | Per-character animation
+typeanim.wordAnimation | Per-word animation
+typeanim.lineAnimation | Per-line animation
+typeanim.rangeSelectors | Range selectors
+typeanim.randomizedSelectors | Randomized selectors
+typeanim.expressionDrivenSelectors | Expression-driven selectors
+typeanim.tracking | Tracking
+typeanim.baselineAnimation | Baseline animation
+typeanim.textPaths | Text on paths
+typeanim.characterRotation | Character rotation
+typeanim.characterScaling | Character scaling
+typeanim.characterOpacity | Character opacity
+typeanim.glyphManipulation | Glyph manipulation
+typeanim.variableFontAnimation | Variable font animation
+typeanim.textReveals | Text reveals
+typeanim.keepEditableText | Animated text stays editable text wherever possible | d=type.point | a=After any type animator is applied, the text content can still be edited and the animation follows the new text

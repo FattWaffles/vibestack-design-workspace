@@ -1,0 +1,17 @@
+section: 48. Effects: procedural generation
+source: Amendment section 15, procedural generation
+class: product
+phase: 15
+depends: effect.system
+accept: The generator is a non-destructive item with editable, animatable parameters and a stored seed; the same parameters and seed give the same pixels on every run.
+verify: Repeat render hash test, and a reference image test.
+---
+effect.generate.fractalNoise | Procedural generation: fractal noise
+effect.generate.turbulentNoise | Procedural generation: turbulent noise
+effect.generate.gradientRamps | Procedural generation: gradient ramps
+effect.generate.checkerboards | Procedural generation: checkerboards
+effect.generate.grids | Procedural generation: grids
+effect.generate.radioWaves | Procedural generation: radio waves
+effect.generate.lightning | Procedural generation: lightning-style effects
+effect.generate.particles | Procedural generation: particles
+effect.generate.proceduralPatterns | Procedural generation: procedural patterns

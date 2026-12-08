@@ -1,0 +1,16 @@
+section: 56. Workspace presets
+source: Amendment section 20; decision 24
+class: interface
+phase: 5
+depends: shell.workspaces
+accept: Choosing the preset shows its tools and panel arrangement, writes no byte to any document file, and the approved default arrangement can be restored with one command.
+verify: Interaction test plus a comparison of the files before and after.
+---
+preset.graphicDesign | Workspace preset: graphic design | p=3 | d=mode.design
+preset.illustration | Workspace preset: illustration | p=3 | d=mode.design
+preset.uiDesign | Workspace preset: UI design | d=mode.design
+preset.designSystems | Workspace preset: design systems
+preset.compositing | Workspace preset: compositing | p=15
+preset.proceduralDesign | Workspace preset: procedural design | p=14
+preset.customizable | Presets are customizable and can be saved | d=shell.workspaces
+preset.defaultAlwaysAvailable | The approved default workspace layout stays available | p=1 | d=workspace.order | a=One command restores the approved default arrangement from any state

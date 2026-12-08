@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phase 0 layout probe</title>
+<style>
+  :root { --line: #d0d0d0; --panel: #f6f6f6; --text: #1d1d1d; --muted: #777; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; font: 13px/1.618 system-ui, sans-serif; color: var(--text); background: #fff; overflow: hidden; }
+  #shell { display: grid; grid-template-rows: 34px 34px 1fr; height: 100%; }
+  #menubar, #controlbar { display: flex; align-items: center; gap: 13px; padding: 0 13px; border-bottom: 1px solid var(--line); background: var(--panel); white-space: nowrap; overflow: hidden; }
+  #menubar span { color: var(--muted); }
+  #menubar b, #controlbar b { margin-left: auto; font-weight: 400; color: #a04000; }
+  #body { display: flex; min-height: 0; }
+  #explorer { width: 233px; flex: none; border-right: 1px solid var(--line); background: var(--panel); position: relative; overflow: hidden; }
+  #explorer.collapsed { width: 34px; }
+  #explorer.collapsed .tree { display: none; }
+  #explorer .grip { position: absolute; right: 0; top: 0; bottom: 0; width: 5px; cursor: col-resize; }
+  #explorer button { width: 34px; height: 34px; border: 0; background: none; cursor: pointer; font-size: 13px; }
+  #explorer .tree { padding: 0 8px 8px 13px; color: var(--muted); }
+  #toolrail { width: 55px; flex: none; border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 8px; }
+  #toolrail i { width: 34px; height: 34px; border: 1px dashed #bbb; border-radius: 5px; display: block; }
+  #dock { flex: 1; min-width: 0; position: relative; }
+  .pane { height: 100%; padding: 8px 13px; color: var(--muted); overflow: auto; background: #fff; }
+  .pane h4 { margin: 0 0 5px; font-size: 13px; color: var(--text); }
+  .canvaswrap { position: relative; height: 100%; background: #e9e9e9; overflow: hidden; }
+  .canvaswrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .canvaswrap .tag { position: absolute; left: 8px; top: 8px; background: #fff; padding: 2px 8px; border-radius: 3px; font-size: 11px; }
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="menubar"><span>File</span><span>Edit</span><span>Object</span><span>Type</span><span>Select</span><span>Composition</span><span>Layer</span><span>Effect</span><span>Animation</span><span>View</span><span>Window</span><span>Agents</span><span>Help</span><b>Layout probe. Menus and panels are empty on purpose: nothing here is a feature.</b></div>
+  <div id="controlbar"><span>Contextual toolbar</span><b id="status">loading</b></div>
+  <div id="body">
+    <aside id="explorer" data-col="explorer"><button id="toggle" title="Collapse or expand the project explorer">&#9776;</button><div class="tree">Project explorer<br>Research<br>&nbsp;&nbsp;Research board<br>Brand<br>Product<br>&nbsp;&nbsp;Application UI<br>Motion<br>Development</div><div class="grip"></div></aside>
+    <nav id="toolrail" data-col="toolrail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></nav>
+    <main id="dock"></main>
+  </div>
+</div>
+<script src="/node_modules/dockview-core/dist/dockview-core.min.js"></script>
+<script src="/node_modules/canvaskit-wasm/bin/full/canvaskit.js"></script>
+<script>
+const dv = window["dockview-core"];
+const $ = (s) => document.querySelector(s);
+const TITLES = { layers: "Layers, components, assets", canvas: "Canvas", inspector: "Inspector", agents: "Agents", timeline: "Timeline", graphEditor: "Graph editor", nodes: "Node editor", history: "Versions" };
+const els = {};
+let CK = null, surface = null, canvasEl = null, glMode = "none", shapes = [], paints = [];
+
+const api = dv.createDockview($("#dock"), {
+  theme: dv.themeLight,
+  createComponent: ({ id }) => {
+    const element = document.createElement("div");
+    if (id === "canvas") { element.className = "canvaswrap"; element.innerHTML = '<canvas></canvas><div class="tag" id="canvastag">canvas</div>'; canvasEl = element.querySelector("canvas"); }
+    else { element.className = "pane"; element.innerHTML = `<h4>${TITLES[id]}</h4>empty placeholder`; }
+    element.dataset.col = id; els[id] = element;
+    return { element, init() {} };
+  },
+});
+const add = (id, position, extra = {}) => api.addPanel({ id, component: "pane", title: TITLES[id], position, ...extra });
+add("canvas");
+add("layers", { referencePanel: "canvas", direction: "left" }, { initialWidth: 233 });
+add("inspector", { referencePanel: "canvas", direction: "right" }, { initialWidth: 233 });
+add("agents", { referencePanel: "inspector", direction: "right" }, { initialWidth: 233 });
+add("timeline", { referencePanel: "canvas", direction: "below" }, { initialHeight: 233 });
+add("graphEditor", { referencePanel: "timeline", direction: "within" }, { inactive: true });
+add("nodes", { referencePanel: "timeline", direction: "within" }, { inactive: true });
+add("history", { referencePanel: "timeline", direction: "within" }, { inactive: true });
+const DEFAULT = api.toJSON();
+
+// explorer: retractable, resizable, remembered. It sits outside the dock so the tool rail can never be pushed away from it.
+const explorer = $("#explorer");
+const saveShell = () => localStorage.setItem("probe.shell", JSON.stringify({ collapsed: explorer.classList.contains("collapsed"), width: explorer.dataset.width ?? 233, dock: api.toJSON() }));
+$("#toggle").onclick = () => { explorer.classList.toggle("collapsed"); explorer.style.width = explorer.classList.contains("collapsed") ? "" : (explorer.dataset.width ?? 233) + "px"; saveShell(); };
+explorer.querySelector(".grip").onpointerdown = (e) => {
+  const move = (m) => { const w = Math.max(144, Math.min(377, m.clientX)); explorer.dataset.width = w; explorer.style.width = w + "px"; };
+  const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); saveShell(); };
+  addEventListener("pointermove", move); addEventListener("pointerup", up); e.preventDefault();
+};
+
+const rect = (el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 0 && r.height > 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 }; };
+let seed = 12345;
+const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+function makeShapes(count, size) {
+  for (const s of shapes) s.delete();
+  seed = 12345; shapes = [];
+  const r = count <= 1000 ? 28 : count <= 10000 ? 12 : 6;
+  for (let k = 0; k < count; k++) {
+    const b = new CK.PathBuilder(), cx = rnd() * size, cy = rnd() * size, n = 8;
+    const pts = Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, rr = r * (0.6 + rnd() * 0.6); return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; });
+    b.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 0; i < n; i++) { const p = pts[(i + 1) % n], q = pts[i]; b.cubicTo(q[0] + (rnd() - 0.5) * r, q[1] + (rnd() - 0.5) * r, p[0] + (rnd() - 0.5) * r, p[1] + (rnd() - 0.5) * r, p[0], p[1]); }
+    b.close(); shapes.push(b.detach());
+  }
+}
+function fitSurface(px) {
+  const w = px ?? Math.max(2, Math.round(canvasEl.clientWidth * devicePixelRatio)), h = px ?? Math.max(2, Math.round(canvasEl.clientHeight * devicePixelRatio));
+  if (surface && canvasEl.width === w && canvasEl.height === h) return;
+  surface?.delete(); canvasEl.width = w; canvasEl.height = h;
+  surface = CK.MakeWebGLCanvasSurface(canvasEl); glMode = surface ? "WebGL" : "software";
+  if (!surface) surface = CK.MakeSWCanvasSurface(canvasEl);
+}
+function drawFrame(offset = 0, scale = 1) {
+  const c = surface.getCanvas();
+  c.clear(CK.WHITE); c.save(); c.scale(scale, scale); c.translate(offset, 0);
+  for (let i = 0; i < shapes.length; i++) { c.drawPath(shapes[i], paints[i % 16][0]); c.drawPath(shapes[i], paints[i % 16][1]); }
+  c.restore(); surface.flush();
+}
+const gl = () => canvasEl.getContext("webgl2") ?? canvasEl.getContext("webgl");
+const stats = (a) => { const s = [...a].sort((x, y) => x - y); const at = (p) => +s[Math.min(s.length - 1, Math.floor(s.length * p))].toFixed(2); return { p50: at(0.5), p99: at(0.99), max: at(1), n: s.length }; };
+
+window.probe = {
+  rects: () => ({ viewport: [innerWidth, innerHeight], menubar: rect($("#menubar")), controlbar: rect($("#controlbar")), explorer: rect(explorer), toolrail: rect($("#toolrail")),
+    ...Object.fromEntries(Object.entries(els).filter(([, el]) => el.isConnected && el.offsetParent).map(([id, el]) => [id, rect(el)])) }),
+  order: () => { const r = window.probe.rects(); return ["explorer", "toolrail", "layers", "canvas", "inspector", "agents"].map((k) => [k, r[k]?.x ?? null]); },
+  collapseExplorer: (on) => { if (explorer.classList.contains("collapsed") !== on) $("#toggle").click(); return rect(explorer); },
+  setWidth: (id, width) => { api.getPanel(id).api.setSize({ width }); return rect(els[id]); },
+  setHeight: (id, height) => { api.getPanel(id).api.setSize({ height }); return rect(els[id]); },
+  hide: (id, hidden) => { api.getPanel(id).group.api.setVisible(!hidden); return window.probe.rects(); },
+  float: (id) => { api.addFloatingGroup(api.getPanel(id), { position: { left: 300, top: 120 }, width: 377, height: 233 }); return { location: api.getPanel(id).api.location.type, rect: rect(els[id]) }; },
+  popout: async (id) => { try { const okPop = await api.addPopoutGroup(api.getPanel(id)); return { opened: okPop, location: api.getPanel(id).api.location.type }; } catch (e) { return { opened: false, error: String(e) }; } },
+  dockBack: (id, ref, direction) => { api.getPanel(id).api.moveTo({ group: api.getPanel(ref).group, position: direction }); return api.getPanel(id).api.location.type; },
+  save: () => { saveShell(); return localStorage.getItem("probe.shell").length; },
+  restore: () => { const s = JSON.parse(localStorage.getItem("probe.shell")); api.fromJSON(s.dock); return window.probe.order(); },
+  reset: () => { api.fromJSON(DEFAULT); return window.probe.order(); },
+  renderer: () => ({ mode: glMode, canvas: [canvasEl.width, canvasEl.height], dpr: devicePixelRatio, gpu: (() => { const g = gl(); const e = g?.getExtension("WEBGL_debug_renderer_info"); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : "unknown"; })() }),
+  // full frames of N curved shapes, filled and stroked, on a fixed 2048 square surface; finish() waits for the GPU so the time is real
+  bench: (count, frames = 20) => {
+    fitSurface(2048); makeShapes(count, 2048);
+    const times = [];
+    for (let f = 0; f < frames + 3; f++) { const t = performance.now(); drawFrame(f % 7); gl()?.finish(); if (f >= 3) times.push(performance.now() - t); }
+    const zoom = [];
+    for (let f = 0; f < frames; f++) { const t = performance.now(); drawFrame(-600 - f, 8); gl()?.finish(); zoom.push(performance.now() - t); }
+    fitSurface();
+    return { shapes: count, mode: glMode, fullFrameMs: stats(times), zoomedInFrameMs: stats(zoom) };
+  },
+  // draw the scene once, keep it as a GPU image, then pan that image: what a tile cache would cost per frame
+  cacheBench: (count, frames = 30) => {
+    fitSurface(2048); makeShapes(count, 2048); drawFrame(); gl()?.finish();
+    const img = surface.makeImageSnapshot(), c = surface.getCanvas(), times = [];
+    for (let f = 0; f < frames + 3; f++) { const t = performance.now(); c.clear(CK.WHITE); c.drawImage(img, f % 40, 0); surface.flush(); gl()?.finish(); if (f >= 3) times.push(performance.now() - t); }
+    img.delete(); fitSurface();
+    return { shapes: count, panFrameFromCachedImageMs: stats(times) };
+  },
+  // how long is the main thread ever unavailable? A message loop is used because a hidden page slows timers and animation frames, not messages
+  responsiveness: (seconds = 5, rate = 200) => {
+    const run = (withStream) => new Promise((done) => {
+      const ch = new MessageChannel(), gaps = []; let last = performance.now(), events = 0;
+      const es = withStream ? new EventSource(`/events?rate=${rate}`) : null;
+      if (es) es.onmessage = (m) => { events++; const j = JSON.parse(m.data); if (events % 20 === 0) els.agents.textContent = `event ${j.n}: ${j.tool} ${j.file}`; };
+      const end = last + seconds * 1000;
+      ch.port1.onmessage = () => { const now = performance.now(); gaps.push(now - last); last = now; if (now < end) ch.port2.postMessage(0); else { es?.close(); done({ events, turns: gaps.length, mainThreadGapMs: stats(gaps) }); } };
+      ch.port2.postMessage(0);
+    });
+    return run(false).then((quiet) => run(true).then((busy) => ({ quiet, withAgentStream: busy, hidden: document.hidden })));
+  },
+  // the interface keeps animating a 1000 shape canvas while a busy agent event stream arrives
+  streamTest: (seconds = 6, rate = 200) => new Promise((resolve) => {
+    fitSurface(); makeShapes(1000, Math.max(canvasEl.width, canvasEl.height));
+    const log = els.agents; let events = 0, last = performance.now(), frame = 0; const gaps = [], draws = [];
+    const es = new EventSource(`/events?rate=${rate}`);
+    es.onmessage = (m) => { events++; const j = JSON.parse(m.data); if (events % 20 === 0) log.textContent = `event ${j.n}: ${j.tool} ${j.file}`; };
+    const end = performance.now() + seconds * 1000;
+    const tick = (now) => {
+      gaps.push(now - last); last = now;
+      const t = performance.now(); drawFrame(Math.sin(frame++ / 20) * 30); draws.push(performance.now() - t);
+      if (now < end) requestAnimationFrame(tick); else { es.close(); resolve({ seconds, eventsReceived: events, frames: frame, frameIntervalMs: stats(gaps.slice(2)), drawCallMs: stats(draws), hidden: document.hidden }); }
+    };
+    requestAnimationFrame(tick);
+  }),
+};
+
+CanvasKitInit({ locateFile: (f) => "/node_modules/canvaskit-wasm/bin/full/" + f }).then((ck) => {
+  CK = ck;
+  paints = Array.from({ length: 16 }, () => { const f = new CK.Paint(); f.setAntiAlias(true); f.setColor(CK.Color4f(rnd(), rnd(), rnd(), 0.9)); const s = new CK.Paint(); s.setAntiAlias(true); s.setStyle(CK.PaintStyle.Stroke); s.setStrokeWidth(1.5); s.setColor(CK.Color4f(0, 0, 0, 1)); return [f, s]; });
+  fitSurface(); makeShapes(300, Math.max(canvasEl.width, canvasEl.height)); drawFrame();
+  new ResizeObserver(() => { fitSurface(); drawFrame(); $("#canvastag").textContent = `canvas ${canvasEl.clientWidth} by ${canvasEl.clientHeight}, ${glMode}`; }).observe(canvasEl);
+  $("#status").textContent = "ready: " + glMode; window.probe.ready = true;
+});
+</script>
+</body>
+</html>

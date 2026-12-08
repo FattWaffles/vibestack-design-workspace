@@ -1,0 +1,93 @@
+section: 39. Node categories
+source: Amendment section 12, node categories
+class: product
+phase: 14
+depends: nodeengine.realEvaluation
+accept: The node type is registered with typed input and output sockets, evaluates to the reference values on its fixture graph, refuses a wrongly typed connection, and is added, connected and evaluated through `graph.createNode`, `graph.connectSockets` and `graph.evaluate`.
+verify: Unit test per node type against reference values.
+---
+node.event.click | Event node: click
+node.event.hover | Event node: hover
+node.event.scroll | Event node: scroll
+node.event.drag | Event node: drag
+node.event.keyboard | Event node: keyboard
+node.event.pointerMovement | Event node: pointer movement
+node.event.pageLoad | Event node: page load
+node.event.componentStateChanges | Event node: component state changes
+node.event.timelineEvents | Event node: timeline events
+node.event.dataChanges | Event node: data changes
+node.transform.position | Transform node: position
+node.transform.rotation | Transform node: rotation
+node.transform.scale | Transform node: scale
+node.transform.skew | Transform node: skew
+node.transform.perspective | Transform node: perspective
+node.transform.coordinateTransformation | Transform node: coordinate transformation
+node.geometry.shapeGeneration | Geometry node: shape generation
+node.geometry.pathManipulation | Geometry node: path manipulation
+node.geometry.booleanOperations | Geometry node: boolean operations
+node.geometry.extrusion | Geometry node: extrusion | p=17 | c=future
+node.geometry.morphing | Geometry node: morphing
+node.geometry.repetition | Geometry node: repetition
+node.geometry.deformation | Geometry node: deformation
+node.geometry.displacement | Geometry node: displacement
+node.geometry.proceduralGeometry | Geometry node: procedural geometry
+node.appearance.color | Appearance node: color
+node.appearance.opacity | Appearance node: opacity
+node.appearance.fill | Appearance node: fill
+node.appearance.stroke | Appearance node: stroke
+node.appearance.gradients | Appearance node: gradients
+node.appearance.patterns | Appearance node: patterns
+node.appearance.textures | Appearance node: textures
+node.appearance.materials | Appearance node: materials | p=17 | c=future
+node.appearance.blur | Appearance node: blur
+node.appearance.dither | Appearance node: dither
+node.appearance.noise | Appearance node: noise
+node.appearance.blending | Appearance node: blending
+node.timing.time | Timing node: time | n=A node of this kind ran in the Phase 0 probe
+node.timing.delay | Timing node: delay
+node.timing.duration | Timing node: duration
+node.timing.loops | Timing node: loops
+node.timing.sequences | Timing node: sequences
+node.timing.stagger | Timing node: stagger
+node.timing.timeRemapping | Timing node: time remapping
+node.timing.frameSampling | Timing node: frame sampling
+node.physics.springs | Physics node: springs | n=A node of this kind ran in the Phase 0 probe
+node.physics.bounce | Physics node: bounce
+node.physics.elasticity | Physics node: elasticity
+node.physics.inertia | Physics node: inertia
+node.physics.gravity | Physics node: gravity
+node.physics.friction | Physics node: friction
+node.physics.damping | Physics node: damping
+node.math.arithmetic | Mathematics node: arithmetic | n=A node of this kind ran in the Phase 0 probe
+node.math.trigonometry | Mathematics node: trigonometry | n=A node of this kind ran in the Phase 0 probe
+node.math.noise | Mathematics node: noise | n=A node of this kind ran in the Phase 0 probe
+node.math.randomValues | Mathematics node: random values
+node.math.interpolation | Mathematics node: interpolation
+node.math.normalization | Mathematics node: normalization
+node.math.rangeMapping | Mathematics node: range mapping | n=A node of this kind ran in the Phase 0 probe
+node.math.vectorOperations | Mathematics node: vector operations
+node.logic.conditions | Logic node: conditions
+node.logic.comparisons | Logic node: comparisons | n=A node of this kind ran in the Phase 0 probe
+node.logic.switches | Logic node: switches | n=A node of this kind ran in the Phase 0 probe
+node.logic.booleanLogic | Logic node: boolean logic
+node.logic.stateMachines | Logic node: state machines
+node.logic.eventRouting | Logic node: event routing
+node.data.variables | Data node: variables
+node.data.designTokens | Data node: design tokens
+node.data.componentProperties | Data node: component properties
+node.data.applicationState | Data node: application state
+node.data.authorizedExternalData | Data node: authorized external data | l=Only sources the person has authorized; a graph has no open network access
+node.compositing.imageInputs | Compositing node: image inputs | p=15
+node.compositing.masks | Compositing node: masks | p=15
+node.compositing.alphaChannels | Compositing node: alpha channels | p=15
+node.compositing.blendOperations | Compositing node: blend operations | p=15
+node.compositing.colorCorrection | Compositing node: color correction | p=15
+node.compositing.channelManipulation | Compositing node: channel manipulation | p=15
+node.compositing.renderPasses | Compositing node: render passes | p=15
+node.output.objectProperties | Output node: object properties
+node.output.geometry | Output node: geometry
+node.output.materials | Output node: materials | p=17 | c=future
+node.output.animationChannels | Output node: animation channels | n=A node of this kind drove a property in the Phase 0 probe
+node.output.componentStates | Output node: component states
+node.output.renderedFrames | Output node: rendered frames | p=16
+node.output.applicationBehaviors | Output node: application behaviors

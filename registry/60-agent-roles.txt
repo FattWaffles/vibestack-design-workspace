@@ -1,0 +1,21 @@
+section: 60. Agent roles
+source: Amendment section 23, agent roles
+class: future
+phase: 6
+depends: harness.lifecycle
+accept: The role is a saved configuration of instructions, allowed commands, tools and autonomy class; a run in that role stays inside its allowed commands on the role's reference task, and its output is editable.
+verify: End-to-end journey per role on its reference task.
+---
+role.uxResearcher | Agent role: UX researcher | p=9
+role.graphicDesigner | Agent role: graphic designer
+role.illustrator | Agent role: illustrator
+role.productDesigner | Agent role: product designer
+role.motionDesigner | Agent role: motion designer | p=13
+role.creativeDirector | Agent role: creative director
+role.designSystemsSpecialist | Agent role: design systems specialist
+role.accessibilitySpecialist | Agent role: accessibility specialist | p=9
+role.frontendEngineer | Agent role: frontend engineer | p=2 | c=product | a=The build run of the proof of concept is this role: it implements a story in its worktree and ends with only review items failing
+role.backendEngineer | Agent role: backend engineer
+role.testingSpecialist | Agent role: testing specialist
+role.performanceSpecialist | Agent role: performance specialist | p=12
+role.documentationSpecialist | Agent role: documentation specialist

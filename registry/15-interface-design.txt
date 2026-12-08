@@ -1,0 +1,24 @@
+section: 15. Interface design
+source: section G
+class: product
+depends: ui.frames
+accept: Layout results match the layout fixture within 0.5 px, and component, variant and token relations survive save, load, copy and undo.
+verify: Unit test and property test.
+---
+ui.frames | Frames | p=1 | a=A frame clips its content, can be a top-level artboard, and moves its children with it
+ui.nestedFrames | Nested frames | p=1 | a=Frames nest to any depth; child positions are relative to the parent
+ui.responsive | Responsive layouts | p=5
+layout.applyAutoLayout | Auto layout | p=5 | n=Example command in the brief
+ui.grids | Grids | p=5
+ui.constraints | Constraints | p=5
+ui.components | Reusable components | p=5
+component.createVariant | Variants | p=5 | n=Example command in the brief
+ui.componentProperties | Component properties | p=5
+ui.variables | Variables | p=5
+ui.tokens | Tokens | p=5 | n=Color tokens in Phase 2
+ui.themes | Themes | p=5
+ui.overrides | Overrides | p=5
+ui.sharedLibraries | Shared libraries | p=12
+ui.interactiveStates | Interactive states | p=9
+ui.prototypeConnections | Prototype connections | p=9
+ui.vectorInComponents | Vector artwork inside interface components stays editable | p=5

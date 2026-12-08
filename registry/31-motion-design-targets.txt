@@ -1,0 +1,20 @@
+section: 31. Motion design targets
+source: Amendment section 11, opening
+class: future
+phase: 16
+depends: workspace.bottom.timeline
+accept: A reference project of this kind is made end to end inside the product, with editable sources, and rendered or exported.
+verify: A reference project kept in the test corpus, with manual review by Josie of the result.
+intro: Motion design is not reduced to application transitions or simple animated SVGs. The long-term target is professional motion graphics, animation and compositing. These rows are the kinds of work a person should eventually be able to produce.
+---
+motion.target.brandFilms | Produce brand films
+motion.target.sizzleReels | Produce sizzle reels
+motion.target.animatedIdentities | Produce animated identities
+motion.target.kineticTypography | Produce kinetic typography
+motion.target.motionGraphicsAdvertisements | Produce motion graphics advertisements
+motion.target.titleSequences | Produce title sequences
+motion.target.explainerVideos | Produce explainer videos
+motion.target.experimentalGraphics | Produce experimental graphics
+motion.target.productDemonstrations | Produce product demonstrations
+motion.target.interactiveAnimations | Produce interactive animations | p=14
+motion.target.videoComposites | Produce video composites

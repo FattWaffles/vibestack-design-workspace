@@ -1,0 +1,20 @@
+section: 41. Synchronized motion editing
+source: Amendment section 13; decision 27
+class: product
+phase: 14
+depends: key.allCompatibleProperties, nodeengine.realEvaluation
+accept: The step is done on the motion fixture through registered commands, and the resulting channel data is the same whichever editor made the edit.
+verify: Unit test on the channel data, and an end-to-end journey across the four editors.
+---
+motion.sync.sharedData | The timeline, graph editor, node editor and property inspector operate on compatible underlying animation data | a=An edit made in any one of the four shows in the other three within one frame, because all four read and write the same channel through the same commands
+motion.sync.conflictRules | Explicit rules for conflicts between keyframes, expressions, procedural nodes and interactive state | d=motion.sync.sharedData | a=One property resolves in a fixed, documented order: base value, keyframes, node driver, expression, interactive state; the inspector names the source that decides the shown value (the order through expression was shown as a probe in Phase 0)
+motion.sync.noSilentOverwrite | Switching editing paradigms never silently overwrites existing animation data | d=motion.sync.sharedData | a=Adding a driver or an expression to a keyframed property keeps the keyframes; converting to keyframes is an explicit command that keeps the driver and expression, switched off; one undo restores them (shown as a probe in Phase 0)
+motion.sync.shadowWarning | A value typed while a later source decides the result is stored and reported, never lost | d=motion.sync.conflictRules | a=The command's result carries a warning that names the source deciding the shown value (shown as a probe in Phase 0)
+motion.sync.createKeyframe | A person can: create a keyframe manually | p=13 | d=animation.addKeyframe
+motion.sync.adjustEasing | A person can: adjust its easing in the graph editor | p=13 | d=animation.setInterpolation
+motion.sync.driveThroughNodes | A person can: drive a compatible property through nodes
+motion.sync.modifyThroughExpression | A person can: modify a property through an expression | d=animation.applyExpression
+motion.sync.inspectValue | A person can: inspect the resulting value
+motion.sync.previewAnimation | A person can: preview the animation | p=13 | d=key.allCompatibleProperties
+motion.sync.assignAgent | A person can: assign an agent to improve it | d=agentwin.assign.compositions
+motion.sync.reviewAlternatives | A person can: review alternative versions | d=agent.alternatives

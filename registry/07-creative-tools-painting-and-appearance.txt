@@ -1,0 +1,18 @@
+section: 7. Creative tools: painting and appearance
+source: section B, Painting and appearance
+class: product
+depends: cmd.registry, shell.canvas
+accept: The painted result matches the reference image for its fixture within the stated tolerance on the CPU path, and the paint stays editable afterward.
+verify: Reference image test.
+---
+tool.eyedropper | Eyedropper | p=4
+paint.fill | Fill | p=1 | a=A solid fill renders the reference pixel color and round trips through save and load
+paint.stroke | Stroke | p=1 | a=A stroke of a given width covers half that width either side of the path on the reference image
+tool.gradient | Gradient | p=4
+tool.gradientMesh | Gradient mesh | p=4
+tool.livePaint | Live paint | p=11
+tool.blend | Blend | p=4
+brush.custom | Custom brushes | p=4
+pattern.use | Patterns | p=4
+symbol.use | Symbols | p=5 | n=Same model as components
+style.graphic | Graphic styles | p=4

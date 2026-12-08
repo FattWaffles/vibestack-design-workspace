@@ -1,0 +1,15 @@
+section: 50. Effects: temporal
+source: Amendment section 15, temporal effects
+class: product
+phase: 15
+depends: effect.system
+accept: The effect reads other frames of its source through the frame cache, and every output frame matches the reference frame of the fixture.
+verify: Reference image test per frame.
+---
+effect.time.echo | Temporal effect: echo
+effect.time.frameBlending | Temporal effect: frame blending
+effect.time.posterizeTime | Temporal effect: posterize time
+effect.time.freezeFrame | Temporal effect: freeze frame
+effect.time.timeDisplacement | Temporal effect: time displacement
+effect.time.motionTrails | Temporal effect: motion trails
+effect.time.opticalFlow | Temporal effect: optical-flow architecture | p=17 | c=future | l=Architecture only at first: the interface for a frame interpolation engine is defined, the engine is chosen later
