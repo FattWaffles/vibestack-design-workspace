@@ -20,7 +20,7 @@ harness.scopedMemory | Scoped memory
 harness.toolRegistration | Tool registration
 harness.mcpIntegration | MCP integration | l=Which protocol revisions each driver accepts is unverified (audit)
 harness.skillsPlugins | Skills and plugins
-harness.permissions | Permissions | p=2 | a=The host sets allowed and denied tools per run; denied calls are counted and shown (10 were denied in the Phase 0 probe run)
+harness.permissions | Permissions | p=2 | a=The host sets allowed and denied tools per run; denied calls are counted and shown (10 were refused in the Phase 0 probe run) | l=Found in Phase 0: the allow list is not a closed list. 14 of 24 shell commands that were not on the host's list still ran (33 shell commands in all, 9 of them on the list). Enforcement needs a host-owned guard and a sandbox, both unverified
 harness.executionBudgets | Execution budgets | p=2 | a=A time budget and a cost budget each stop the run when reached
 harness.tokenMonitoring | Token monitoring | p=2 | a=Token totals per run are read from the driver's result event
 harness.costMonitoring | Cost monitoring | p=2 | a=Cost per run is read from the driver's result event and summed across runs | l=Cost across different vendors is the host's own sum; no driver provides it (audit)

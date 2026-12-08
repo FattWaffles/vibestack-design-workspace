@@ -16,5 +16,5 @@ motion.target.titleSequences | Produce title sequences
 motion.target.explainerVideos | Produce explainer videos
 motion.target.experimentalGraphics | Produce experimental graphics
 motion.target.productDemonstrations | Produce product demonstrations
-motion.target.interactiveAnimations | Produce interactive animations | p=14
+motion.target.interactiveAnimations | Produce interactive animations | p=14 | l=In a generated application this code is under VibeStack's lint, which refused timers, animation frames and effect hooks (demonstrated on a canvas component). The allowed route for timed behaviour there is unverified
 motion.target.videoComposites | Produce video composites

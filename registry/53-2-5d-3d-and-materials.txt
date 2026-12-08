@@ -26,4 +26,4 @@ three.typography3d | 3D typography
 three.particleSystems | Particle systems
 three.instancing | Instancing
 three.renderPasses | Render passes
-three.evaluateSeparateEngine | Evaluate whether 3D rendering should use a separate modular engine | c=architectural | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07: a separate engine is the suspected answer
+three.evaluateSeparateEngine | Evaluate whether 3D rendering should use a separate modular engine | c=architectural | p=11 | d=none | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07: a separate engine is the suspected answer | a=A written evaluation exists that compares a separate 3D engine with extending the 2D renderer, with the licence of each candidate, the measured cost of passing a frame between the engines, and a recommendation | v=Review of the written evaluation against that list; the frame cost comes from a spike that is kept

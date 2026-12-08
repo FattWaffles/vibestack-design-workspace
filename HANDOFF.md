@@ -30,7 +30,7 @@ This repository holds the specification of a professional creative workspace and
 |---|---|
 | Product requirements (`PRODUCT_SPEC.md`, `WORKSPACE_SPEC.md`, the registry) | Stable as requirements. Josie's master amendment of 2026-12-07 is folded in. Only she removes or changes a requirement |
 | Workspace order and panel list | Approved and fixed |
-| Architecture and decisions 23 to 40 | Proposed. Waiting for review. Do not build on them as if settled |
+| Architecture and the forty decisions | Each decision carries its own status in `DECISIONS.md`. Accepted by the amendment: 2, 23, 24 and 36, and decision 1 in principle. Decisions 25, 26 and 32 are accepted as requirements and their designs are Proposed. Decision 13 is replaced by 40. Every other decision, among 1 to 22 as well as 23 to 40, and the architecture are Proposed, Candidate or Pending spike. All wait for review. Do not build on them as if settled |
 | Probes under `experiments/phase0/` | Working and tested (16 tests), but throwaway. They show feasibility. They are not the start of the product and must not be imported by product code |
 | User stories in VibeStack form (`spec/`) | **None yet.** This repository is not a VibeStack project. See the next section |
 | Visual design | Layout and proportion are written. Typeface, accent color, icon style, theme and density are open choices for Josie. There are no mock-ups |
@@ -38,7 +38,7 @@ This repository holds the specification of a professional creative workspace and
 
 ## VibeStack and this repository
 
-- VibeStack v0.4.0 was run in a separate throwaway project, not here. That project is not in git.
+- VibeStack v0.4.0 was run in a throwaway project of its own, but that project was scaffolded at `experiments/.sandbox/vs-probe`, inside this working folder. That is how the scaffolder came to register a git hook in this repository (undone the same day). The folder is ignored by git and is a separate git repository on Josie's machine. It is a leftover of Phase 0: do not repeat it and do not put a new sandbox there.
 - This repository has no `spec/` folder and has not been through `vibestack init`. Whether and how it becomes one is decision 40, which is proposed and not yet reviewed: only the behavioural core (run life cycle, permissions, link states, command transactions) would be a VibeStack-checked spec, because VibeStack's lint refuses the code a canvas needs.
 - **Do not scaffold or initialise VibeStack inside this repository.** The scaffolder registers a git hook in whatever repository it finds itself in (seen and undone on 2026-12-07). Make VibeStack projects in their own folder outside this one:
 
@@ -46,7 +46,7 @@ This repository holds the specification of a professional creative workspace and
 pnpm dlx --package=https://github.com/lalalune/vibestack/releases/download/v0.4.0/create-vibestack-0.4.0.tgz create-vibestack my-sandbox --no-dev
 ```
 
-- It needs Node 26 or newer and pnpm 10. Do not pass `--vibestack-version 0.4.0`: that looks on npm and fails.
+- It needs Node 26 or newer and pnpm 10. The scaffold also puts Dafny, Z3, Chromium, FFmpeg and a copy of pnpm into cache folders under your home folder (demonstrated on 2026-12-07; it took 69 s). The command above is the documented form. The Phase 0 logs record the command line without the `--package` address, so the line exactly as written here is unverified. Do not pass `--vibestack-version 0.4.0`: that looks on npm and fails.
 - In any VibeStack project: never edit `gen/`, `.spec-cache/`, `.studio/` or `spec/lock.json`; never run `accept` (a person signs off); set `"signOff": true`; ignore the instruction in its generated `AGENTS.md` to merge to main and push.
 
 ## Running the probes
@@ -63,7 +63,7 @@ cd experiments/phase0 && node render/render-probe.ts && node render/bench.ts
 cd experiments/phase0 && node layout/serve.ts
 ```
 
-The last one serves the layout probe on `http://localhost:4173`. `host/run-agent.ts` starts a real coding agent in a VibeStack worktree and needs a sandbox project and a signed-in `claude` command; read it before running it.
+The probes need a Node that runs TypeScript files directly: they were run with Node 26.14.0 and pnpm 10 on macOS, and Node 20 stops with an unknown file extension error (demonstrated). `render/render-probe.ts` reads a macOS system font when it starts (read in source), so it is suspected to stop on any other system. Install your own Node and pnpm: the copy under `experiments/.tools/` is Josie's and is not in git. The last of the three commands serves the layout probe on `http://localhost:4173`. `host/run-agent.ts` starts a real coding agent in a VibeStack worktree and needs a sandbox project and a signed-in `claude` command; read it before running it: it starts `claude` in accept-edits mode with a spend cap of 12 US dollars, runs `pnpm install` when the worktree has no dependencies, commits in the worktree, and writes raw logs into a `logs` folder beside the sandbox project. Running a probe is not editing it under rule 1, but `render/render-probe.ts`, `render/bench.ts` and `host/run-agent.ts` write into `experiments/phase0/results/`, which holds the evidence recorded on the reference machine, and the agent result can hold home folder paths. Never commit what your own run writes there: put the folder back first with `git restore experiments/phase0/results/` and delete any new file.
 
 ## Rules for parallel work
 
@@ -79,12 +79,12 @@ The last one serves the layout probe on `http://localhost:4173`. `host/run-agent
 
 ## Open tasks that can be taken now
 
-Each is independent of the others and of the work waiting for review. "Done when" is the acceptance test.
+Each is independent of the others and can start before the review. One rests on proposals that wait for it: the first stories for the behavioural core follow decision 40 and the default policy table of decision 32, which are still Proposed, so that task's output is a draft and settles nothing in them. "Done when" is the acceptance test.
 
 | Task | Folder | Done when | Feeds |
 |---|---|---|---|
-| Layout engine: Taffy against Yoga | `experiments/layout-engine/` | Fifty flexbox and grid cases laid out by each and by Chromium; the differences are tabled; one is recommended | Decision 11 |
-| Structural merge of two design branches | `experiments/merge/` | On the probe's document model: edits to different nodes merge clean; the same property edited twice gives exactly one conflict; move against delete and edit against delete are handled and tested | Decision 26, Phase 6 |
+| Layout engine: Taffy against Yoga | `experiments/layout-engine/` | Fifty flexbox and grid cases laid out by each and by Chromium; the differences are tabled, a case an engine cannot lay out counts as a difference, and each engine's package size is recorded; one is recommended | Decision 11 |
+| Structural merge of two design branches | `experiments/merge/` | On the probe's document model: edits to different nodes merge clean; the same property edited twice gives exactly one conflict; move against delete and edit against delete each give a reported conflict or follow a written rule, never a silent loss, and both are tested | Decision 26, Phase 6 |
 | Command registry over the Model Context Protocol | `experiments/mcp-commands/` | An MCP client lists the probe's commands with their schemas, runs them against a document, is refused without the permission, and every change is the same undoable transaction a person would make | Decision 31 |
 | Desktop shell | `experiments/desktop-shell/` | The layout probe runs inside Tauri and inside Electron; a panel detaches to its own window on a second monitor in each; GPU canvas frame times are measured in each | Decisions 12 and 35 |
 | Glyph outlines | `experiments/text-outlines/` | Text becomes editable paths with fontkit, opentype.js and HarfBuzz, including one variable font and one OpenType feature; positions are compared with CanvasKit's paragraph layout | Create Outlines |
@@ -93,8 +93,8 @@ Each is independent of the others and of the work waiting for review. "Done when
 | Media in the browser | `experiments/media/` | Canvas frames are encoded to MP4 and WebM through WebCodecs and a muxing library; 1,000 random seeks return the requested frame; device support is recorded | Decision 33 |
 | VibeStack in `typescript` mode with engines outside its lint | `experiments/vibestack-ts/` (notes and configuration only; the scaffold stays outside this repository) | A package that uses animation frames sits beside a checked spec with check and lint both green, and the configuration that does it is written down | Decision 40 |
 | First stories for the behavioural core | `experiments/core-spec/` (the `spec/` folder and the check output; the sandbox project stays outside) | Stories with rules and models for the run life cycle, the permission policy, link states and command transactions pass a VibeStack check with only sign-off items left | Phase 1, criterion 10 |
-| Codex as a second driver | `experiments/drivers-codex/` | The same story as the Claude run is implemented through Codex's app server with approvals working; its event stream is mapped to the host's driver interface | Decision 31 |
-| Baseline test | `experiments/baseline/` | Five change requests are each done once with VibeStack's check loop and once without; the defects each lets through are recorded | The verdict on VibeStack |
+| Codex as a second driver | `experiments/drivers-codex/` | The same story as the Claude run is implemented through Codex's app server with one approval request granted and one refused by the host, both seen in the event stream; its event stream is mapped to the host's driver interface | Decision 31 |
+| Baseline test | `experiments/baseline/` | The same five change requests on the template project are each done once with VibeStack's agent rules and check loop and once without; the change requests, the driver and model, how defects were looked for, the spend and the defects each run lets through are recorded | The verdict on VibeStack |
 | Blue-noise dithering | `experiments/dither-blue-noise/` | A threshold texture is generated from a seed, the dither is repeatable, and it runs as a shader | Dither submenu |
 | Collaboration fit | `experiments/crdt/` | The probe's document is mapped to Yjs and to Loro; concurrent moves in the tree are tested for cycles and lost nodes | Phase 18 |
 | Color management | `experiments/color/` | An ICC and CMYK library is found, its licence read, and an RGB to CMYK round trip with a profile is shown | Phase 10 |
@@ -104,7 +104,7 @@ Each is independent of the others and of the work waiting for review. "Done when
 Waiting for Josie's review of `PHASE_0_REPORT.md` and decisions 23 to 40:
 
 - Anything under `packages/` or `apps/`: the document store, command registry, renderer, shell.
-- Changes to the root documents.
+- Changes to the root documents outside a pull request that Josie reviews (rule 2). A task's findings go in its own `README.md` and its pull request description.
 - `vibestack init` in this repository.
 - Visual design choices: typeface, color, icons, default panel states on small windows.
 
@@ -112,7 +112,7 @@ Waiting for Josie's review of `PHASE_0_REPORT.md` and decisions 23 to 40:
 
 - `LOCAL_INFRASTRUCTURE_AUDIT.md`: an inventory of Josie's own machine. Kept local unless she decides to share it.
 - `experiments/.tools/` (a local Node 26) and `experiments/.sandbox/` (the VibeStack test project, its worktree and the raw agent event stream). The logs under `experiments/phase0/logs/` are in the repository with home folder paths replaced by `<project>` and `<home>`.
-- Any credential. A scan was run before the checkpoint commit.
+- Any credential. A scan was run before the checkpoint commit; its command and output were not kept.
 
 ## Who decides
 

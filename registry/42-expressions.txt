@@ -18,16 +18,16 @@ expr.input.mathematics | Expressions driven by mathematics | n=Ran in the Phase 
 expr.input.variables | Expressions driven by variables
 expr.input.otherProperties | Expressions driven by other object properties | n=Ran in the Phase 0 probe
 expr.input.componentStates | Expressions driven by component states
-expr.input.randomValues | Expressions driven by random values | n=Ran in the Phase 0 probe
-expr.input.noise | Expressions driven by noise | n=Ran in the Phase 0 probe
+expr.input.randomValues | Expressions driven by random values | n=The function is defined in the Phase 0 probe; no test calls it
+expr.input.noise | Expressions driven by noise | n=In the Phase 0 probe the noise helper ran only inside wiggle; no test calls noise directly
 expr.input.audioAmplitude | Expressions driven by audio amplitude | p=16
 expr.input.keyframes | Expressions driven by keyframes | n=Ran in the Phase 0 probe
 expr.input.dataInputs | Expressions driven by data inputs
 expr.fn.wiggle | Expression equivalent for wiggle | n=Ran in the Phase 0 probe
 expr.fn.loop | Expression equivalent for loop | n=Ran in the Phase 0 probe
-expr.fn.valueAtTime | Expression equivalent for value at time | n=Ran in the Phase 0 probe
+expr.fn.valueAtTime | Expression equivalent for value at time | n=In the Phase 0 probe it ran only through loopOut with a stand-in for earlier values; no test calls it directly
 expr.fn.linearInterpolation | Expression equivalent for linear interpolation | n=Ran in the Phase 0 probe
-expr.fn.easing | Expression equivalent for easing | n=Ran in the Phase 0 probe
+expr.fn.easing | Expression equivalent for easing | n=Defined in the Phase 0 probe; no test calls it
 expr.fn.propertyLinking | Expression equivalent for property linking | n=Ran in the Phase 0 probe
 expr.fn.conditionalBehavior | Expression equivalent for conditional behavior | n=Ran in the Phase 0 probe
 expr.fn.seededRandomness | Expression equivalent for seeded randomness | n=Ran in the Phase 0 probe

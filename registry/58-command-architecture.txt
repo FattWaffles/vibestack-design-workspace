@@ -18,7 +18,7 @@ command.contract.provenance | Every command defines: provenance | a=Every transa
 command.contract.versionCompatibility | Every command defines: version compatibility | a=Every command has a version; a saved operation log replays under a newer registry or names the command it cannot replay
 page.create | Command: create a page | c=product | d=page.inFolders | a=Creates a page with a name and a folder path in one undoable transaction, and returns its id
 page.moveObject | Command: move objects to another page or parent | c=product | d=page.movePreservesIds | a=Moves the objects and keeps their ids, links and animation channels; a move into the object itself is refused
-research.linkEvidence | Command: link evidence to a target | p=9 | c=product | d=research.evidence | a=Links an evidence object to an object, story, artifact or test result; refuses a source that is not evidence
+research.linkEvidence | Command: link evidence to a target | p=2 | c=product | d=research.evidence | a=Links an evidence object to an object, story, artifact or test result; refuses a source that is not evidence
 composition.create | Command: create a composition | p=13 | c=product | d=page.compositionsReusable
 layer.precompose | Command: precompose layers | p=13 | c=product | d=comp.precompositions
 animation.addKeyframe | Command: add a keyframe | p=13 | c=product | d=composition.create

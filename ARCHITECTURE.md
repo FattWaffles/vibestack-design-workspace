@@ -93,14 +93,14 @@ Each is a workspace package with one job, a narrow interface and contract tests,
 | `packages/motion` | Channels, keyframe sampling, the resolution order, compositions and time mapping | 1 (data), 13 |
 | `packages/nodes` | The typed node evaluation engine: socket types, validation, order, cache | 1 (data), 14 |
 | `packages/expr` | The constrained expression language | 14 |
-| `packages/media` | Decode, frame cache, proxies, audio analysis, render queue, video export | 16 |
-| `packages/tracking`, `packages/three` | Adapters to the tracking engine and the 3D engine | 17 |
+| `packages/media` | Decode, frame cache for decoded media (the cache of rendered composition frames that temporal effects read arrives in Phase 15 with the effects), proxies, audio analysis, render queue, video export | 16 |
+| `packages/tracking`, `packages/three` | Adapters to the tracking engine and the 3D engine | 11 (`packages/three`, for the nine 3D rows of registry section 13, if they need the engine; proposed 2026-12-07), 17 |
 | `packages/io` | Import and export codecs | 2, 3, 10 |
 | `packages/trace` | The trace graph, link upkeep, staleness | 2 |
 | `packages/vibestack-adapter` | The only code that names VibeStack (`VIBESTACK_INTEGRATION.md`, "The adapter") | 2 |
 | `packages/agents` | The agent host: runs, drivers, context packs, proposals, permissions, budgets, the command tool server | 2, 6 |
 | `packages/vcs` | Git checkpoints, named snapshots, branches, structural merge, visual diff | 2, 6 |
-| `packages/host` | The local Node process: files, git, child processes, preview servers, events to the page | 2 |
+| `packages/host` | The local Node process: files, git, child processes, preview servers, events to the page | 1 (files, storage, events), 2 (git, child processes, preview servers) |
 | `packages/cli` | Headless command line: run a command, render, export, validate | 1 |
 | `packages/ui`, `packages/design-system` | The workspace's own components and tokens (`DESIGN_SYSTEM.md`) | 1 |
 | `apps/workspace` | The interface: shell, dock layout, workspace presets, canvas view, panels | 1 |
@@ -238,13 +238,13 @@ Staleness is what detects drift between design and code after the first build, i
 - research copied onto a design page gets new identifiers, keeps `derivedFrom`, stays editable text, and its connector follows the copies;
 - links connect evidence, a frame, a story and code, survive a move between pages, turn stale on a design edit and on a code change, and turn broken when an end is deleted.
 
-On real output: a coding agent put `data-design-id` with the frame's identifier on the element it built and cited the story in five files; the links were current after linking, stale after a design edit, and stale on the code link after a code change (`experiments/phase0/results/agent-run-run-notes.json`).
+On real output: a coding agent put `data-design-id` with the frame's identifier on the element it built and cited the story in five files; the links were current after linking, stale after a design edit, and stale on the code link after a simulated code change, a different file hash supplied by the host (`experiments/phase0/results/agent-run-run-notes.json`).
 
 Differences between the sketch and this design, known and deliberate: the sketch stores children as lists and keyframes as arrays, uses one file per page and one animation file per project, and has no components, styles or tokens.
 
 ## 5. Project on disk and local-first storage (decision 26)
 
-A project is one git repository of the user's: design, specification and code together. A generated application built by a run is its own repository when it is a separate deliverable; VibeStack is never scaffolded inside this product's own repository (decision 38).
+A project is one git repository of the user's: design, specification and code together. The scaffolder creates that repository from the VibeStack starter template, as its own repository and never inside another one, and the workspace adds `design/` to it, so the generated application, its specification and its design share one repository (decisions 3 and 38, both Proposed; adding `design/` to a scaffolded repository is unverified). VibeStack is never scaffolded inside this product's own repository.
 
 ```
 <project>/
@@ -287,7 +287,7 @@ File rules: UTF-8 JSON, keys in a fixed order, numbers rounded to a fixed precis
 
 Why git is not the mechanism for every canvas operation: an interactive session produces operations far faster than commits can be made, and undo steps are not versions. In Phase 0 a host process dispatched 20,976 document commands at 60 a second while an agent ran, with a median of 0.085 ms a command (demonstrated). A commit writes objects, a tree and a reference each time; its cost was not measured, and it is the wrong unit in any case.
 
-Demonstrated in the probe: operations with inverses, atomic transactions with rollback, undo and redo, object-level history, and a random session of 300 commands undone back to the exact starting document. Designed but untested: the log on disk, snapshots, replay after a crash, and the checkpoint writer.
+Demonstrated in the probe: operations with inverses, atomic transactions with rollback, undo and redo, object-level history, and a random session of 300 steps, more than 200 of them committed commands, undone back to the exact starting document. Designed but untested: the log on disk, snapshots, replay after a crash, and the checkpoint writer.
 
 ### Keeping the document ready for collaboration
 
@@ -334,8 +334,8 @@ Every command defines all ten parts. The last column is what the Phase 0 probe d
 | Permissions | A command names one permission. The origin of a dispatch carries its grants, set by the host from the assignment. The dispatcher checks, not the command, and an origin cannot add to its own grants | An agent origin without `document.delete` is refused with `denied` |
 | Affected identifiers | Derived from the operations, returned with the result and stored with the transaction | Returned and tested |
 | Transaction boundaries | One dispatch is one transaction, all or nothing. A drag by a tool ends in one command, so it is one undo step | A move that fails halfway rolls back completely |
-| Undo behaviour | The store records the inverse of each operation as it applies it. Undo applies inverses in reverse order; redo applies the operations again | Apply then undo restores the exact document, over a random session of 300 commands |
-| Error handling | A typed result, never an exception across the boundary: unknown command, invalid parameters, denied, failed, each with a readable message | All four kinds returned and tested |
+| Undo behaviour | The store records the inverse of each operation as it applies it. Undo applies inverses in reverse order; redo applies the operations again | Apply then undo restores the exact document, over a random session of 300 steps, more than 200 of them committed commands |
+| Error handling | A typed result, never an exception across the boundary: unknown command, invalid parameters, denied, failed, each with a readable message | Invalid parameters, denied and failed are tested. Unknown command is returned by the probe but has no test |
 | Execution results | Success carries the transaction, affected identifiers, a value and warnings. A read-only command returns a value and no transaction | Warnings used for shadowed animation values; `graph.evaluate` is read-only |
 | Provenance | The transaction records who issued it: a person, or an agent with its name and run. Created nodes carry provenance | Stored and tested |
 | Version compatibility | Each command has a version; the log records it. Files carry the schema version. A newer reader migrates older files and replays older log entries | Versions recorded; migration designed, not built |
@@ -408,12 +408,12 @@ Every item the amendment lists, with its Phase 0 status. Evidence files are unde
 | Large-document performance | Partly | Full redraw is too slow at 10,000 shapes; a cached image pans in under 0.1 ms. No tile cache was built | same |
 | Memory consumption | Partly | Node process 106 MB after start-up, 315 MB after the 50,000 shape scenes; WebAssembly heap 184 MB. GPU memory not measured | `render-bench.json` |
 | GPU acceleration | Demonstrated | A WebGL surface rendered through ANGLE Metal. The WebGPU surface function is absent from the published 0.42 build | `layout-probe.json`, `render-probe.json` |
-| WebAssembly overhead | Partly | Start-up 23 to 43 ms in Node; module 8.2 MB in the full build, 7.3 MB in the default. Download and compile time in a browser and the cost per call were not isolated | `render-probe.json` |
+| WebAssembly overhead | Partly | Start-up 23 ms in Node in the recorded run; module 8.2 MB in the full build, 7.3 MB in the default. Download and compile time in a browser and the cost per call were not isolated | `render-probe.json` |
 | Bezier editing | Partly | Path commands were read, one control point moved, and the path rebuilt. No editing tool exists | `render-probe.json` |
 | Boolean operations | Demonstrated on a simple pair | Union, difference, intersection and exclusion agreed with point membership on 12,700 samples each, with no disagreement; 3 ms for two 500 point shapes. Hard cases are unverified | `render-probe.json`, `render-bench.json` |
 | Stroke outlining | Demonstrated | A stroked curve became fill geometry with round caps and joins and editable points; 0.16 ms for 500 points | same |
 | Offset paths | Demonstrated | Outward and inward offset built from stroke plus boolean, exact to 0.01 on a square; a round offset of a star drawn | `render-probe.json`, `render-probe.png` |
-| Hit testing | Demonstrated | 0.175 microseconds a test on a curved path; 1,000 pointer tests against 10,000 shapes in 55 ms with a bounds check first | same |
+| Hit testing | Demonstrated | 0.17 microseconds a test on a curved path; 1,000 pointer tests against 10,000 shapes in 55 ms with a bounds check first | same |
 | Selection | Not tested | Marquee, outlines and handles are interface work on top of hit testing | none |
 | Text shaping | Demonstrated | A paragraph wrapped over three lines; Arabic shaped right to left. Vertical text and OpenType features not tested | `render-probe.json`, `render-probe.png` |
 | Font handling | Partly | A font loaded from data gave glyph identifiers, widths and bounds. Glyph outlines are not provided. Variable fonts and fallback not tested | `render-probe.json` |
@@ -427,7 +427,7 @@ Every item the amendment lists, with its Phase 0 status. Evidence files are unde
 | High-DPI rendering | Partly | The layout probe ran at device pixel ratio 2 with the surface sized in device pixels. No visual acceptance test | `layout-probe.json` |
 | Accessibility | Not tested | A canvas exposes no accessibility tree. Panels are ordinary page elements; the canvas needs a parallel accessible description of its objects | none |
 | Desktop packaging | Not tested | A browser page and a local host ran. Tauri and Electron were not tried; popout windows are unverified | `layout-probe.json` |
-| Animation playback | Partly | The interface held 16.7 ms frame intervals (99th percentile 25.1 ms) redrawing 1,000 shapes each frame while 200 agent events a second arrived. The Lottie player is present, not exercised | `layout-probe.json` |
+| Animation playback | Partly | The interface held 16.7 ms frame intervals (99th percentile 25.1 ms) redrawing 1,000 shapes each frame while a synthetic stream of about 200 events a second arrived. The Lottie player is present, not exercised | `layout-probe.json` |
 | Video compositing | Not tested | The interface for video frames as textures is present. Nothing was decoded | `render-probe.json` |
 | Frame caching | Partly | Picture record and replay, and the cached image. No frame cache was built | `render-probe.json`, `layout-probe.json` |
 | Node evaluation | Demonstrated outside the renderer | The product's own engine passed its tests. The renderer evaluates nothing | `experiments/phase0/test/motion.test.ts` |
@@ -502,7 +502,7 @@ Demonstrated in the layout probe (`experiments/phase0/results/layout-probe.json`
 
 Not demonstrated: popout to a separate window, which the browser pane used for the test could not open; behaviour in a desktop shell; placement on a second monitor.
 
-One finding for `WORKSPACE_SPEC.md` to settle: with all six columns open at 233 px each, the canvas is 453 px wide in a 1440 px window, 741 at 1728 and 933 at 1920.
+One finding for `WORKSPACE_SPEC.md` to settle: computed, not measured, with the explorer, layers, inspector and agent window at 233 px and the tool rail at 55 px, the canvas is 453 px wide in a 1440 px window, 741 at 1728 and 933 at 1920. The probe measured a 586 px canvas and a 100 px inspector at 1440.
 
 ## 11. Motion, nodes, expressions and media
 
@@ -521,7 +521,7 @@ Summary; the protocol is `AGENT_PROTOCOL.md` and the evidence is `AGENT_HARNESS_
 
 - A thin host owned by the product starts each agent as a child process that streams JSON events, behind a driver interface (decision 31). Claude Code is the first driver and ran one real story in Phase 0. No whole framework is adopted.
 - Agents reach the document only through the command registry, exposed as tools over the Model Context Protocol. Build runs work in their own git worktree and loop on `vibestack check`.
-- The interface is not blocked by a run. The host stayed responsive while an agent worked (median 0.085 ms a command, event loop delay 6.35 ms at the 99th percentile), and the page held its frame rate while events streamed (demonstrated).
+- The interface is not blocked by a run. The host stayed responsive while an agent worked (median 0.085 ms a command, event loop delay 6.35 ms at the 99th percentile), and the page held its frame rate while a synthetic stream of events arrived (demonstrated).
 - Nothing reaches main without a person. Approval is needed only for the classes in decision 32.
 
 ## 13. Versions and Git
@@ -547,11 +547,11 @@ Structural merge of two branches of a design document was not tested in Phase 0.
 
 | Area | Risk | Design |
 |---|---|---|
-| Expressions | Code execution through animation data | The product's own language with fixed names and functions, a length cap and a step budget. No JavaScript evaluation. Demonstrated against sixteen hostile inputs |
+| Expressions | Code execution through animation data | The product's own language with fixed names and functions, a length cap and a step budget. No JavaScript evaluation. Demonstrated against sixteen hostile inputs with a stand-in property link; the real property link is unverified |
 | Imported files | Lottie expressions are code in the common player; SVG can carry scripts | Imported expressions are translated to the product's language or dropped with a report, never evaluated. Scripts are stripped. Files are parsed in a worker |
 | Node graphs | A graph as a way to run code | Graphs are data. Node types are registered by the product. Third-party node types would need their own sandbox and are not planned yet |
-| Agent permissions | An agent doing more than assigned | Its own worktree; an allowed tool list; denied commands; grants set by the host and checked in the dispatcher; budgets. In the Phase 0 run ten shell commands outside the list were denied and no tool-owned file was touched (demonstrated) |
-| Agent instructions from the repository | VibeStack's generated `AGENTS.md` tells agents to merge to main and push | The host's prompt overrides it and git commit, merge and push are denied. Held in one run (demonstrated); the rule must be enforced by permissions, not by wording |
+| Agent permissions | An agent doing more than assigned | Its own worktree; an allowed tool list; denied commands; grants set by the host and checked in the dispatcher; budgets. In the Phase 0 run, of 24 shell commands that were not on the host's allow list, 10 were refused and 14 ran (12 reads and listings, one file written by redirection, one `mv`), so the list is not a closed list and did not confine the shell (demonstrated). The agent's own edits, writes and shell redirections in the event stream targeted no tool-owned file (read from the stream after the run). Enforcement needs a host-owned guard and a sandbox or a stricter permission mode (unverified, not tested) |
+| Agent instructions from the repository | VibeStack's generated `AGENTS.md` tells agents to merge to main and push | The host's prompt overrides it and git commit, merge and push are denied. The prompt held in one run (demonstrated). The agent attempted none of the denied commands, so that the deny list stops an attempt is unverified; the rule must be enforced by permissions, not by wording |
 | Repository hooks under a headless agent | `claude -p` shows no trust dialog: hooks, environment and helper commands in a project's settings are used, and its listed tool servers are connected. An agent that can write those files could give itself a hook (from `AGENT_HARNESS_AUDIT.md`, demonstrated in documentation) | Start the driver with project settings off or supplied by the host, with a strict tool server list and a spend cap; deny writes to `.claude/`, `.mcp.json` and git hooks. The Phase 0 run loaded the project's settings on purpose to exercise VibeStack's guard; the product must not rely on that. Unverified |
 | Content as instructions | Text in repositories, web pages, research documents and imported files addressed to an agent | Treated as data. Research agents keep source provenance and mark claims observed or inferred |
 | Preview | Generated application code reaching the workspace | The preview runs on its own loopback origin and is embedded in a sandboxed iframe. The host's interface is loopback only, checks origin and needs a session token. Embedding works because the dev server sends no frame headers (demonstrated); the deployed app sets `X-Frame-Options: DENY`, so only the dev preview embeds |
@@ -577,7 +577,7 @@ Structural merge of two branches of a design document was not tested in Phase 0.
 | Renderer adapter | Contract tests against the functions that actually exist in the shipped build |
 | End to end | Browser journeys with Playwright, each citing the story it walks, as VibeStack requires |
 | Performance | Budgets in `ROADMAP.md` run as tests on a named reference machine, in a visible window |
-| Tests that can fail | For core packages, break the code on purpose and see the test fail. In Phase 0 five deliberate breaks were each caught |
+| Tests that can fail | For core packages, break the code on purpose and see the test fail. In Phase 0 five deliberate breaks were each caught; the breaks and the failing output were not recorded |
 | Status | A capability is not Implemented without its tests, and not Verified without a recorded run of its acceptance criteria. A probe never changes a status |
 
 Real services are run, not mocked, except one that costs money or cannot be reset locally (an agent call is recorded once and replayed in CI).
@@ -597,8 +597,9 @@ Real services are run, not mocked, except one that costs money or cannot be rese
 | Conflict or limit | Where it bites | Resolution | Status |
 |---|---|---|---|
 | VibeStack lint forbids effect hooks, timers, animation frames and literal colors | The canvas, the interface | Only the behavioural core is a VibeStack-checked spec; engines and interface live outside its lint (decision 40) | Demonstrated: six lint errors on a small canvas component |
-| VibeStack's generated agent instructions ask agents to merge and push | Every build run | Host prompt and denied git commands | Demonstrated in one run |
-| The scaffolder registers a hook in the repository it runs inside | Any attempt to create a generated app inside a project | Generated applications are their own repositories (decision 38) | Demonstrated |
+| The same lint applies to generated applications | Exported JavaScript animation, interactive animation and node-driven application behaviour | A spike exports one animation into a VibeStack project and runs the check | Unverified |
+| VibeStack's generated agent instructions ask agents to merge and push | Every build run | Host prompt and denied git commands | The prompt held in one run (demonstrated). The deny list was never triggered (unverified) |
+| The scaffolder registers a hook in the repository it runs inside | Any attempt to scaffold inside an existing repository, this product's own included | Generated applications are their own repositories (decision 38) | Demonstrated |
 | A new worktree has no dependencies and no agent settings | The start of every run | The host installs first; 7.3 s in the probe | Demonstrated |
 | The scaffolder's version flag resolves to an unrelated npm package | Pinning | Pin by release tarball address (decision 1) | Demonstrated |
 | VibeStack forbids picture comparison in tests | Renderer tests, fidelity checks | Reference-image tests live in engine packages; fidelity is a report (decision 17) | Design |
@@ -611,13 +612,13 @@ Real services are run, not mocked, except one that costs money or cannot be rese
 | Full redraw is too slow beyond about a thousand complex visible shapes | Large documents | Tile and picture caches, culling (decision 39) | Demonstrated for the problem, suspected for the cure |
 | Error-diffusion dithering is sequential | Live preview speed | CPU worker with caching; GPU for ordered, blue-noise and random | Design; both paths ran in the probe |
 | GPU output differs slightly between machines | Reproducible effects | The CPU reference is the definition; export uses it | Design |
-| Six open columns leave a narrow canvas on small windows | The default workspace at 1440 px wide | A rule in `WORKSPACE_SPEC.md` for what starts collapsed, for Josie to approve | Demonstrated for the widths |
+| Six open columns leave a narrow canvas on small windows | The default workspace at 1440 px wide | A rule in `WORKSPACE_SPEC.md` for what starts collapsed, for Josie to approve | Computed from the intended widths; the probe measured a 586 px canvas and a 100 px inspector at 1440 |
 | Popout windows need a second page and a real window | Detaching panels, second monitor | Test in an ordinary browser and in the desktop shell | Unverified |
 | Checks take seconds to minutes | Feedback while drawing | Checks belong to runs; the canvas shows the last verdict and staleness. The first full check took 69.5 s; a cached repeat under 1 s | Demonstrated |
 | Auto layout engine not chosen | Phase 5 | Taffy against Yoga spike | Not tested |
 | AI, PSD, AEP, Figma and Blender formats are proprietary or undocumented in part | Import and export | Each evaluated separately in Phase 10 before any promise; no lossless conversion is promised | Design |
 | EPS tools are mostly GPL | Export | Written directly or by way of PDF | Design |
-| Data-driven motion tools are C++ under the GPL | Reuse for motion | Read as references only; the model is the product's own | Demonstrated in `REPOSITORY_AUDIT.md` |
+| Data-driven motion tools are C++ under the GPL | Reuse for motion | Read as references only; the model is the product's own | Demonstrated by reading the licence texts (`REPOSITORY_AUDIT.md`), nothing run |
 | Platform codecs differ per device; patent duties unsettled | Video export | Ask the platform at run time; fall back to WebM or image sequences; legal reading before distribution | Suspected, unverified |
 
 ## 18. Dependency map
@@ -626,7 +627,7 @@ Every entry is a candidate until its phase, and each sits behind an interface. C
 
 | Purpose | Candidate | Licence | Class | Evidence |
 |---|---|---|---|---|
-| Specification and verification | VibeStack 0.4.0, pinned by tarball address | MIT | Architectural requirement | Run in Phase 0: scaffold, check, worktree, agent run |
+| Specification and verification | VibeStack 0.4.0, pinned by tarball address | MIT | Architectural requirement for the dependency behind its adapter; the pinned release is the candidate version | Run in Phase 0: scaffold, check, worktree, agent run |
 | First agent driver | Claude Code headless mode | Proprietary, Anthropic commercial terms | Candidate dependency | Run in Phase 0. Whether a product may drive a designer's login is unverified |
 | Second agent driver | OpenAI Codex command line | Apache-2.0 | Candidate dependency | Source read; not installed |
 | Tools for agents | Model Context Protocol TypeScript SDK | Apache-2.0 for new work, MIT for older contributions | Candidate dependency | Source read |

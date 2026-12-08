@@ -16,7 +16,7 @@ local.conflictResolution | Conflict resolution | p=6 | d=version.conflicts
 local.restoration | Restoration | p=2 | d=version.snapshots | a=Restoring a snapshot, or one object's earlier state, is one undoable command
 local.gitCheckpoints | Git manages durable project checkpoints and implementation branches | p=2 | d=vcs.git | a=A checkpoint, a snapshot and an agent run each make exactly one commit or branch; nothing else does
 local.notGitPerOperation | Git is not the mechanism for every interactive canvas operation | a=An interactive edit writes only the operation log; a session of 1,000 edits makes zero commits
-trace.rel.research | Persistent relationships reach research | p=9 | d=research.evidence
+trace.rel.research | Persistent relationships reach research | p=2 | d=research.evidence
 trace.rel.components | Persistent relationships reach components | p=5 | d=ui.components
 trace.rel.animationGraphs | Persistent relationships reach animation graphs | p=14 | d=nodeengine.realEvaluation
 trace.rel.specifications | Persistent relationships reach specifications | p=2 | d=story.attach | a=A frame links to its story by id; the link survives move, save and load

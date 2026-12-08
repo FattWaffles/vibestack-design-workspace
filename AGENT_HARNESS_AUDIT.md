@@ -66,7 +66,7 @@ An audit of the ten named harnesses and protocols and four added ones (Agent Cli
 | Contradiction test | Three claims traced. (a) The plan says auto-accepted edits are acceptable "because the worktree is isolated": pi's `packages/coding-agent/docs/security.md` says the working folder "does not prevent commands from accessing other paths", and the Claude Code documentation sends readers to sandboxing for enforcement, so the claim holds for git history and fails for the machine. (b) `canUseTool` is presented as the approval gate: the SDK source says it is skipped for pre-allowed tools. (c) `codex exec --json` is planned as a driver: it cannot carry a person's approval. Own-rules check: VibeStack Studio's spawn line denies `pnpm accept` by command text, the kind of rule the Claude Code documentation says is not a boundary | demonstrated for the sources; the effect on a real run is suspected |
 | Privacy flow check | Prompts, file contents and tool output go from the designer's machine to the model vendor of the chosen driver. The Claude Agent SDK README says it collects usage data and feedback. Codex app-server analytics are off unless enabled (`codex-rs/cli/src/main.rs` lines 613 to 627). Agent Canvas depends on `posthog-js`. For this audit, only public repositories and public documentation were read; no project or personal data was sent | demonstrated, except Agent Canvas telemetry behaviour, which is suspected |
 
-### 4. What could it improve in Oblique's projects?
+### 4. What could it improve in this project?
 
 Project: `12-2026-VibeStack-Design-Workspace`. Proposed changes, none made by this audit:
 
@@ -586,6 +586,7 @@ Status for the table: Claude Code and Codex cells are demonstrated in documentat
 - Issue trackers, security advisories, and how maintainers answer criticism. Formal review processes.
 - Lock files, transitive dependencies and their licences.
 - Prices.
+- Depth against section 28 of the master amendment. All fourteen harness points are filled only for Claude Code and Codex. For OpenHands, LangGraph, opencode, Cline, Aider, Eliza and the Model Context Protocol, the points their records do not list were not evaluated: they are not judged absent. AutoGen was stopped early for the reason in its record. Of the general points, performance and reproducible evidence were not evaluated for any candidate, because nothing was run; extensibility and compatibility with the approved product requirements have no row of their own and appear only inside each record's classification and fit. Security was read in depth for Claude Code, Codex, opencode and Cline, and as a security model row for the Model Context Protocol, the Agent Client Protocol and pi. These are open items for a second pass before any candidate other than the two planned drivers is adopted.
 
 ## Recheck trigger
 

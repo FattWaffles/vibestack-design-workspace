@@ -62,12 +62,12 @@ effect.dither.on.image | Dither on images, non-destructive | p=7
 effect.dither.on.gradient | Dither on gradients, non-destructive | p=7
 effect.dither.on.group | Dither on groups, non-destructive | p=7
 effect.dither.on.artboard | Dither on complete artboards, non-destructive | p=7
-three.extrude | 3D: extrusion | p=11 | n=Render interface leaves room from Phase 4
-three.bevel | 3D: beveling | p=11 | n=Render interface leaves room from Phase 4
-three.revolve | 3D: revolving | p=11 | n=Render interface leaves room from Phase 4
-three.inflate | 3D: inflation | p=11 | n=Render interface leaves room from Phase 4
-three.lighting | 3D: lighting | p=11 | n=Render interface leaves room from Phase 4
-three.materials | 3D: material properties | p=11 | n=Render interface leaves room from Phase 4
-three.textureMapping | 3D: texture mapping | p=11 | n=Render interface leaves room from Phase 4
-three.camera | 3D: camera positioning | p=11 | n=Render interface leaves room from Phase 4
+three.extrude | 3D: extrusion | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
+three.bevel | 3D: beveling | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
+three.revolve | 3D: revolving | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
+three.inflate | 3D: inflation | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
+three.lighting | 3D: lighting | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
+three.materials | 3D: material properties | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
+three.textureMapping | 3D: texture mapping | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
+three.camera | 3D: camera positioning | p=11 | n=Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53
 three.perspective | 3D: perspective | p=11 | n=Render interface leaves room from Phase 4

@@ -35,7 +35,7 @@ inspector.interactions | Inspector section: interactions | p=9 | d=shell.inspect
 inspector.applicationStates | Inspector section: application states | p=9 | d=ui.interactiveStates
 inspector.userStories | Inspector section: user stories | p=2 | d=story.attach | a=Shows the story attached to the selection and edits its text, written to the spec file through the adapter
 inspector.acceptanceCriteria | Inspector section: acceptance criteria | p=2 | d=spec.view | a=Lists the story's rules with each rule's state as the check reported it
-inspector.researchEvidence | Inspector section: research evidence | p=9 | d=research.evidence
+inspector.researchEvidence | Inspector section: research evidence | p=2 | d=research.evidence
 inspector.implementationReferences | Inspector section: implementation references | p=2 | d=trace.designToCode | a=Lists the code files and lines linked to the selection, with each link's state
 inspector.agentAssignments | Inspector section: agent assignments | p=2 | d=agent.assign.frame | a=Shows the runs assigned to the selection with their state, and starts an assignment
 inspector.collapsibleSections | Collapsible inspector sections | a=Each section collapses and expands, and the state is the same after restart

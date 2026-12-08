@@ -8,7 +8,7 @@ verify: End-to-end journey with a recorded driver event stream, and an interacti
 intro: The agent window is a dock panel on the far right, after the inspector. It is not only a bottom drawer or a modal. It shows execution state and results, not only conversation.
 ---
 agentwin.collapse | Independent collapse and expansion | p=1 | a=The window collapses to a rail and back without changing any other panel's state
-agentwin.adjustableWidth | Adjustable width | p=1 | a=Dragging its edge resizes it between 233 and 610 px
+agentwin.adjustableWidth | Adjustable width | p=1 | a=Dragging its edge resizes it between 144 and 377 px
 agentwin.detachment | Detachment | p=1 | d=workspace.panels.float | a=The window floats inside the application window and docks back
 agentwin.secondMonitor | Second-monitor placement | p=12 | d=workspace.panels.ownWindow | l=Unverified: popout windows could not be tested in Phase 0
 agentwin.persistentLayout | Persistent layout preferences | p=1 | a=Its width, dock position and collapsed state are the same after restart

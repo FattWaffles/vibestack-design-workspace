@@ -55,6 +55,7 @@ Planned, In development, Implemented, Verified, Blocked. Implemented needs passi
 - A new worktree needs `pnpm install` before an agent starts in it.
 - Story and rule text lives only in `spec/**/*.md`. Tokens that reach code live only in `packages/design-system/tokens.json`.
 - VibeStack's lint refuses effect hooks, timers, animation frames and literal colors. Engines and interface code live outside it (decision 40).
+- On 2026-12-07 `packages/`, `spec/` and CI do not exist, and they are not to be created before the Phase 0 review (`HANDOFF.md`, rule 4). The lines here and under Testing that name them describe the product once Josie approves it, and several rest on decisions that are still Proposed (14, 15, 38, 40). Until then a spike calls VibeStack directly, from a sandbox in its own folder outside this repository.
 
 ## Experiments
 
@@ -77,7 +78,7 @@ Planned, In development, Implemented, Verified, Blocked. Implemented needs passi
 
 - `main` always passes. Work on branches. Small commits that name the capability IDs they touch.
 - Agent runs live on `run/<run id>` branches in worktrees, never on `main`.
-- Do not push and do not force push unless Josie asks.
+- Do not push to `main` and do not force push. Push a `spike/<short-name>` branch only to open a pull request for Josie's review (`HANDOFF.md`, rules 2 and 3), and only when the developer you work for asks. Any other push needs Josie to ask. Only Josie decides what merges.
 - Never commit secrets, local settings, logs that still hold home folder paths, or `LOCAL_INFRASTRUCTURE_AUDIT.md`.
 
 ## Writing in this project
@@ -91,6 +92,7 @@ Plain words. No em dashes. No invented codes. Paths in full from the project roo
 - Conceptual reference: https://github.com/eliza-research/thenetwork/issues/1678
 - Proportion scripts: `~/.claude/skills/golden-ratio-design/scripts/`
 - Node 26 for the probes: `experiments/.tools/node/bin` (local, not in git)
+- The paths above that start with `~`, and the Node under `experiments/.tools/`, exist on Josie's machine only. The proportion scripts are not in this repository, so a fresh clone cannot run the `golden_lint.py` check that `DESIGN_SYSTEM.md` names.
 
 ## Next step
 

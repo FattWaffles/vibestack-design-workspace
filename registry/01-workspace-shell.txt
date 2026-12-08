@@ -16,7 +16,7 @@ shell.menu.window | Window menu | p=1 | a=Every panel can be shown and hidden fr
 shell.menu.agents | Agents menu | p=2 | a=Assign, stop, review, accept and reject run their commands from the menu
 shell.menu.help | Help menu | p=1 | a=Opens the command search and the list of shortcuts, both generated from the registry
 shell.controlBar | Context-sensitive horizontal control toolbar | p=1 | a=Shows the controls for the active tool and selection within 50 ms of a selection change
-shell.toolRail | Far-left vertical creative toolbar | p=1 | a=A 55 px rail directly right of the explorer; choosing a tool sets the active tool; it stays in place when the explorer is collapsed | n=Position amended by decision 23: immediately right of the project explorer, see `workspace.column.toolbar`
+shell.toolRail | Far-left vertical creative toolbar | p=1 | a=A 55 px rail directly right of the explorer; choosing a tool sets the active tool; it stays directly right of the explorer or its rail when the explorer is collapsed, so its left edge follows the explorer's right edge | n=Position amended by decision 23: immediately right of the project explorer, see `workspace.column.toolbar`
 shell.toolFlyouts | Nested tool flyouts | p=1 | a=Press and hold opens the flyout; the chosen tool becomes the rail's tool for that slot
 shell.panel.layers | Layers panel | p=1 | a=Shows the active page's tree in document order and follows the selection in both directions
 shell.panel.pages | Pages panel | p=1 | a=Lists every page of the project in explorer order; choosing one opens it | n=Pages now live in the project explorer, section 22 (decision 23)

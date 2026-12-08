@@ -226,7 +226,7 @@ Provide:
 
 A person can keep editing the canvas while agents perform isolated background tasks.
 
-Docking: the canvas takes the width and height the other panels leave. It is the one area that is never collapsed. Several open pages show as document tabs.
+Docking: the canvas takes the width and height the other panels leave. Proposal, not a requirement (section 14.4): it is the one area that is never collapsed. Several open pages show as document tabs.
 
 Never: a proposal from an agent never appears as real artwork before it is accepted.
 
@@ -363,15 +363,15 @@ A layout probe built the arrangement of section 1 with a dock layout library (do
 |---|---|
 | Fixed order, left to right | At 1440 by 900: explorer at 0, tool rail at 233, layers at 288, canvas at 521, inspector at 1107, agent window at 1207 |
 | Top and bottom areas | Menu bar and contextual toolbar, 34 px each, at the top. A tab group with Timeline, Graph editor, Node editor and Versions under the canvas, as wide as the canvas |
-| Canvas, inspector, timeline and agent window together | All four visible at once at 1440 by 900 |
+| Canvas, inspector, timeline and agent window together | All four visible at once at 1440 by 900, with the inspector 100 px wide and the canvas 586 px wide in that run. All four together with the inspector at its intended 233 px: unverified |
 | Explorer collapses, tool rail stays | Explorer went to a 34 px rail; the tool rail moved to 34 px from the left and stayed visible |
 | Independent resizing | The agent window was set to 377 px and the bottom area to 342 px high |
 | Detaching inside the window | The node editor tab became a floating panel over the canvas |
 | Persistent layout | A saved layout (1,287 bytes) restored the 377 px agent window and the 342 px bottom area after a reload |
-| The interface while agents work | With about 200 agent events a second arriving, the canvas redrew 1,000 shapes every frame at 16.7 ms a frame (99th percentile 25.1 ms). The longest main thread pause was 6.4 ms with the stream and 5.9 ms without |
+| The interface while agents work | With a synthetic stream of about 200 events a second standing in for agent events (demonstrated for the synthetic stream only, not for a real agent run), the canvas redrew 1,000 shapes every frame at 16.7 ms a frame (99th percentile 25.1 ms). The longest main thread pause was 6.4 ms with the stream and 5.9 ms without |
 | Application preview on the canvas | The generated application's development preview showed inside the canvas panel through an embedded frame |
 
-Canvas width left by the side panels, from the measured widths (explorer 233, tool rail 55, layers 233, inspector 233, agent window 233):
+Canvas width left by the side panels, calculated from the intended starting widths (explorer 233, tool rail 55, layers 233, inspector 233, agent window 233). These figures are arithmetic, not measurements. Measured in the probe at 1440 by 900 (demonstrated): the inspector was 100 px wide (1107 to 1207), the canvas 586 px wide (521 to 1107) and the bottom area 198 px high, although the probe page asked for 233 for each. Suspected cause: the dock library took the agent window's width from the inspector first, as the note under the table describes. A run with a saved layout at the intended widths, repeating the visible together check, is still open:
 
 | Window width | All six open | Explorer collapsed to its rail | Agent window at 377 |
 |---:|---:|---:|---:|
@@ -397,7 +397,7 @@ These are not requirements. They are put forward because the probe exposed a cho
 
 ### 14.1 Which panels start open on a small window
 
-The fact: with all six columns open at 233 px, the canvas is 453 px wide on a 1440 px window. That is 31 percent of the window. With the bottom area open at 233 px on a 900 px high window, the canvas is about 564 px high.
+The calculation, not a measurement: with the explorer, layers panel, inspector and agent window open at 233 px and the tool rail at 55 px, the canvas is 453 px wide on a 1440 px window. That is 31 percent of the window. With the bottom area open at 233 px on a 900 px high window, the canvas is 599 px high (900 less the two 34 px bars and the bottom area, computed).
 
 Every option keeps the approved order and keeps all six panels one click away. They differ only in the state a new project opens in.
 
@@ -426,6 +426,12 @@ At the browser pane's own narrow width the probe squeezed the canvas to 100 px, 
 ### 14.3 Sizes
 
 The starting sizes (explorer 233, rail 34, tool rail 55, layers 233, inspector 233, agent window 233 with stops at 144, 233 and 377, bottom area 233, bars 34) are in `DESIGN_SYSTEM.md`. They are starting values to judge on the first built shell.
+
+### 14.4 Whether the canvas can be collapsed
+
+The fact: the amendment lists the canvas as the fourth item of the panel order and says all major panels must eventually resize, collapse, dock and detach. It names no exception.
+
+Proposal: the canvas is the one area that is never collapsed, because it takes the space the other panels leave. It still docks and detaches as the rule asks, for example to a second monitor. Until Josie approves this, the amendment's rule applies to the canvas as written.
 
 ## 15. Where this is built
 

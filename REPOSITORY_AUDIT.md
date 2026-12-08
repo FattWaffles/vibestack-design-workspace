@@ -132,6 +132,8 @@ No candidate is a Potential application foundation. That is the finding that dec
 | rc-dock | 5.0.0 | Apache-2.0 | Reusable library | Importing a dependency | React only |
 | Lumino | 2.11.0 | BSD-3-Clause | Architectural reference | Adapting architectural patterns | No floating panels, no popout |
 | Golden Layout | 2.6.0 | MIT | Unsuitable | None | No release in four years |
+| VibeStack | `1d96f16d`, release v0.4.0 | MIT | Integration candidate | Importing a dependency | Pinned release driven through its command line behind one adapter (decision 1). Its record is `VIBESTACK_INTEGRATION.md`: source read and v0.4.0 run on 2026-12-07 |
+| The Network issue 1678 (`eliza-research/thenetwork`) | an issue, not code | not applicable | Architectural reference | Adapting architectural patterns | Named by the amendment as a conceptual reference, not a dependency. Unverified: no record in this repository shows that the issue was opened or read on 2026-12-07, so nothing is claimed from it |
 
 ## Repositories that moved, were renamed or closed
 

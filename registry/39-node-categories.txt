@@ -51,7 +51,7 @@ node.timing.sequences | Timing node: sequences
 node.timing.stagger | Timing node: stagger
 node.timing.timeRemapping | Timing node: time remapping
 node.timing.frameSampling | Timing node: frame sampling
-node.physics.springs | Physics node: springs | n=A node of this kind ran in the Phase 0 probe
+node.physics.springs | Physics node: springs | n=A node of this kind is defined in the Phase 0 probe; no test runs it
 node.physics.bounce | Physics node: bounce
 node.physics.elasticity | Physics node: elasticity
 node.physics.inertia | Physics node: inertia
@@ -60,15 +60,15 @@ node.physics.friction | Physics node: friction
 node.physics.damping | Physics node: damping
 node.math.arithmetic | Mathematics node: arithmetic | n=A node of this kind ran in the Phase 0 probe
 node.math.trigonometry | Mathematics node: trigonometry | n=A node of this kind ran in the Phase 0 probe
-node.math.noise | Mathematics node: noise | n=A node of this kind ran in the Phase 0 probe
+node.math.noise | Mathematics node: noise | n=A node of this kind is defined in the Phase 0 probe; no test runs it
 node.math.randomValues | Mathematics node: random values
 node.math.interpolation | Mathematics node: interpolation
 node.math.normalization | Mathematics node: normalization
-node.math.rangeMapping | Mathematics node: range mapping | n=A node of this kind ran in the Phase 0 probe
+node.math.rangeMapping | Mathematics node: range mapping | n=A node of this kind is defined in the Phase 0 probe; no test runs it
 node.math.vectorOperations | Mathematics node: vector operations
 node.logic.conditions | Logic node: conditions
-node.logic.comparisons | Logic node: comparisons | n=A node of this kind ran in the Phase 0 probe
-node.logic.switches | Logic node: switches | n=A node of this kind ran in the Phase 0 probe
+node.logic.comparisons | Logic node: comparisons | n=A node of this kind is defined in the Phase 0 probe; no test runs it
+node.logic.switches | Logic node: switches | n=A node of this kind is defined in the Phase 0 probe; no test runs it
 node.logic.booleanLogic | Logic node: boolean logic
 node.logic.stateMachines | Logic node: state machines
 node.logic.eventRouting | Logic node: event routing
@@ -88,6 +88,6 @@ node.output.objectProperties | Output node: object properties
 node.output.geometry | Output node: geometry
 node.output.materials | Output node: materials | p=17 | c=future
 node.output.animationChannels | Output node: animation channels | n=A node of this kind drove a property in the Phase 0 probe
-node.output.componentStates | Output node: component states
+node.output.componentStates | Output node: component states | l=In a generated application this code is under VibeStack's lint, which refused timers, animation frames and effect hooks (demonstrated on a canvas component). The allowed route for timed behaviour there is unverified
 node.output.renderedFrames | Output node: rendered frames | p=16
-node.output.applicationBehaviors | Output node: application behaviors
+node.output.applicationBehaviors | Output node: application behaviors | l=In a generated application this code is under VibeStack's lint, which refused timers, animation frames and effect hooks (demonstrated on a canvas component). The allowed route for timed behaviour there is unverified

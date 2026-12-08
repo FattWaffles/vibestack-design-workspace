@@ -20,5 +20,5 @@ track.perspectiveReplacement | Perspective replacement
 track.screenReplacement | Screen replacement
 track.motionDataExport | Motion data export
 track.trackedPropertyLinking | Tracked property linking
-track.evaluateLibraries | Evaluate existing computer vision and video processing libraries | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; nothing was run
+track.evaluateLibraries | Evaluate existing computer vision and video processing libraries | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; nothing was run | a=A written evaluation exists that states, for each candidate library, its licence and the licence of its models, what it does on the tracking fixture when run, its size and platform support, and a recommendation | v=Review of the written evaluation against that list; the fixture results are reproduced by a script
 track.separateFromRenderer | Tracking and video processing do not depend on the primary canvas renderer | c=architectural | a=The tracking engine sits behind its own interface and can be replaced without touching the renderer

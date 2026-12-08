@@ -1,6 +1,6 @@
 section: 23. Pages and project documents
 source: Amendment section 4; decision 25
-class: architectural
+class: product
 phase: 1
 depends: doc.model
 accept: Shown by test on the mixed fixture: the object kind can be created, saved, reloaded, moved and copied on a page in any folder, under the one schema.
@@ -11,7 +11,7 @@ page.oneDocumentSystem | One document system for research, illustration, UI desi
 page.inFolders | Every project contains pages organized within folders | d=doc.model | a=A page belongs to exactly one folder path and keeps its id when the path changes
 page.folderConventions | Folder categories (Research, Brand, Product, Motion, Development) are organizational conventions, never restrictive document types | a=Every object kind can be created on a page in every folder
 page.holds.stickyNotes | Pages hold sticky notes | p=2 | d=research.stickyNotes | a=A sticky note is created, edited and saved on a page in any folder
-page.holds.researchEvidence | Pages hold research evidence | p=9
+page.holds.researchEvidence | Pages hold research evidence | p=2
 page.holds.diagrams | Pages hold diagrams | p=9
 page.holds.connectors | Pages hold connectors | p=2 | d=research.connectors | a=A connector joins two objects on a page in any folder and follows them when they move
 page.holds.vectorArtwork | Pages hold vector artwork | a=Paths with fills and strokes are created, edited and saved on any page

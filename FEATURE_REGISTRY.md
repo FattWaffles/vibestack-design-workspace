@@ -32,30 +32,30 @@ Every capability carries nine things: identifier, description (Capability), cate
 
 ## Count on 2026-12-07
 
-1198 capabilities: 412 from the first registry, all kept, and 786 added by the master amendment.
-Planned: 1198. In development: 0. Implemented: 0. Verified: 0. Blocked: 0.
+1199 capabilities: 412 from the first registry, all kept, and 787 added by the master amendment.
+Planned: 1199. In development: 0. Implemented: 0. Verified: 0. Blocked: 0.
 5 further rows marked "(menu)" are Object menu entries for a command already counted in section 6.
 
 | Phase | Name | From the first registry | Added by the amendment | Total |
 |---:|---|---:|---:|---:|
 | 0 | Verification | 0 | 0 | 0 |
 | 1 | Workspace foundation | 69 | 104 | 173 |
-| 2 | End-to-end proof of concept | 46 | 76 | 122 |
+| 2 | End-to-end proof of concept | 47 | 82 | 129 |
 | 3 | Geometry and vector editing | 60 | 15 | 75 |
 | 4 | Appearance | 48 | 4 | 52 |
 | 5 | Interface design: components, layout, design systems, responsive behaviour | 22 | 29 | 51 |
 | 6 | Agents and visual version control | 18 | 52 | 70 |
 | 7 | Effects and dithering | 63 | 5 | 68 |
 | 8 | Typography | 13 | 0 | 13 |
-| 9 | Research, prototype and test workspaces | 13 | 40 | 53 |
+| 9 | Research, prototype and test workspaces | 12 | 34 | 46 |
 | 10 | Color, import and export, interoperability | 24 | 7 | 31 |
-| 11 | Advanced creative tools, charts, procedural graphics | 29 | 0 | 29 |
+| 11 | Advanced creative tools, charts and 3D | 29 | 1 | 30 |
 | 12 | Desktop shell, deployment, shared libraries | 4 | 4 | 8 |
-| 13 | Motion foundation: compositions, timeline, keyframes, graph editor | 2 | 76 | 78 |
+| 13 | Motion foundation: compositions, timeline, keyframes, graph editor | 2 | 77 | 79 |
 | 14 | Node editor, expressions, synchronized motion editing | 0 | 158 | 158 |
 | 15 | Motion effects, compositing, shape animation, type animation | 0 | 112 | 112 |
 | 16 | Media: audio, video, render queue, video export | 1 | 61 | 62 |
-| 17 | Tracking, 2.5D, 3D and materials | 0 | 42 | 42 |
+| 17 | Tracking, 2.5D, 3D and materials | 0 | 41 | 41 |
 | 18 | Collaboration | 0 | 1 | 1 |
 
 | Section | Capabilities |
@@ -109,7 +109,7 @@ Planned: 1198. In development: 0. Implemented: 0. Verified: 0. Blocked: 0.
 | 47. Effects: stylization | 4 |
 | 48. Effects: procedural generation | 9 |
 | 49. Effects: keying and masking | 11 |
-| 50. Effects: temporal | 7 |
+| 50. Effects: temporal | 8 |
 | 51. Effects: channel operations | 6 |
 | 52. Tracking and video processing | 15 |
 | 53. 2.5D, 3D and materials | 19 |
@@ -142,7 +142,7 @@ Verification method: Interaction test in the browser shell.
 | `shell.menu.agents` | Agents menu | interface | `cmd.registry` | 2 | Assign, stop, review, accept and reject run their commands from the menu | section rule | Planned | none known |  |
 | `shell.menu.help` | Help menu | interface | `cmd.registry` | 1 | Opens the command search and the list of shortcuts, both generated from the registry | section rule | Planned | none known |  |
 | `shell.controlBar` | Context-sensitive horizontal control toolbar | interface | `cmd.registry` | 1 | Shows the controls for the active tool and selection within 50 ms of a selection change | section rule | Planned | none known |  |
-| `shell.toolRail` | Far-left vertical creative toolbar | interface | `cmd.registry` | 1 | A 55 px rail directly right of the explorer; choosing a tool sets the active tool; it stays in place when the explorer is collapsed | section rule | Planned | none known | Position amended by decision 23: immediately right of the project explorer, see `workspace.column.toolbar` |
+| `shell.toolRail` | Far-left vertical creative toolbar | interface | `cmd.registry` | 1 | A 55 px rail directly right of the explorer; choosing a tool sets the active tool; it stays directly right of the explorer or its rail when the explorer is collapsed, so its left edge follows the explorer's right edge | section rule | Planned | none known | Position amended by decision 23: immediately right of the project explorer, see `workspace.column.toolbar` |
 | `shell.toolFlyouts` | Nested tool flyouts | interface | `cmd.registry` | 1 | Press and hold opens the flyout; the chosen tool becomes the rail's tool for that slot | section rule | Planned | none known |  |
 | `shell.panel.layers` | Layers panel | interface | `cmd.registry` | 1 | Shows the active page's tree in document order and follows the selection in both directions | section rule | Planned | none known |  |
 | `shell.panel.pages` | Pages panel | interface | `cmd.registry` | 1 | Lists every page of the project in explorer order; choosing one opens it | section rule | Planned | none known | Pages now live in the project explorer, section 22 (decision 23) |
@@ -181,10 +181,10 @@ Verification method: Interaction test plus a comparison of the files before and 
 
 | ID | Capability | Class | Depends on | Phase | Accept | Verify | Status | Limits | Note |
 |---|---|---|---|---:|---|---|---|---|---|
-| `mode.research` | Research mode | interface | `mode.sharedModel` | 9 | section rule | section rule | Planned | none known | Scope set by the amendment, section 30. Delivered as the Research workspace preset (decision 24) |
+| `mode.research` | Research mode | interface | `mode.sharedModel` | 9 | section rule | section rule | Planned | none known | Scope set by the amendment, section 10 (section 30 of this registry). Delivered as the Research workspace preset (decision 24) |
 | `mode.design` | Design mode | interface | `mode.sharedModel` | 1 | The default preset shows the approved six columns; switching to it writes no document change | section rule | Planned | none known | Delivered as a workspace preset (decision 24) |
 | `mode.prototype` | Prototype mode | interface | `mode.sharedModel` | 9 | section rule | section rule | Planned | none known | Delivered as the Prototyping workspace preset (decision 24) |
-| `mode.motion` | Motion mode | interface | `mode.sharedModel` | 13 | section rule | section rule | Planned | none known | Scope set by the amendment, sections 31 to 37. Delivered as the Motion graphics workspace preset (decision 24). Moved from Phase 9 to Phase 13 with the motion foundation |
+| `mode.motion` | Motion mode | interface | `mode.sharedModel` | 13 | section rule | section rule | Planned | none known | Scope set by the amendment, section 11 (sections 31 to 37 of this registry). Delivered as the Motion graphics workspace preset (decision 24). Moved from Phase 9 to Phase 13 with the motion foundation |
 | `mode.build` | Build mode | interface | `mode.sharedModel` | 2 | The preset shows specification, run and check panels; switching to it writes no document change | section rule | Planned | none known | Delivered as the Development workspace preset (decision 24) |
 | `mode.test` | Test mode | interface | `mode.sharedModel` | 2 | The preset shows check stages and results by story; switching to it writes no document change | section rule | Planned | none known | Check results in Phase 2, full in Phase 9. Delivered as the Testing workspace preset (decision 24) |
 | `mode.sharedModel` | All modes read and write one canonical project data model | interface | none | 1 | One schema validates every kind of page; switching presets writes no document change | section rule | Planned | none known | Decision 25; the same rule as `page.presetsKeepFormat` |
@@ -520,14 +520,14 @@ Verification method: Reference image test and a repeat render hash test.
 | `effect.dither.on.gradient` | Dither on gradients, non-destructive | product | `effect.system` | 7 | section rule | section rule | Planned | none known |  |
 | `effect.dither.on.group` | Dither on groups, non-destructive | product | `effect.system` | 7 | section rule | section rule | Planned | none known |  |
 | `effect.dither.on.artboard` | Dither on complete artboards, non-destructive | product | `effect.system` | 7 | section rule | section rule | Planned | none known |  |
-| `three.extrude` | 3D: extrusion | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
-| `three.bevel` | 3D: beveling | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
-| `three.revolve` | 3D: revolving | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
-| `three.inflate` | 3D: inflation | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
-| `three.lighting` | 3D: lighting | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
-| `three.materials` | 3D: material properties | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
-| `three.textureMapping` | 3D: texture mapping | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
-| `three.camera` | 3D: camera positioning | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
+| `three.extrude` | 3D: extrusion | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
+| `three.bevel` | 3D: beveling | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
+| `three.revolve` | 3D: revolving | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
+| `three.inflate` | 3D: inflation | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
+| `three.lighting` | 3D: lighting | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
+| `three.materials` | 3D: material properties | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
+| `three.textureMapping` | 3D: texture mapping | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
+| `three.camera` | 3D: camera positioning | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4. Phase 11 delivers this as an effect on vector objects. The same item of amendment section 17 as a scene capability on the separate 3D engine is accepted only in Phase 17, under the rule of section 53 |
 | `three.perspective` | 3D: perspective | product | `effect.system` | 11 | section rule | section rule | Planned | none known | Render interface leaves room from Phase 4 |
 
 ## 14. Color management
@@ -682,11 +682,11 @@ Verification method: Interaction test and unit test.
 
 | ID | Capability | Class | Depends on | Phase | Accept | Verify | Status | Limits | Note |
 |---|---|---|---|---:|---|---|---|---|---|
-| `research.board` | Research board: sticky notes, shapes, connectors, sections, text, images and links on the shared canvas | product | `doc.model` | 9 | section rule | section rule | Planned | none known | Scope set by the amendment, section 30. Sticky notes and connectors arrive first in Phase 2, `research.stickyNotes` and `research.connectors` |
-| `research.evidence` | Link a research item to a user story as evidence | product | `doc.model` | 9 | section rule | section rule | Planned | none known | Scope set by the amendment, section 30 |
+| `research.board` | Research board: sticky notes, shapes, connectors, sections, text, images and links on the shared canvas | product | `doc.model` | 9 | section rule | section rule | Planned | none known | Scope set by the amendment, section 10 (section 30 of this registry). Sticky notes and connectors arrive first in Phase 2, `research.stickyNotes` and `research.connectors` |
+| `research.evidence` | Link a research item to a user story as evidence | product | `doc.model` | 2 | section rule | section rule | Planned | none known | Scope set by the amendment, section 10 (section 30 of this registry). Moved from Phase 9 to Phase 2 on 2026-12-07 for the proof of concept; the rest of research evidence is completed in Phase 9 |
 | `prototype.play` | Play a prototype flow inside the workspace | product | `doc.model` | 9 | section rule | section rule | Planned | none known |  |
 | `prototype.eventBinding` | Bind an interaction to a specified event of the application | product | `doc.model` | 9 | section rule | section rule | Planned | none known |  |
-| `motion.timeline` | Timeline and keyframes for object properties | product | `doc.model` | 13 | section rule | section rule | Planned | none known | Scope set by the amendment, sections 32 to 35. Moved from Phase 9 to Phase 13 |
+| `motion.timeline` | Timeline and keyframes for object properties | product | `doc.model` | 13 | section rule | section rule | Planned | none known | Scope set by the amendment, section 11 (sections 32 to 35 of this registry). Moved from Phase 9 to Phase 13 |
 | `motion.export` | Export motion | product | `doc.model` | 16 | section rule | section rule | Planned | none known | Formats are in section 55. Moved from Phase 9 to Phase 16 |
 
 ## 20. Import and export
@@ -749,7 +749,7 @@ The six columns, the top bars and the bottom area were built as empty panels in 
 | `workspace.oneApplication` | No capability requires switching to a separate application | product | none | 1 | Every Implemented capability is reachable inside the one window | section rule | Planned | none known |  |
 | `workspace.enginesAdapt` | External engines and libraries adapt to this workspace; none dictates its interface | architectural | none | 1 | No library's own menus, toolbars or panels are shown: every visible control is the product's | section rule | Planned | none known |  |
 | `workspace.withoutAI` | The application works as professional creative software without requiring AI | product | none | 1 | With no agent driver installed and the network off, every Implemented creative command passes its tests | section rule | Planned | none known |  |
-| `workspace.defaultByWidth` | Default panel sizes, and which panels start collapsed, follow the window width | interface | none | 1 | At every window width from 1280 px up, the default layout leaves the canvas at least the width Josie approves | section rule | Planned | A proposal that waits for Josie: with all six open at 233 px panels the canvas is 453 px wide at 1440, 741 at 1728 and 933 at 1920 (measured) |  |
+| `workspace.defaultByWidth` | Default state of each panel on a new project (open, collapsed or narrowed), by window width if Josie chooses so | interface | none | 1 | At every window width from 1280 px up, the default layout leaves the canvas at least the width Josie approves | section rule | Planned | A proposal that waits for Josie: with all six open at 233 px panels the canvas is 453 px wide at 1440, 741 at 1728 and 933 at 1920 (calculated from the intended widths, not measured; the Phase 0 probe showed a 100 px inspector and a 586 px canvas at 1440) | Not asked for by the amendment and not an approved requirement: a proposal that waits for Josie's choice among the options in `WORKSPACE_SPEC.md`, section 14 (open question 13 in `DECISIONS.md`). The class shown is the one it takes if she approves |
 
 ## 22. Project explorer
 
@@ -798,29 +798,29 @@ Example folders and pages, as conventions only: Research (Research board, Interv
 
 | ID | Capability | Class | Depends on | Phase | Accept | Verify | Status | Limits | Note |
 |---|---|---|---|---:|---|---|---|---|---|
-| `page.oneDocumentSystem` | One document system for research, illustration, UI design and motion graphics; no separate document types | architectural | `doc.model` | 1 | One schema and one file format validate every page of the mixed fixture; shown as a probe in Phase 0 | section rule | Planned | none known |  |
-| `page.inFolders` | Every project contains pages organized within folders | architectural | `doc.model` | 1 | A page belongs to exactly one folder path and keeps its id when the path changes | section rule | Planned | none known |  |
-| `page.folderConventions` | Folder categories (Research, Brand, Product, Motion, Development) are organizational conventions, never restrictive document types | architectural | `doc.model` | 1 | Every object kind can be created on a page in every folder | section rule | Planned | none known |  |
-| `page.holds.stickyNotes` | Pages hold sticky notes | architectural | `research.stickyNotes` | 2 | A sticky note is created, edited and saved on a page in any folder | section rule | Planned | none known |  |
-| `page.holds.researchEvidence` | Pages hold research evidence | architectural | `doc.model` | 9 | section rule | section rule | Planned | none known |  |
-| `page.holds.diagrams` | Pages hold diagrams | architectural | `doc.model` | 9 | section rule | section rule | Planned | none known |  |
-| `page.holds.connectors` | Pages hold connectors | architectural | `research.connectors` | 2 | A connector joins two objects on a page in any folder and follows them when they move | section rule | Planned | none known |  |
-| `page.holds.vectorArtwork` | Pages hold vector artwork | architectural | `doc.model` | 1 | Paths with fills and strokes are created, edited and saved on any page | section rule | Planned | none known |  |
-| `page.holds.typography` | Pages hold typography | architectural | `type.point` | 1 | Editable text is created and saved on any page | section rule | Planned | none known |  |
-| `page.holds.images` | Pages hold images | architectural | `doc.model` | 3 | section rule | section rule | Planned | none known |  |
-| `page.holds.video` | Pages hold video | architectural | `doc.model` | 16 | section rule | section rule | Planned | none known |  |
-| `page.holds.components` | Pages hold components | architectural | `doc.model` | 5 | section rule | section rule | Planned | none known |  |
-| `page.holds.applicationFrames` | Pages hold application frames | architectural | `ui.frames` | 1 | A frame marked as an application frame is created on any page and keeps the mark through save and load | section rule | Planned | none known |  |
-| `page.holds.animationObjects` | Pages hold animation objects | architectural | `doc.model` | 13 | section rule | section rule | Planned | none known |  |
-| `page.holds.compositions` | Pages hold compositions | architectural | `doc.model` | 13 | section rule | section rule | Planned | none known |  |
-| `page.holds.nodeGraphs` | Pages hold node graphs | architectural | `doc.model` | 14 | section rule | section rule | Planned | none known |  |
-| `page.holds.specifications` | Pages hold specifications | architectural | `story.attach` | 2 | A story reference object sits on a page and opens its story | section rule | Planned | none known |  |
-| `page.holds.annotations` | Pages hold annotations | architectural | `doc.model` | 9 | section rule | section rule | Planned | none known |  |
-| `page.copyPasteBetweenPages` | Copy and paste editable objects between pages | architectural | `doc.model` | 2 | Pasted objects are editable objects of the same kinds, with new ids and a recorded origin | section rule | Planned | none known |  |
-| `page.researchOntoDesign` | FigJam-style research copies directly onto production design pages | architectural | `page.copyPasteBetweenPages` | 2 | Sticky notes and a connector copied onto a design page stay editable text, and the connector joins the copies (shown as a probe in Phase 0) | section rule | Planned | none known |  |
-| `page.movePreservesIds` | Moving objects preserves persistent identifiers and relationships | architectural | `doc.ids.object` | 1 | After a move between pages the id, the trace links and the animation channels are unchanged | section rule | Planned | none known |  |
-| `page.duplicateNewIds` | Duplicating objects generates new identities and preserves provenance | architectural | `doc.ids.object` | 1 | Every copied object has a new id and names the object it was copied from; links inside the copied set point at the copies | section rule | Planned | none known |  |
-| `page.compositionsReusable` | Compositions hold their own timing and rendering information and stay reusable objects in the shared project | architectural | `doc.model` | 13 | One composition is used as a layer in two other compositions and on a page, and moves between pages with its id | section rule | Planned | none known |  |
+| `page.oneDocumentSystem` | One document system for research, illustration, UI design and motion graphics; no separate document types | product | `doc.model` | 1 | One schema and one file format validate every page of the mixed fixture; shown as a probe in Phase 0 | section rule | Planned | none known |  |
+| `page.inFolders` | Every project contains pages organized within folders | product | `doc.model` | 1 | A page belongs to exactly one folder path and keeps its id when the path changes | section rule | Planned | none known |  |
+| `page.folderConventions` | Folder categories (Research, Brand, Product, Motion, Development) are organizational conventions, never restrictive document types | product | `doc.model` | 1 | Every object kind can be created on a page in every folder | section rule | Planned | none known |  |
+| `page.holds.stickyNotes` | Pages hold sticky notes | product | `research.stickyNotes` | 2 | A sticky note is created, edited and saved on a page in any folder | section rule | Planned | none known |  |
+| `page.holds.researchEvidence` | Pages hold research evidence | product | `doc.model` | 2 | section rule | section rule | Planned | none known |  |
+| `page.holds.diagrams` | Pages hold diagrams | product | `doc.model` | 9 | section rule | section rule | Planned | none known |  |
+| `page.holds.connectors` | Pages hold connectors | product | `research.connectors` | 2 | A connector joins two objects on a page in any folder and follows them when they move | section rule | Planned | none known |  |
+| `page.holds.vectorArtwork` | Pages hold vector artwork | product | `doc.model` | 1 | Paths with fills and strokes are created, edited and saved on any page | section rule | Planned | none known |  |
+| `page.holds.typography` | Pages hold typography | product | `type.point` | 1 | Editable text is created and saved on any page | section rule | Planned | none known |  |
+| `page.holds.images` | Pages hold images | product | `doc.model` | 3 | section rule | section rule | Planned | none known |  |
+| `page.holds.video` | Pages hold video | product | `doc.model` | 16 | section rule | section rule | Planned | none known |  |
+| `page.holds.components` | Pages hold components | product | `doc.model` | 5 | section rule | section rule | Planned | none known |  |
+| `page.holds.applicationFrames` | Pages hold application frames | product | `ui.frames` | 1 | A frame marked as an application frame is created on any page and keeps the mark through save and load | section rule | Planned | none known |  |
+| `page.holds.animationObjects` | Pages hold animation objects | product | `doc.model` | 13 | section rule | section rule | Planned | none known |  |
+| `page.holds.compositions` | Pages hold compositions | product | `doc.model` | 13 | section rule | section rule | Planned | none known |  |
+| `page.holds.nodeGraphs` | Pages hold node graphs | product | `doc.model` | 14 | section rule | section rule | Planned | none known |  |
+| `page.holds.specifications` | Pages hold specifications | product | `story.attach` | 2 | A story reference object sits on a page and opens its story | section rule | Planned | none known |  |
+| `page.holds.annotations` | Pages hold annotations | product | `doc.model` | 9 | section rule | section rule | Planned | none known |  |
+| `page.copyPasteBetweenPages` | Copy and paste editable objects between pages | product | `doc.model` | 2 | Pasted objects are editable objects of the same kinds, with new ids and a recorded origin | section rule | Planned | none known |  |
+| `page.researchOntoDesign` | FigJam-style research copies directly onto production design pages | product | `page.copyPasteBetweenPages` | 2 | Sticky notes and a connector copied onto a design page stay editable text, and the connector joins the copies (shown as a probe in Phase 0) | section rule | Planned | none known |  |
+| `page.movePreservesIds` | Moving objects preserves persistent identifiers and relationships | product | `doc.ids.object` | 1 | After a move between pages the id, the trace links and the animation channels are unchanged | section rule | Planned | none known |  |
+| `page.duplicateNewIds` | Duplicating objects generates new identities and preserves provenance | product | `doc.ids.object` | 1 | Every copied object has a new id and names the object it was copied from; links inside the copied set point at the copies | section rule | Planned | none known |  |
+| `page.compositionsReusable` | Compositions hold their own timing and rendering information and stay reusable objects in the shared project | product | `doc.model` | 13 | One composition is used as a layer in two other compositions and on a page, and moves between pages with its id | section rule | Planned | none known |  |
 | `page.presetsKeepFormat` | Workspace presets change available tools and panel arrangements, never the fundamental document format | interface | `mode.sharedModel` | 1 | Switching through every preset writes no byte to any document file | section rule | Planned | none known |  |
 
 ## 24. Application menus
@@ -960,7 +960,7 @@ The inspector sits immediately right of the canvas. It is never replaced by an a
 | `inspector.applicationStates` | Inspector section: application states | interface | `ui.interactiveStates` | 9 | section rule | section rule | Planned | none known |  |
 | `inspector.userStories` | Inspector section: user stories | interface | `story.attach` | 2 | Shows the story attached to the selection and edits its text, written to the spec file through the adapter | section rule | Planned | none known |  |
 | `inspector.acceptanceCriteria` | Inspector section: acceptance criteria | interface | `spec.view` | 2 | Lists the story's rules with each rule's state as the check reported it | section rule | Planned | none known |  |
-| `inspector.researchEvidence` | Inspector section: research evidence | interface | `research.evidence` | 9 | section rule | section rule | Planned | none known |  |
+| `inspector.researchEvidence` | Inspector section: research evidence | interface | `research.evidence` | 2 | section rule | section rule | Planned | none known |  |
 | `inspector.implementationReferences` | Inspector section: implementation references | interface | `trace.designToCode` | 2 | Lists the code files and lines linked to the selection, with each link's state | section rule | Planned | none known |  |
 | `inspector.agentAssignments` | Inspector section: agent assignments | interface | `agent.assign.frame` | 2 | Shows the runs assigned to the selection with their state, and starts an assignment | section rule | Planned | none known |  |
 | `inspector.collapsibleSections` | Collapsible inspector sections | interface | `workspace.column.inspector` | 1 | Each section collapses and expands, and the state is the same after restart | section rule | Planned | none known |  |
@@ -979,7 +979,7 @@ The agent window is a dock panel on the far right, after the inspector. It is no
 | ID | Capability | Class | Depends on | Phase | Accept | Verify | Status | Limits | Note |
 |---|---|---|---|---:|---|---|---|---|---|
 | `agentwin.collapse` | Independent collapse and expansion | interface | `workspace.column.agents` | 1 | The window collapses to a rail and back without changing any other panel's state | section rule | Planned | none known |  |
-| `agentwin.adjustableWidth` | Adjustable width | interface | `workspace.column.agents` | 1 | Dragging its edge resizes it between 233 and 610 px | section rule | Planned | none known |  |
+| `agentwin.adjustableWidth` | Adjustable width | interface | `workspace.column.agents` | 1 | Dragging its edge resizes it between 144 and 377 px | section rule | Planned | none known |  |
 | `agentwin.detachment` | Detachment | interface | `workspace.panels.float` | 1 | The window floats inside the application window and docks back | section rule | Planned | none known |  |
 | `agentwin.secondMonitor` | Second-monitor placement | interface | `workspace.panels.ownWindow` | 12 | section rule | section rule | Planned | Unverified: popout windows could not be tested in Phase 0 |  |
 | `agentwin.persistentLayout` | Persistent layout preferences | interface | `workspace.column.agents` | 1 | Its width, dock position and collapsed state are the same after restart | section rule | Planned | none known |  |
@@ -1053,11 +1053,11 @@ Research is a first-class capability. Research objects live in the same document
 | `research.editableAnyPage` | Research objects are editable on any compatible project page | product | `page.researchOntoDesign` | 2 | A research object is created and edited on a page in every folder | section rule | Planned | none known |  |
 | `research.link.designDecisions` | Evidence links directly to design decisions | product | `research.evidence` | 9 | section rule | section rule | Planned | none known |  |
 | `research.link.components` | Evidence links directly to components | product | `research.evidence` | 9 | section rule | section rule | Planned | none known |  |
-| `research.link.userStories` | Evidence links directly to user stories | product | `research.evidence` | 9 | section rule | section rule | Planned | none known |  |
+| `research.link.userStories` | Evidence links directly to user stories | product | `research.evidence` | 2 | section rule | section rule | Planned | none known |  |
 | `research.link.implementationArtifacts` | Evidence links directly to implementation artifacts | product | `research.evidence` | 9 | section rule | section rule | Planned | none known |  |
 | `research.link.testResults` | Evidence links directly to test results | product | `research.evidence` | 9 | section rule | section rule | Planned | none known |  |
 | `research.agentsKeepProvenance` | Research agents preserve source provenance | product | `research.evidence` | 9 | Every finding an agent writes names its sources by link; a finding without a source is refused | section rule | Planned | none known |  |
-| `research.observedVsInferred` | Observed evidence is distinguished from inferred findings | product | `research.evidence` | 9 | Every evidence object is marked observed or inferred; what an agent writes defaults to inferred and shows its sources | section rule | Planned | none known |  |
+| `research.observedVsInferred` | Observed evidence is distinguished from inferred findings | product | `research.evidence` | 2 | Every evidence object is marked observed or inferred; what an agent writes defaults to inferred and shows its sources | section rule | Planned | none known |  |
 
 ## 31. Motion design targets
 
@@ -1077,7 +1077,7 @@ Motion design is not reduced to application transitions or simple animated SVGs.
 | `motion.target.explainerVideos` | Produce explainer videos | future | `workspace.bottom.timeline` | 16 | section rule | section rule | Planned | none known |  |
 | `motion.target.experimentalGraphics` | Produce experimental graphics | future | `workspace.bottom.timeline` | 16 | section rule | section rule | Planned | none known |  |
 | `motion.target.productDemonstrations` | Produce product demonstrations | future | `workspace.bottom.timeline` | 16 | section rule | section rule | Planned | none known |  |
-| `motion.target.interactiveAnimations` | Produce interactive animations | future | `workspace.bottom.timeline` | 14 | section rule | section rule | Planned | none known |  |
+| `motion.target.interactiveAnimations` | Produce interactive animations | future | `workspace.bottom.timeline` | 14 | section rule | section rule | Planned | In a generated application this code is under VibeStack's lint, which refused timers, animation frames and effect hooks (demonstrated on a canvas component). The allowed route for timed behaviour there is unverified |  |
 | `motion.target.videoComposites` | Produce video composites | future | `workspace.bottom.timeline` | 16 | section rule | section rule | Planned | none known |  |
 
 ## 32. Compositions
@@ -1134,7 +1134,7 @@ The timeline is dockable beneath the central canvas.
 | `timeline.layerLocking` | Layer locking | product | `composition.create` | 13 | section rule | section rule | Planned | none known |  |
 | `timeline.soloVisibility` | Solo and visibility | product | `composition.create` | 13 | section rule | section rule | Planned | none known |  |
 | `timeline.timeStretching` | Time stretching | product | `composition.create` | 13 | A layer's stretch scales the time of its source exactly on the fixture (shown as a probe in Phase 0) | section rule | Planned | none known |  |
-| `timeline.timeRemapping` | Time remapping | product | `composition.create` | 15 | section rule | section rule | Planned | none known |  |
+| `timeline.timeRemapping` | Time remapping | product | `composition.create` | 13 | section rule | section rule | Planned | none known | Also carries the temporal effect Time remapping of amendment section 15; tested by acceptance 3 of Phase 13 in the roadmap |
 | `timeline.nestedTimelines` | Nested timelines | product | `comp.nestedCompositions` | 13 | section rule | section rule | Planned | none known |  |
 | `timeline.dockableUnderCanvas` | The timeline docks beneath the central canvas | interface | `workspace.bottom.timeline` | 13 | The timeline is a tab of the bottom area under the canvas, and floats or moves like any panel | section rule | Planned | none known |  |
 
@@ -1318,7 +1318,7 @@ Verification method: Unit test per node type against reference values.
 | `node.timing.stagger` | Timing node: stagger | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.timing.timeRemapping` | Timing node: time remapping | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.timing.frameSampling` | Timing node: frame sampling | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
-| `node.physics.springs` | Physics node: springs | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind ran in the Phase 0 probe |
+| `node.physics.springs` | Physics node: springs | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind is defined in the Phase 0 probe; no test runs it |
 | `node.physics.bounce` | Physics node: bounce | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.physics.elasticity` | Physics node: elasticity | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.physics.inertia` | Physics node: inertia | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
@@ -1327,15 +1327,15 @@ Verification method: Unit test per node type against reference values.
 | `node.physics.damping` | Physics node: damping | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.math.arithmetic` | Mathematics node: arithmetic | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind ran in the Phase 0 probe |
 | `node.math.trigonometry` | Mathematics node: trigonometry | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind ran in the Phase 0 probe |
-| `node.math.noise` | Mathematics node: noise | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind ran in the Phase 0 probe |
+| `node.math.noise` | Mathematics node: noise | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind is defined in the Phase 0 probe; no test runs it |
 | `node.math.randomValues` | Mathematics node: random values | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.math.interpolation` | Mathematics node: interpolation | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.math.normalization` | Mathematics node: normalization | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
-| `node.math.rangeMapping` | Mathematics node: range mapping | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind ran in the Phase 0 probe |
+| `node.math.rangeMapping` | Mathematics node: range mapping | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind is defined in the Phase 0 probe; no test runs it |
 | `node.math.vectorOperations` | Mathematics node: vector operations | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.logic.conditions` | Logic node: conditions | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
-| `node.logic.comparisons` | Logic node: comparisons | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind ran in the Phase 0 probe |
-| `node.logic.switches` | Logic node: switches | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind ran in the Phase 0 probe |
+| `node.logic.comparisons` | Logic node: comparisons | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind is defined in the Phase 0 probe; no test runs it |
+| `node.logic.switches` | Logic node: switches | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind is defined in the Phase 0 probe; no test runs it |
 | `node.logic.booleanLogic` | Logic node: boolean logic | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.logic.stateMachines` | Logic node: state machines | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.logic.eventRouting` | Logic node: event routing | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
@@ -1355,16 +1355,16 @@ Verification method: Unit test per node type against reference values.
 | `node.output.geometry` | Output node: geometry | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `node.output.materials` | Output node: materials | future | `nodeengine.realEvaluation` | 17 | section rule | section rule | Planned | none known |  |
 | `node.output.animationChannels` | Output node: animation channels | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known | A node of this kind drove a property in the Phase 0 probe |
-| `node.output.componentStates` | Output node: component states | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
+| `node.output.componentStates` | Output node: component states | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | In a generated application this code is under VibeStack's lint, which refused timers, animation frames and effect hooks (demonstrated on a canvas component). The allowed route for timed behaviour there is unverified |  |
 | `node.output.renderedFrames` | Output node: rendered frames | product | `nodeengine.realEvaluation` | 16 | section rule | section rule | Planned | none known |  |
-| `node.output.applicationBehaviors` | Output node: application behaviors | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
+| `node.output.applicationBehaviors` | Output node: application behaviors | product | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | In a generated application this code is under VibeStack's lint, which refused timers, animation frames and effect hooks (demonstrated on a canvas component). The allowed route for timed behaviour there is unverified |  |
 
 ## 40. Node evaluation engine
 
 Source: Amendment section 12, closing; decision 28.
 Acceptance rule for every row here: Shown by unit test on the engine with its own counters and reference graphs.
 Verification method: Unit test; the Phase 0 probe tests are the model (`experiments/phase0/test/motion.test.ts`).
-The engine is the product's own. The Phase 0 probe ran a small one with 16 node types; that is a probe, not the product engine.
+The engine is the product's own. The Phase 0 probe ran a small one with 15 node types, of which the tests run five; that is a probe, not the product engine.
 
 | ID | Capability | Class | Depends on | Phase | Accept | Verify | Status | Limits | Note |
 |---|---|---|---|---:|---|---|---|---|---|
@@ -1387,7 +1387,7 @@ Verification method: Unit test on the channel data, and an end-to-end journey ac
 |---|---|---|---|---:|---|---|---|---|---|
 | `motion.sync.sharedData` | The timeline, graph editor, node editor and property inspector operate on compatible underlying animation data | product | `key.allCompatibleProperties`, `nodeengine.realEvaluation` | 14 | An edit made in any one of the four shows in the other three within one frame, because all four read and write the same channel through the same commands | section rule | Planned | none known |  |
 | `motion.sync.conflictRules` | Explicit rules for conflicts between keyframes, expressions, procedural nodes and interactive state | product | `motion.sync.sharedData` | 14 | One property resolves in a fixed, documented order: base value, keyframes, node driver, expression, interactive state; the inspector names the source that decides the shown value (the order through expression was shown as a probe in Phase 0) | section rule | Planned | none known |  |
-| `motion.sync.noSilentOverwrite` | Switching editing paradigms never silently overwrites existing animation data | product | `motion.sync.sharedData` | 14 | Adding a driver or an expression to a keyframed property keeps the keyframes; converting to keyframes is an explicit command that keeps the driver and expression, switched off; one undo restores them (shown as a probe in Phase 0) | section rule | Planned | none known |  |
+| `motion.sync.noSilentOverwrite` | Switching editing paradigms never silently overwrites existing animation data | product | `motion.sync.sharedData` | 14 | Adding a driver or an expression to a keyframed property keeps the keyframes; converting to keyframes is an explicit command that keeps the driver and expression, switched off; one undo restores them (shown as a probe in Phase 0); keyframes already on the channel are replaced only with a warning in the command result that gives their number, and a test switches the live sources back on without undo (designed, not in the probe) | section rule | Planned | none known |  |
 | `motion.sync.shadowWarning` | A value typed while a later source decides the result is stored and reported, never lost | product | `motion.sync.conflictRules` | 14 | The command's result carries a warning that names the source deciding the shown value (shown as a probe in Phase 0) | section rule | Planned | none known |  |
 | `motion.sync.createKeyframe` | A person can: create a keyframe manually | product | `animation.addKeyframe` | 13 | section rule | section rule | Planned | none known |  |
 | `motion.sync.adjustEasing` | A person can: adjust its easing in the graph editor | product | `animation.setInterpolation` | 13 | section rule | section rule | Planned | none known |  |
@@ -1418,16 +1418,16 @@ Verification method: Unit test against reference values, and the hostile input s
 | `expr.input.variables` | Expressions driven by variables | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known |  |
 | `expr.input.otherProperties` | Expressions driven by other object properties | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
 | `expr.input.componentStates` | Expressions driven by component states | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known |  |
-| `expr.input.randomValues` | Expressions driven by random values | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
-| `expr.input.noise` | Expressions driven by noise | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
+| `expr.input.randomValues` | Expressions driven by random values | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | The function is defined in the Phase 0 probe; no test calls it |
+| `expr.input.noise` | Expressions driven by noise | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | In the Phase 0 probe the noise helper ran only inside wiggle; no test calls noise directly |
 | `expr.input.audioAmplitude` | Expressions driven by audio amplitude | product | `key.allCompatibleProperties` | 16 | section rule | section rule | Planned | none known |  |
 | `expr.input.keyframes` | Expressions driven by keyframes | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
 | `expr.input.dataInputs` | Expressions driven by data inputs | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known |  |
 | `expr.fn.wiggle` | Expression equivalent for wiggle | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
 | `expr.fn.loop` | Expression equivalent for loop | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
-| `expr.fn.valueAtTime` | Expression equivalent for value at time | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
+| `expr.fn.valueAtTime` | Expression equivalent for value at time | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | In the Phase 0 probe it ran only through loopOut with a stand-in for earlier values; no test calls it directly |
 | `expr.fn.linearInterpolation` | Expression equivalent for linear interpolation | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
-| `expr.fn.easing` | Expression equivalent for easing | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
+| `expr.fn.easing` | Expression equivalent for easing | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Defined in the Phase 0 probe; no test calls it |
 | `expr.fn.propertyLinking` | Expression equivalent for property linking | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
 | `expr.fn.conditionalBehavior` | Expression equivalent for conditional behavior | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
 | `expr.fn.seededRandomness` | Expression equivalent for seeded randomness | product | `key.allCompatibleProperties` | 14 | section rule | section rule | Planned | none known | Ran in the Phase 0 probe |
@@ -1562,13 +1562,14 @@ Verification method: Reference image test per frame.
 
 | ID | Capability | Class | Depends on | Phase | Accept | Verify | Status | Limits | Note |
 |---|---|---|---|---:|---|---|---|---|---|
-| `effect.time.echo` | Temporal effect: echo | product | `effect.system` | 15 | section rule | section rule | Planned | none known |  |
-| `effect.time.frameBlending` | Temporal effect: frame blending | product | `effect.system` | 15 | section rule | section rule | Planned | none known |  |
-| `effect.time.posterizeTime` | Temporal effect: posterize time | product | `effect.system` | 15 | section rule | section rule | Planned | none known |  |
-| `effect.time.freezeFrame` | Temporal effect: freeze frame | product | `effect.system` | 15 | section rule | section rule | Planned | none known |  |
-| `effect.time.timeDisplacement` | Temporal effect: time displacement | product | `effect.system` | 15 | section rule | section rule | Planned | none known |  |
-| `effect.time.motionTrails` | Temporal effect: motion trails | product | `effect.system` | 15 | section rule | section rule | Planned | none known |  |
-| `effect.time.opticalFlow` | Temporal effect: optical-flow architecture | future | `effect.system` | 17 | section rule | section rule | Planned | Architecture only at first: the interface for a frame interpolation engine is defined, the engine is chosen later |  |
+| `effect.time.frameCache` | Composition frame cache that temporal effects read | architectural | `effect.system` | 15 | A rendered frame of a composition is stored by composition, time and a hash of everything it depends on; asking for the same frame again renders nothing, and a change to any input renders it again. The cache holds rendered composition frames only and needs no media decoding | Unit test on the cache counters | Planned | none known | Phase 15 part of the frame cache of `MOTION_AND_NODES.md` section 9; decoded media frames, the memory budget and disk spill arrive in Phase 16 |
+| `effect.time.echo` | Temporal effect: echo | product | `effect.system`, `effect.time.frameCache` | 15 | section rule | section rule | Planned | none known |  |
+| `effect.time.frameBlending` | Temporal effect: frame blending | product | `effect.system`, `effect.time.frameCache` | 15 | section rule | section rule | Planned | none known |  |
+| `effect.time.posterizeTime` | Temporal effect: posterize time | product | `effect.system`, `effect.time.frameCache` | 15 | section rule | section rule | Planned | none known |  |
+| `effect.time.freezeFrame` | Temporal effect: freeze frame | product | `effect.system`, `effect.time.frameCache` | 15 | section rule | section rule | Planned | none known |  |
+| `effect.time.timeDisplacement` | Temporal effect: time displacement | product | `effect.system`, `effect.time.frameCache` | 15 | section rule | section rule | Planned | none known |  |
+| `effect.time.motionTrails` | Temporal effect: motion trails | product | `effect.system`, `effect.time.frameCache` | 15 | section rule | section rule | Planned | none known |  |
+| `effect.time.opticalFlow` | Temporal effect: optical-flow architecture | future | `effect.system`, `effect.time.frameCache` | 17 | section rule | section rule | Planned | Architecture only at first: the interface for a frame interpolation engine is defined, the engine is chosen later |  |
 
 ## 51. Effects: channel operations
 
@@ -1606,7 +1607,7 @@ Verification method: Contract test of the tracking interface; later a comparison
 | `track.screenReplacement` | Screen replacement | future | `media.videoImport` | 17 | section rule | section rule | Planned | The canvas renderer provides none of this (audit). OpenCV and MediaPipe, both Apache-2.0, are the candidates; model licence terms are unverified |  |
 | `track.motionDataExport` | Motion data export | future | `media.videoImport` | 17 | section rule | section rule | Planned | The canvas renderer provides none of this (audit). OpenCV and MediaPipe, both Apache-2.0, are the candidates; model licence terms are unverified |  |
 | `track.trackedPropertyLinking` | Tracked property linking | future | `media.videoImport` | 17 | section rule | section rule | Planned | The canvas renderer provides none of this (audit). OpenCV and MediaPipe, both Apache-2.0, are the candidates; model licence terms are unverified |  |
-| `track.evaluateLibraries` | Evaluate existing computer vision and video processing libraries | future | `media.videoImport` | 17 | section rule | section rule | Planned | The canvas renderer provides none of this (audit). OpenCV and MediaPipe, both Apache-2.0, are the candidates; model licence terms are unverified | First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; nothing was run |
+| `track.evaluateLibraries` | Evaluate existing computer vision and video processing libraries | future | `media.videoImport` | 17 | A written evaluation exists that states, for each candidate library, its licence and the licence of its models, what it does on the tracking fixture when run, its size and platform support, and a recommendation | Review of the written evaluation against that list; the fixture results are reproduced by a script | Planned | The canvas renderer provides none of this (audit). OpenCV and MediaPipe, both Apache-2.0, are the candidates; model licence terms are unverified | First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; nothing was run |
 | `track.separateFromRenderer` | Tracking and video processing do not depend on the primary canvas renderer | architectural | `media.videoImport` | 17 | The tracking engine sits behind its own interface and can be replaced without touching the renderer | section rule | Planned | The canvas renderer provides none of this (audit). OpenCV and MediaPipe, both Apache-2.0, are the candidates; model licence terms are unverified |  |
 
 ## 53. 2.5D, 3D and materials
@@ -1636,7 +1637,7 @@ Full Blender modeling and simulation parity is not an MVP requirement. The nine 
 | `three.particleSystems` | Particle systems | future | `three.camera` | 17 | section rule | section rule | Planned | A separate 3D engine is the suspected route (three.js or Babylon.js, audit). Sharing frames between it and the 2D renderer is untested |  |
 | `three.instancing` | Instancing | future | `three.camera` | 17 | section rule | section rule | Planned | A separate 3D engine is the suspected route (three.js or Babylon.js, audit). Sharing frames between it and the 2D renderer is untested |  |
 | `three.renderPasses` | Render passes | future | `three.camera` | 17 | section rule | section rule | Planned | A separate 3D engine is the suspected route (three.js or Babylon.js, audit). Sharing frames between it and the 2D renderer is untested |  |
-| `three.evaluateSeparateEngine` | Evaluate whether 3D rendering should use a separate modular engine | architectural | `three.camera` | 17 | section rule | section rule | Planned | A separate 3D engine is the suspected route (three.js or Babylon.js, audit). Sharing frames between it and the 2D renderer is untested | First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07: a separate engine is the suspected answer |
+| `three.evaluateSeparateEngine` | Evaluate whether 3D rendering should use a separate modular engine | architectural | none | 11 | A written evaluation exists that compares a separate 3D engine with extending the 2D renderer, with the licence of each candidate, the measured cost of passing a frame between the engines, and a recommendation | Review of the written evaluation against that list; the frame cost comes from a spike that is kept | Planned | A separate 3D engine is the suspected route (three.js or Babylon.js, audit). Sharing frames between it and the 2D renderer is untested | First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07: a separate engine is the suspected answer |
 
 ## 54. Audio and media
 
@@ -1665,7 +1666,7 @@ Verification method: Unit test of timing and analysis values, and an interaction
 | `media.proxyGeneration` | Proxy generation | product | `composition.create` | 16 | section rule | section rule | Planned | Codec patents: the candidate route uses the platform's own decoders and encoders through WebCodecs with a muxing library, so no patented codec ships in the product; FFmpeg only as a separate process in an LGPL build (audit). Which codecs each device offers is unverified |  |
 | `media.mediaCaching` | Media caching | product | `composition.create` | 16 | section rule | section rule | Planned | Codec patents: the candidate route uses the platform's own decoders and encoders through WebCodecs with a muxing library, so no patented codec ships in the product; FFmpeg only as a separate process in an LGPL build (audit). Which codecs each device offers is unverified |  |
 | `media.frameSequences` | Frame sequences | product | `composition.create` | 16 | section rule | section rule | Planned | Codec patents: the candidate route uses the platform's own decoders and encoders through WebCodecs with a muxing library, so no patented codec ships in the product; FFmpeg only as a separate process in an LGPL build (audit). Which codecs each device offers is unverified |  |
-| `media.evaluateCodecs` | Evaluate codec licensing and platform compatibility | architectural | `composition.create` | 16 | section rule | section rule | Planned | Codec patents: the candidate route uses the platform's own decoders and encoders through WebCodecs with a muxing library, so no patented codec ships in the product; FFmpeg only as a separate process in an LGPL build (audit). Which codecs each device offers is unverified | First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; device support was not tested |
+| `media.evaluateCodecs` | Evaluate codec licensing and platform compatibility | architectural | `composition.create` | 16 | A written evaluation exists that states, for each codec and container the product reads or writes, the licence and patent position, a tested table of the decoders and encoders each supported platform and shell offers, the fallback when one is missing, and the legal reading done before any build is distributed | Review of the written evaluation against that list; the platform table comes from a script run on each platform | Planned | Codec patents: the candidate route uses the platform's own decoders and encoders through WebCodecs with a muxing library, so no patented codec ships in the product; FFmpeg only as a separate process in an LGPL build (audit). Which codecs each device offers is unverified | First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; device support was not tested |
 
 ## 55. Rendering, export and interoperability
 
@@ -1695,12 +1696,12 @@ Verification method: Round trip or playback test on the format corpus, and manua
 | `io.mov` | MOV: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | ProRes needs native work (audit, suspected) |  |
 | `io.transparentVideo` | Transparent video: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | Alpha video encoding is untested and may need native work (audit) |  |
 | `io.lottie` | Lottie: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | none known | CanvasKit's full build can play Lottie (demonstrated); writing Lottie is the product's own code |
-| `io.cssAnimation` | CSS animation: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | none known |  |
+| `io.cssAnimation` | CSS animation: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | Whether CSS animation passes VibeStack's lint inside a generated application is unverified |  |
 | `io.svgAnimation` | SVG animation: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | none known |  |
-| `io.jsAnimationSpec` | JavaScript animation specifications: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | none known |  |
+| `io.jsAnimationSpec` | JavaScript animation specifications: evaluate, then export | product | `composition.create` | 16 | section rule | section rule | Planned | VibeStack's lint refused timers, animation frames and effect hooks in application code (demonstrated on a canvas component, `experiments/phase0/logs/08-lint-canvas-code.log`). Whether exported animation code passes that lint inside a generated application is unverified |  |
 | `io.gltfGlb` | glTF and GLB: evaluate, then export | future | `composition.create` | 17 | section rule | section rule | Planned | none known |  |
-| `io.eval.aep` | Evaluate AEP interoperability separately | product | `io.native` | 10 | section rule | section rule | Planned | none known | An evaluation, not a promise of support |
-| `io.eval.blender` | Evaluate Blender interoperability separately | product | `io.native` | 10 | section rule | section rule | Planned | none known | An evaluation, not a promise of support |
+| `io.eval.aep` | Evaluate AEP interoperability separately | future | `io.native` | 10 | A written evaluation exists that states format availability, licensing, technical feasibility and a recommendation, as for AI, PSD and Figma | Review of the written evaluation against that list | Planned | none known | An evaluation, not a promise of support |
+| `io.eval.blender` | Evaluate Blender interoperability separately | future | `io.native` | 10 | A written evaluation exists that states format availability, licensing, technical feasibility and a recommendation, as for AI, PSD and Figma | Review of the written evaluation against that list | Planned | none known | An evaluation, not a promise of support |
 | `export.kinds` | Exports are labelled as one of three kinds: editable export, rendered output, executable application | product | `io.native` | 10 | Every export dialog and report names the kind, and the three never share one label | section rule | Planned | none known |  |
 | `export.noLosslessPromise` | No promise of lossless conversion between incompatible formats | product | `io.native` | 10 | Every export states before it runs what it cannot carry, from a table kept per format | section rule | Planned | none known |  |
 | `export.noSilentDiscard` | Unsupported creative effects are never silently discarded during export or implementation | product | `io.png` | 2 | An export or an agent run that cannot carry an effect lists it in its report and offers to expand or rasterize it; a test exports the effect fixture and compares the report | section rule | Planned | none known |  |
@@ -1768,7 +1769,7 @@ Verification method: Unit test over the registry; the Phase 0 probe tests are th
 | `command.contract.versionCompatibility` | Every command defines: version compatibility | architectural | `cmd.registry` | 1 | Every command has a version; a saved operation log replays under a newer registry or names the command it cannot replay | section rule | Planned | none known |  |
 | `page.create` | Command: create a page | product | `page.inFolders` | 1 | Creates a page with a name and a folder path in one undoable transaction, and returns its id | section rule | Planned | none known |  |
 | `page.moveObject` | Command: move objects to another page or parent | product | `page.movePreservesIds` | 1 | Moves the objects and keeps their ids, links and animation channels; a move into the object itself is refused | section rule | Planned | none known |  |
-| `research.linkEvidence` | Command: link evidence to a target | product | `research.evidence` | 9 | Links an evidence object to an object, story, artifact or test result; refuses a source that is not evidence | section rule | Planned | none known |  |
+| `research.linkEvidence` | Command: link evidence to a target | product | `research.evidence` | 2 | Links an evidence object to an object, story, artifact or test result; refuses a source that is not evidence | section rule | Planned | none known |  |
 | `composition.create` | Command: create a composition | product | `page.compositionsReusable` | 13 | section rule | section rule | Planned | none known |  |
 | `layer.precompose` | Command: precompose layers | product | `comp.precompositions` | 13 | section rule | section rule | Planned | none known |  |
 | `animation.addKeyframe` | Command: add a keyframe | product | `composition.create` | 13 | section rule | section rule | Planned | none known |  |
@@ -1804,7 +1805,7 @@ A thin host owned by the product, with a driver interface over a child process t
 | `harness.toolRegistration` | Tool registration | architectural | `agent.orchestration` | 6 | section rule | section rule | Planned | none known |  |
 | `harness.mcpIntegration` | MCP integration | architectural | `agent.orchestration` | 6 | section rule | section rule | Planned | Which protocol revisions each driver accepts is unverified (audit) |  |
 | `harness.skillsPlugins` | Skills and plugins | architectural | `agent.orchestration` | 6 | section rule | section rule | Planned | none known |  |
-| `harness.permissions` | Permissions | architectural | `agent.orchestration` | 2 | The host sets allowed and denied tools per run; denied calls are counted and shown (10 were denied in the Phase 0 probe run) | section rule | Planned | none known |  |
+| `harness.permissions` | Permissions | architectural | `agent.orchestration` | 2 | The host sets allowed and denied tools per run; denied calls are counted and shown (10 were refused in the Phase 0 probe run) | section rule | Planned | Found in Phase 0: the allow list is not a closed list. 14 of 24 shell commands that were not on the host's list still ran (33 shell commands in all, 9 of them on the list). Enforcement needs a host-owned guard and a sandbox, both unverified |  |
 | `harness.executionBudgets` | Execution budgets | architectural | `agent.orchestration` | 2 | A time budget and a cost budget each stop the run when reached | section rule | Planned | none known |  |
 | `harness.tokenMonitoring` | Token monitoring | architectural | `agent.orchestration` | 2 | Token totals per run are read from the driver's result event | section rule | Planned | none known |  |
 | `harness.costMonitoring` | Cost monitoring | architectural | `agent.orchestration` | 2 | Cost per run is read from the driver's result event and summed across runs | section rule | Planned | Cost across different vendors is the host's own sum; no driver provides it (audit) |  |
@@ -1858,13 +1859,13 @@ Verification method: Unit test of the policy, and an end-to-end journey with a r
 | `perm.class.destructiveOperations` | Distinct permission class: destructive operations | architectural | `harness.permissions` | 2 | Deleting objects outside the assignment's scope, deleting files outside the worktree and rewriting history are refused for an agent | section rule | Planned | none known |  |
 | `perm.class.externalActions` | Distinct permission class: external actions | architectural | `harness.permissions` | 6 | section rule | section rule | Planned | none known |  |
 | `perm.class.deployment` | Distinct permission class: deployment | architectural | `harness.permissions` | 12 | section rule | section rule | Planned | none known |  |
-| `perm.class.mergingMain` | Distinct permission class: merging into main | architectural | `harness.permissions` | 2 | An agent cannot merge, commit to main or push: the git commands are denied and only a person's action merges (the denials held in the Phase 0 probe run) | section rule | Planned | none known |  |
+| `perm.class.mergingMain` | Distinct permission class: merging into main | architectural | `harness.permissions` | 2 | An agent cannot merge, commit to main or push: the git commands are denied and only a person's action merges (in the Phase 0 probe run the agent tried none of these commands, so the deny list is unverified) | section rule | Planned | none known |  |
 | `perm.routineNoPrompts` | Routine operations within an approved scope run without repeated approval interruptions | architectural | `harness.permissions` | 2 | A run inside its approved scope finishes the reference story with zero approval prompts (zero in the Phase 0 probe run) | section rule | Planned | none known |  |
 | `perm.approval.requirements` | Human approval for material changes to approved requirements | architectural | `spec.signOff` | 2 | Changed rules stay failing review items until a person accepts them (shown in the Phase 0 probe run with sign-off on) | section rule | Planned | none known |  |
 | `perm.approval.destructive` | Human approval for destructive operations | architectural | `harness.permissions` | 2 | A destructive command from an agent returns a refusal that names the approval it needs | section rule | Planned | none known |  |
 | `perm.approval.merge` | Human approval for merging into main | architectural | `agent.accept` | 2 | Main changes only through the accept action of a person | section rule | Planned | none known |  |
 | `perm.approval.external` | Human approval for unauthorized external actions | architectural | `harness.permissions` | 6 | Network requests, messages and publishing are denied unless the assignment's policy names the target | section rule | Planned | none known |  |
-| `perm.policies` | Configurable approval policies | architectural | `harness.permissions` | 6 | A policy is data: it maps each permission class to run freely, ask or refuse, per project, and a person edits it | section rule | Planned | none known |  |
+| `perm.policies` | Configurable approval policies | architectural | `harness.permissions` | 6 | A policy is data: it maps each permission class to run freely, ask or refuse, per project, and a person edits it. Changes to approved requirements, destructive operations, merging into main, deployment and unauthorized external actions cannot be set to run freely: a policy that tries is refused, and a test tries each | section rule | Planned | none known |  |
 | `perm.noSelfExpansion` | An agent cannot expand its own permissions | architectural | `harness.permissions` | 2 | An agent call that tries to change settings, policies or its own allowed tools is refused, for every driver; settings files an agent can write are not trusted for permissions | section rule | Planned | Suspected gap from the harness audit: a driver may run an edited check script under an allow rule. To be tested before Phase 2 ends |  |
 | `perm.reversibleAttributable` | Agent-generated changes are reversible and attributable | architectural | `agent.reversible`, `agent.trace` | 2 | Every agent change names its run, and reverting the run restores the earlier state | section rule | Planned | none known |  |
 
@@ -1886,7 +1887,7 @@ Verification method: Property test, and a crash test that kills the process duri
 | `local.restoration` | Restoration | architectural | `version.snapshots` | 2 | Restoring a snapshot, or one object's earlier state, is one undoable command | section rule | Planned | none known |  |
 | `local.gitCheckpoints` | Git manages durable project checkpoints and implementation branches | architectural | `vcs.git` | 2 | A checkpoint, a snapshot and an agent run each make exactly one commit or branch; nothing else does | section rule | Planned | none known |  |
 | `local.notGitPerOperation` | Git is not the mechanism for every interactive canvas operation | architectural | `doc.model` | 1 | An interactive edit writes only the operation log; a session of 1,000 edits makes zero commits | section rule | Planned | none known |  |
-| `trace.rel.research` | Persistent relationships reach research | architectural | `research.evidence` | 9 | section rule | section rule | Planned | none known |  |
+| `trace.rel.research` | Persistent relationships reach research | architectural | `research.evidence` | 2 | section rule | section rule | Planned | none known |  |
 | `trace.rel.components` | Persistent relationships reach components | architectural | `ui.components` | 5 | section rule | section rule | Planned | none known |  |
 | `trace.rel.animationGraphs` | Persistent relationships reach animation graphs | architectural | `nodeengine.realEvaluation` | 14 | section rule | section rule | Planned | none known |  |
 | `trace.rel.specifications` | Persistent relationships reach specifications | architectural | `story.attach` | 2 | A frame links to its story by id; the link survives move, save and load | section rule | Planned | none known |  |
@@ -2093,3 +2094,7 @@ The amendment repeats many requirements that the first registry already held, an
 
 - 2026-12-07: First registry written from the two briefs: 412 capabilities, all Planned.
 - 2026-12-07: Master amendment folded in. All 412 first capabilities kept with their identifiers and text. Sections 21 to 62 added. The registry is now generated from `registry/` by `tools/build_registry.py` (decision 37). Every row gained class, dependencies, acceptance, verification and limits. Three first rows changed phase with the motion work: `mode.motion` and `motion.timeline` from 9 to 13, `motion.export` from 9 to 16. Notes on first rows were amended where decisions 23 and 24 moved the agent window and turned modes into workspace presets; no capability text changed. Phase 0 limits recorded. No status changed: Phase 0 built probes, not product code.
+- 2026-12-07: `three.evaluateSeparateEngine` moved from Phase 17 to Phase 11 so the evaluation comes before the first 3D rows; the eight 3D rows of section 13 that also carry amendment section 17 say so in their notes.
+- 2026-12-07: `timeline.timeRemapping` moved from Phase 15 to Phase 13 to agree with acceptance 3 of Phase 13 in `ROADMAP.md`.
+- 2026-12-07: Seven research evidence rows moved from Phase 9 to Phase 2, because the Phase 2 scenario in `ROADMAP.md` links evidence to a story: `research.evidence`, `research.link.userStories`, `research.observedVsInferred`, `research.linkEvidence`, `inspector.researchEvidence`, `page.holds.researchEvidence`, `trace.rel.research`.
+- 2026-12-07: Row `effect.time.frameCache` added to section 50 (Phase 15), so the frame cache that the temporal effects read is a declared dependency; the registry now holds 1199 capabilities, 787 of them added by the amendment.

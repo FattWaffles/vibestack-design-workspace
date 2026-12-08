@@ -79,7 +79,7 @@ The amendment adds three: Illustrator-level illustration and brand identity work
 
 ## 5. Workspace interface
 
-The arrangement below is an approved interface requirement (decision 23). The full requirement for every panel, with its docking rules and what Phase 0 demonstrated, is `WORKSPACE_SPEC.md`. If that file and this one disagree, this one wins.
+The arrangement below is an approved product requirement in the amendment's own words (its section 2). These documents file it under the class approved interface requirement, because it says how the workspace is arranged (decision 23). The class does not lower its force: the arrangement is fixed and only Josie changes it. The full requirement for every panel, with its docking rules and what Phase 0 demonstrated, is `WORKSPACE_SPEC.md`. If that file and this one disagree, this one wins.
 
 ### 5.1 The fixed default arrangement
 

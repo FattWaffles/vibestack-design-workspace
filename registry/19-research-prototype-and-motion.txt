@@ -5,9 +5,9 @@ depends: doc.model
 accept: The object or flow is editable on any page, keeps its links, and survives save and load.
 verify: Interaction test and unit test.
 ---
-research.board | Research board: sticky notes, shapes, connectors, sections, text, images and links on the shared canvas | p=9 | n=Scope set by the amendment, section 30. Sticky notes and connectors arrive first in Phase 2, `research.stickyNotes` and `research.connectors`
-research.evidence | Link a research item to a user story as evidence | p=9 | n=Scope set by the amendment, section 30
+research.board | Research board: sticky notes, shapes, connectors, sections, text, images and links on the shared canvas | p=9 | n=Scope set by the amendment, section 10 (section 30 of this registry). Sticky notes and connectors arrive first in Phase 2, `research.stickyNotes` and `research.connectors`
+research.evidence | Link a research item to a user story as evidence | p=2 | n=Scope set by the amendment, section 10 (section 30 of this registry). Moved from Phase 9 to Phase 2 on 2026-12-07 for the proof of concept; the rest of research evidence is completed in Phase 9
 prototype.play | Play a prototype flow inside the workspace | p=9
 prototype.eventBinding | Bind an interaction to a specified event of the application | p=9
-motion.timeline | Timeline and keyframes for object properties | p=13 | n=Scope set by the amendment, sections 32 to 35. Moved from Phase 9 to Phase 13
+motion.timeline | Timeline and keyframes for object properties | p=13 | n=Scope set by the amendment, section 11 (sections 32 to 35 of this registry). Moved from Phase 9 to Phase 13
 motion.export | Export motion | p=16 | n=Formats are in section 55. Moved from Phase 9 to Phase 16

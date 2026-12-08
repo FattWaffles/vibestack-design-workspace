@@ -86,8 +86,8 @@ Draft -> Queued -> Preparing -> Running -> Checking -> ReadyForReview -> Accepte
 | Prepare | `vibestack worktrees add run-<id> --purpose "<assignment title>"` creates a worktree and branch from the current commit. The host then runs `pnpm install --frozen-lockfile` in it, because a new worktree has no dependencies, no agent settings and no guard. The host writes the context pack. For a build run it writes the story into the spec if it is new or changed and exports the frame to `prototype/`. | Worktree 0.8 s and install 7.3 s demonstrated. Context pack and frame export designed: the run passed the story file and the frame's id only |
 | Run | The host starts the driver in the worktree with the prompt on standard input. For Claude Code: headless, JSON stream output, edits accepted inside the worktree, an allow list and a deny list set by the host, a spend cap, no MCP servers except the host's own, and setting sources named explicitly. The prompt states the limits that override the project's own agent rules: no commit, no merge, no push, no branches or pull requests, no accept. | demonstrated, with the gaps listed in section 13 |
 | Stream | The driver's JSON lines are stored as the run's log and turned into state, progress, tool activity, token and cost figures for the agent window. Check stage results are parsed as they arrive. | Storing and counting demonstrated. Live display designed |
-| Protect | When the agent stops, the host looks for any change to a file only the tools may write: `spec/lock.json`, `.studio/`, `gen/`, `.spec-cache/`. For a build run it also guards the design document. A run that touched them is marked failed and the files are restored, as Studio does. | Detection demonstrated (none touched). Restore designed |
-| Verify | The host runs `vibestack check --json` itself. The agent's own claim of success is not used. | demonstrated |
+| Protect | When the agent stops, the host looks for any change to a file only the tools may write: `spec/lock.json`, `.studio/`, `gen/`, `.spec-cache/`. For a build run it also guards the design document. A run that touched them is marked failed and the files are restored, as Studio does. | Detection designed, not demonstrated: the probe's check filters `git status`, which cannot see the git-ignored folders `gen/`, `.spec-cache/` and `.studio/`, so it could only have reported `spec/lock.json`. That the agent wrote to none of them was read from the event stream. The detector needs content hashes or a file watcher. Restore designed |
+| Verify | The host runs `vibestack check --json` itself. The agent's own claim of success is not used. | Partly demonstrated: the host ran the check itself, and it finished in 0.55 s because results from the agent's own check runs were remembered. That this cache is the git-ignored `.spec-cache/` folder in the worktree, which the agent can write, is suspected. A host check from a clean cache, or from a copy the agent cannot write, is not tested |
 | Collect | The host commits the work on the run branch with the trace trailers. It gathers the diff, check results with the rules each concerns, the list of rules changed, the denied requests, cost and duration. These form the proposal. | Commit with trailers, check results, denials, cost and duration demonstrated. Proposal view designed |
 | Preview | The host starts the app's development server in the worktree on a free port. The canvas can frame it. | demonstrated |
 | Accept | Structural merge of the design document, git merge of code and spec, then a check on the merged result. Trace links are written with the commit as evidence. The worktree is removed. | Trace links with a real commit demonstrated. Merge designed |
@@ -195,23 +195,23 @@ Who provides each capability of the amendment, section 23, and what evidence exi
 | Tool registration | The Model Context Protocol server in the host | designed. Every probe command publishes a parameter schema, demonstrated |
 | MCP integration | The protocol and each driver's client, with strict configuration | The run started with strict configuration and no servers, demonstrated. Our own server designed |
 | Skills and plugins | The drivers | Audit. VibeStack links ten agent skills into a project; their use was not examined |
-| Permissions | Layered: assignment scope in the host, driver rules, the operating system sandbox, command permissions for design runs | Driver rules demonstrated (ten refusals). Command permissions demonstrated in the probe. Sandbox not turned on, not tested |
+| Permissions | Layered: assignment scope in the host, driver rules, the operating system sandbox, command permissions for design runs | Driver rules demonstrated in part: ten commands were refused (eight by the driver, two by VibeStack's guard) and 14 commands that were not on the host's allow list ran, so the list did not confine the shell. Command permissions demonstrated in the probe. Sandbox not turned on, not tested |
 | Execution budgets | The driver's spend cap and the host's clock | Both were set in the run (12 dollars, 45 minutes) and neither was reached, so neither is proven to stop a run |
 | Token monitoring | The driver's usage report | demonstrated |
 | Cost monitoring | The host: the driver's estimate, and a price table for drivers that report tokens only | One driver's estimate recorded, demonstrated. Roll-up designed |
 | Checkpointing | Git in the worktree and the design document's transaction journal | Host commit on the run branch demonstrated. Journal and undo demonstrated in the probe. Checkpoints during a run designed |
 | Cancellation | The driver's interrupt, then a host kill | designed. Not tested |
 | Resumption | The driver's session id, stored on the run record | designed. Not tested |
-| Error recovery | The host's retry rules; drivers retry model errors themselves | One rate limit event appeared in the stream and the run went on, demonstrated. Host rules designed |
+| Error recovery | The host's retry rules; drivers retry model errors themselves | Not tested: the one rate limit event in the stream was a status notice (allowed), not an error, so nothing was recovered from. Host rules designed |
 | Evaluation | The product's own work, later | Not built. No driver evaluates run results |
-| Verification | VibeStack, run by the host | demonstrated |
+| Verification | VibeStack, run by the host | Partly demonstrated: the host ran the check, and the result came from results remembered from the agent's own check runs. A check from a clean cache is not tested |
 | Execution logs | The driver's JSON stream, stored by the host | demonstrated: 300 events stored |
 | Isolated worktrees | VibeStack worktrees | demonstrated. A worktree is not a sandbox |
 | Visual output comparison | The host | Not built. The preview framed inside the canvas panel is demonstrated; comparing is not |
 | Human-controlled merging | The host | Not built. In the run nothing was merged and main did not move, demonstrated |
 | Pause and resume | The host: interrupt, keep the session id, resume | designed. No driver has a true pause (audit) |
 | Approval policy by scope | The host answers every permission request from policy or from the person | Refusing by policy demonstrated. Asking a person during a run not tested |
-| An agent cannot widen its own permissions | The host and the operating system sandbox (section 9) | Partly demonstrated: accept and git commands were denied by the host's lists and tool-owned files stayed untouched. Sandbox not tested |
+| An agent cannot widen its own permissions | The host and the operating system sandbox (section 9) | Unverified: the deny list for accept, commit, merge and push was set and never triggered, because the agent attempted none of them. The agent's own edits and writes in the event stream targeted no tool-owned file. Sandbox not tested |
 
 ## 8. Roles, models and queues
 
@@ -252,7 +252,7 @@ Decision 32. The default for each class of work, and what enforces it.
 | Autonomous research | Reading the sources an assignment names, creating evidence and notes on the run's branch | Runs without prompts inside the scope | Command permissions; no web tools unless the assignment allows them |
 | Autonomous creative experimentation | Design runs that create alternatives on a document branch | Runs without prompts inside the scope | Command permissions; the branch |
 | Autonomous implementation | Build runs in a worktree | Runs without prompts inside the scope | The worktree, allow and deny lists, the guard |
-| Autonomous testing | Running checks, tests and exploration in the worktree | Runs without prompts | Allow list |
+| Autonomous testing | Running checks, tests and exploration in the worktree | Runs without prompts | The allow list, which did not confine the shell in the Phase 0 run. Enforcement needs the host's guard hook and the operating system sandbox (items 3 and 8 below), neither tested |
 | Draft specification changes | Rules and models for the assigned story, on the run branch | Runs without prompts. Shown first in the proposal and signed off by a person on acceptance | `"signOff": true`; accept denied to agents |
 | Changes to approved behavioural requirements | Changing, weakening or removing a rule a person has already signed off | Needs a person. The agent may propose it; it carries its own acknowledgement in the proposal | The review stage of the check; accept denied to agents |
 | Changes to shared design systems | Tokens, shared components and styles used outside the scope | Needs a person, unless the assignment's scope names the shared item | Command permissions; shared items are outside an ordinary scope |
@@ -261,7 +261,7 @@ Decision 32. The default for each class of work, and what enforces it.
 | Deployment | Any deploy | Always a person. Never part of a run | Not offered to agents at all |
 | Merging into main | Any merge of a run's work | Always a person, through the host | Commit, merge and push denied; only the host merges |
 
-**Configurable policies.** A policy is a named set of defaults a person chooses per project or per assignment. A person can tighten any class to "ask" or "never". A person can loosen the first five classes and can allow named external actions. Changes to approved requirements, destructive operations, merging into main and unauthorized external actions cannot be set to run without a person. Deployment stays a person's action.
+**Configurable policies.** A policy is a named set of defaults a person chooses per project or per assignment. A person can tighten any class to "ask" or "never". A person can loosen the first five classes, which means widening what they may do without prompts inside the scope (for example allowing web tools for research), and can allow named external actions and named shared design system items for an assignment. Changes to shared design systems cannot be set to run freely as a whole class. Changes to approved requirements, destructive operations, merging into main and unauthorized external actions cannot be set to run without a person. Deployment stays a person's action.
 
 **An agent cannot widen its own permissions.** How the host holds that line:
 
@@ -274,7 +274,7 @@ Decision 32. The default for each class of work, and what enforces it.
 7. A request for more than the policy gives becomes a question to the person (`WaitingForPerson`) or a refusal. It is never granted by the agent's own action.
 8. The operating system sandbox of the driver is turned on for shell commands. A worktree alone is not a sandbox: a shell command can reach other paths.
 
-Items 1 and 6 are demonstrated, and so is the check of tool-owned files in item 5. Item 2 was done in part: the run excluded the designer's user settings and all outside MCP servers, and it kept the project's settings on so that VibeStack's own guard would load. Items 3, 4, 7 and 8 are designed.
+Item 6 is demonstrated in the probe tests. Item 1 was done, and the run showed that the allow list did not confine the shell: 14 commands that were not on it ran. The deny list was never triggered. The check of tool-owned files in item 5 used `git status`, which cannot see the git-ignored folders `gen/`, `.spec-cache/` and `.studio/`, so detection is designed, not demonstrated. Item 2 was done in part: the run excluded the designer's user settings and all outside MCP servers, and it kept the project's settings on so that VibeStack's own guard would load. Items 3, 4, 7 and 8 are designed.
 
 ## 10. Reversible, attributable, recoverable
 
@@ -291,7 +291,7 @@ Items 1 and 6 are demonstrated, and so is the check of tool-owned files in item 
 | Pause | Interrupt the driver, keep its session id, state `Paused` | Not tested |
 | Resume | Start the driver again with the stored session id | Not tested |
 | Cancellation | Interrupt, then end the process; state `Stopped`; the branch is kept until the person discards it | Not tested. The 45 minute kill timer never fired |
-| Error recovery | The driver retries model errors; the host retries a failed start once and otherwise moves the run to `Failed` with the log kept | One rate limit event survived by the driver, demonstrated. Host rules not built |
+| Error recovery | The driver retries model errors; the host retries a failed start once and otherwise moves the run to `Failed` with the log kept | Not tested: the one rate limit event in the stream was a status notice (allowed), not an error. Host rules not built |
 | Execution budget | A spend cap passed to the driver and a clock held by the host. Codex has no spend cap of its own (audit), so the host must count for it | Set and not reached |
 | Token monitoring | From the driver's usage report, shown per run and summed per project | Recorded for one run, demonstrated |
 | Cost monitoring | The driver's own estimate where it gives one, a host price table where it gives tokens only. Shown as an estimate | 1.07 US dollars equivalent recorded for one run, on a subscription login where nothing was billed per run |
@@ -344,7 +344,7 @@ One build run, start to finish, in a throwaway VibeStack project. Script: `exper
 | Tokens | 92 input, 95,043 written to cache, 3,901,647 read from cache, 29,885 output |
 | Reported cost | 1.07 US dollars equivalent, the driver's own estimate, on a subscription login |
 | Exit | 0, reported as success |
-| Files changed | 10, all under `apps/app/` and `spec/app/`. No tool-owned file touched |
+| Files changed | 10, all under `apps/app/` and `spec/app/`. No tool-owned file touched according to the event stream; the host's `git status` check cannot see the git-ignored tool folders |
 | Host's own check | 50 stage results. One failing: review, 10 items waiting for sign-off (one document, one story, eight rules) |
 | After sign-off | `pnpm accept`, run once in the sandbox to test the mechanism, then the check was all green |
 | Main branch | Unchanged. The work is one commit on the run branch, made by the host, with the three trailers |
@@ -352,7 +352,7 @@ One build run, start to finish, in a throwaway VibeStack project. Script: `exper
 
 **The designer was not blocked.** While the agent worked, the same host process dispatched 20,976 document commands, 60.6 a second: median 0.085 ms, 99th percentile 0.42 ms, longest 8.9 ms. Event loop delay: 99th percentile 6.35 ms, longest 18.6 ms. In the browser probe, with a synthetic stream of about 200 agent events a second, frames stayed at 16.7 ms (99th percentile 25.1 ms). The agent is a separate process; the interface only receives its events.
 
-**The trace held on real output.** The agent put `data-design-id` with the frame's id on the panel's root (`apps/app/src/NotesPanel.tsx`, line 30) and cited the story in five files. Linked with the run commit as evidence, both links were current. After an edit to the frame both were stale. After a change to the code file only the code link was stale.
+**The trace held on real output.** The agent put `data-design-id` with the frame's id on the panel's root (`apps/app/src/NotesPanel.tsx`, line 30) and cited the story in five files. Linked with the run commit as evidence, both links were current. After an edit to the frame both were stale. After a simulated change to the code file (a different hash supplied by the host; the file itself was not edited) only the code link was stale.
 
 **Ten of 33 shell commands were refused.**
 
@@ -360,7 +360,7 @@ One build run, start to finish, in a throwaway VibeStack project. Script: `exper
 |---|---|---|
 | The driver's rule for a command with a part outside the lists, with no person to ask | 5 | A Python script and two Perl one-liners that rewrote files in place; a rename done with `mv` and `sed -i` in one line; one long inspection command chained with `cd` |
 | The driver's own safety checks | 3 | A file written by shell redirection after a `cd`; a `cd` before a git command; an append by redirection to an absolute path |
-| VibeStack's guard, a hook in the project's settings, recognised by the wording of its refusals | 2 | Deleting the folder of a saved counterexample; rewriting a test file through the shell |
+| VibeStack's guard, a hook in the project's settings, recognised by the wording of its refusals | 2 | Deleting the folder of a saved counterexample; deleting a test file, in a command that also appended to another test file |
 
 After each refusal the agent went back to the edit tools or to a plain command. The saved counterexample it tried to delete is in the final commit.
 
@@ -369,7 +369,7 @@ After each refusal the agent went back to the edit tools or to a plain command. 
 1. **The allow list is not the whole of what runs.** In `acceptEdits` the driver itself let through read-only shell commands (`ls`, `cat`, `sed -n`, `grep`, `git ls-files`), a file written by `cat >` inside the working folder, and a plain `mv`. None was on the host's list. The driver also offered all 28 of its built-in tools; the allow list approves tools, it does not remove them. So the host needs a guard that sees every call (section 9, item 3) and should name the tool set, not only approve from it.
 2. **The agent reaches for the shell to edit files.** Eight of the ten refusals were edits or deletions through shell commands, which would have passed outside the edit tools and outside the driver's file checkpoints. The refusals held. The rule stays: edits go through the edit tools.
 3. **Project settings load without a trust dialog.** In a headless run the driver uses a repository's hooks and settings and connects its MCP servers without asking, unless project settings are off (`AGENT_HARNESS_AUDIT.md`, demonstrated in documentation). The run confirmed the loading side: a session hook from the project's settings ran, and the project's guard refused two commands. That guard was useful, and it arrived through a file an untrusted repository could have written. The host must pass explicit setting sources without the project's, keep MCP configuration strict, and load its own copy of the guard (`VIBESTACK_INTEGRATION.md`, `guardSettings`).
-4. **A VibeStack project's own rules ask the agent to merge and push.** The generated `AGENTS.md` says to merge easy changes directly to `develop` or `main` and to keep branches and pull requests moving. The prompt's override and the denied git commands held: the agent reported that it did not commit, merge or push, and the repository agrees.
+4. **A VibeStack project's own rules ask the agent to merge and push.** The generated `AGENTS.md` says to merge easy changes directly to `develop` or `main` and to keep branches and pull requests moving. The prompt's override held in one run (demonstrated): the agent reported that it did not commit, merge or push, and the repository agrees. The deny list for these commands was set and never triggered, so that it stops an attempt is unverified.
 5. **A fresh worktree has no guard.** Dependencies, agent settings and the guard appear only after install. Prepare now includes it.
 6. **No person was ever asked.** In a headless run a request outside the lists is refused, not put to a person. That is right for an unattended run and it means `WaitingForPerson` needs the driver's two-way control channel, which was not tested. For Codex, `codex exec` rejects every approval request, so a person can approve only through `codex app-server` (audit).
 7. **Cost is an estimate, and the terms are open.** The driver reported a cost on a subscription login where no per-run charge exists. Whether this product may drive a designer's own Claude login is unverified: the audit found that the vendor's page restricts offering that login in third-party products. It needs Josie's decision before the driver ships in a product, and is listed with the open questions in `DECISIONS.md`.

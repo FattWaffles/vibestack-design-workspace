@@ -26,12 +26,12 @@ io.webm | WebM: evaluate, then export
 io.mov | MOV: evaluate, then export | l=ProRes needs native work (audit, suspected)
 io.transparentVideo | Transparent video: evaluate, then export | l=Alpha video encoding is untested and may need native work (audit)
 io.lottie | Lottie: evaluate, then export | n=CanvasKit's full build can play Lottie (demonstrated); writing Lottie is the product's own code
-io.cssAnimation | CSS animation: evaluate, then export
+io.cssAnimation | CSS animation: evaluate, then export | l=Whether CSS animation passes VibeStack's lint inside a generated application is unverified
 io.svgAnimation | SVG animation: evaluate, then export
-io.jsAnimationSpec | JavaScript animation specifications: evaluate, then export
+io.jsAnimationSpec | JavaScript animation specifications: evaluate, then export | l=VibeStack's lint refused timers, animation frames and effect hooks in application code (demonstrated on a canvas component, `experiments/phase0/logs/08-lint-canvas-code.log`). Whether exported animation code passes that lint inside a generated application is unverified
 io.gltfGlb | glTF and GLB: evaluate, then export | p=17 | c=future
-io.eval.aep | Evaluate AEP interoperability separately | p=10 | d=io.native | n=An evaluation, not a promise of support
-io.eval.blender | Evaluate Blender interoperability separately | p=10 | d=io.native | n=An evaluation, not a promise of support
+io.eval.aep | Evaluate AEP interoperability separately | p=10 | c=future | d=io.native | n=An evaluation, not a promise of support | a=A written evaluation exists that states format availability, licensing, technical feasibility and a recommendation, as for AI, PSD and Figma | v=Review of the written evaluation against that list
+io.eval.blender | Evaluate Blender interoperability separately | p=10 | c=future | d=io.native | n=An evaluation, not a promise of support | a=A written evaluation exists that states format availability, licensing, technical feasibility and a recommendation, as for AI, PSD and Figma | v=Review of the written evaluation against that list
 export.kinds | Exports are labelled as one of three kinds: editable export, rendered output, executable application | p=10 | d=io.native | a=Every export dialog and report names the kind, and the three never share one label
 export.noLosslessPromise | No promise of lossless conversion between incompatible formats | p=10 | d=io.native | a=Every export states before it runs what it cannot carry, from a table kept per format
 export.noSilentDiscard | Unsupported creative effects are never silently discarded during export or implementation | p=2 | d=io.png | a=An export or an agent run that cannot carry an effect lists it in its report and offers to expand or rasterize it; a test exports the effect fixture and compares the report

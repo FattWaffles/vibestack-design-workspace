@@ -30,6 +30,6 @@ timeline.guideLayers | Guide layers
 timeline.layerLocking | Layer locking
 timeline.soloVisibility | Solo and visibility
 timeline.timeStretching | Time stretching | a=A layer's stretch scales the time of its source exactly on the fixture (shown as a probe in Phase 0)
-timeline.timeRemapping | Time remapping | p=15
+timeline.timeRemapping | Time remapping | n=Also carries the temporal effect Time remapping of amendment section 15; tested by acceptance 3 of Phase 13 in the roadmap
 timeline.nestedTimelines | Nested timelines | d=comp.nestedCompositions
 timeline.dockableUnderCanvas | The timeline docks beneath the central canvas | c=interface | d=workspace.bottom.timeline | a=The timeline is a tab of the bottom area under the canvas, and floats or moves like any panel

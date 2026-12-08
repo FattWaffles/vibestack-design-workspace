@@ -26,4 +26,4 @@ media.mediaRelinking | Media relinking
 media.proxyGeneration | Proxy generation
 media.mediaCaching | Media caching
 media.frameSequences | Frame sequences
-media.evaluateCodecs | Evaluate codec licensing and platform compatibility | c=architectural | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; device support was not tested
+media.evaluateCodecs | Evaluate codec licensing and platform compatibility | c=architectural | n=First pass done in `REPOSITORY_AUDIT.md` on 2026-12-07; device support was not tested | a=A written evaluation exists that states, for each codec and container the product reads or writes, the licence and patent position, a tested table of the decoders and encoders each supported platform and shell offers, the fallback when one is missing, and the legal reading done before any build is distributed | v=Review of the written evaluation against that list; the platform table comes from a script run on each platform

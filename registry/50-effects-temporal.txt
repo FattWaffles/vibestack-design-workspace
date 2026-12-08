@@ -2,10 +2,11 @@ section: 50. Effects: temporal
 source: Amendment section 15, temporal effects
 class: product
 phase: 15
-depends: effect.system
+depends: effect.system, effect.time.frameCache
 accept: The effect reads other frames of its source through the frame cache, and every output frame matches the reference frame of the fixture.
 verify: Reference image test per frame.
 ---
+effect.time.frameCache | Composition frame cache that temporal effects read | c=architectural | d=effect.system | a=A rendered frame of a composition is stored by composition, time and a hash of everything it depends on; asking for the same frame again renders nothing, and a change to any input renders it again. The cache holds rendered composition frames only and needs no media decoding | v=Unit test on the cache counters | n=Phase 15 part of the frame cache of `MOTION_AND_NODES.md` section 9; decoded media frames, the memory budget and disk spill arrive in Phase 16
 effect.time.echo | Temporal effect: echo
 effect.time.frameBlending | Temporal effect: frame blending
 effect.time.posterizeTime | Temporal effect: posterize time

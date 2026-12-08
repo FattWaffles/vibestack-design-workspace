@@ -7,7 +7,7 @@ There are no dates here. Dates need the team and the pace, which is open questio
 
 Order of work: the VibeStack integration, the approved workspace and one working flow from research to running application come first (Phases 0 to 2). The geometry, appearance and editing engines are built and verified next (Phases 3 and 4). Advanced effects come only after them (Phase 7). Motion, nodes, compositing, media and 3D follow (Phases 13 to 17), on a document that carries their data from Phase 1. The product is designed for the whole vision and built and verified one phase at a time.
 
-Phases 0 to 12 keep the numbers and acceptance criteria they had before the master amendment of 2026-12-07. The amendment renamed Phase 1, widened Phases 1, 2 and 9, and added Phases 13 to 18.
+Phases 0 to 12 keep the numbers and acceptance criteria they had before the master amendment of 2026-12-07. The amendment renamed Phase 1, widened Phases 1, 2, 5, 6 and 9, added capabilities to Phases 3, 4, 7, 10 and 12, and added Phases 13 to 18. The capabilities added to Phases 3 to 7, 10 and 12 are counted in the table at the top of `FEATURE_REGISTRY.md`. They belong to the scope of their phase and are accepted by the acceptance text of their registry rows, also where a scope paragraph below does not name them. Criterion 6 of Phase 10 was widened from three evaluations to five and criterion 7 was added to it. Criterion 7 of Phase 5 and criteria 8 to 13 of Phase 6 were added and are marked as proposed.
 
 Numeric targets below are proposals. They are confirmed or changed on a named reference machine, and the change is logged in `DECISIONS.md`.
 
@@ -17,26 +17,26 @@ Numeric targets below are proposals. They are confirmed or changed on a named re
 |---:|---|---:|
 | 0 | Verification | 0 |
 | 1 | Workspace foundation | 173 |
-| 2 | End-to-end proof of concept | 122 |
+| 2 | End-to-end proof of concept | 129 |
 | 3 | Geometry and vector editing | 75 |
 | 4 | Appearance | 52 |
 | 5 | Interface design, components, layout, design systems | 51 |
 | 6 | Agents and visual version control | 70 |
 | 7 | Effects and dithering | 68 |
 | 8 | Typography | 13 |
-| 9 | Research, prototype and test workspaces | 53 |
+| 9 | Research, prototype and test workspaces | 46 |
 | 10 | Color, import and export, interoperability | 31 |
-| 11 | Advanced creative tools, charts, procedural graphics | 29 |
+| 11 | Advanced creative tools, charts and 3D | 30 |
 | 12 | Desktop shell, deployment, shared libraries | 8 |
-| 13 | Motion foundation: compositions, timeline, keyframes, graph editor | 78 |
+| 13 | Motion foundation: compositions, timeline, keyframes, graph editor | 79 |
 | 14 | Node editor, expressions, synchronized motion editing | 158 |
 | 15 | Motion effects, compositing, shape and type animation | 112 |
 | 16 | Media: audio, video, render queue, video export | 62 |
-| 17 | Tracking, 2.5D, 3D and materials | 42 |
+| 17 | Tracking, 2.5D, 3D and materials | 41 |
 | 18 | Collaboration | 1 |
-| | Total | 1,198 |
+| | Total | 1,199 |
 
-The counts come from `FEATURE_REGISTRY.md` as generated on 2026-12-07: 412 capabilities from before the master amendment, all kept, and 786 added by it.
+The counts come from `FEATURE_REGISTRY.md` as generated on 2026-12-07: 412 capabilities from before the master amendment, all kept, and 787 added by it.
 
 ## Phase 0: verification
 
@@ -48,11 +48,11 @@ The seventeen points of the amendment:
 
 | Point | Result |
 |---|---|
-| 1. VibeStack v0.4.0 runs locally | Demonstrated. Doctor all green, first full check all green in 69.5 s |
+| 1. VibeStack v0.4.0 runs locally | Demonstrated. Doctor exit 0 with one advisory and, in a second run, one warning about the worktree hook, first full check all green in 69.5 s |
 | 2. A minimal specification can be generated and verified | Demonstrated. One story became eight rules with a model; nine proof obligations proved |
 | 3. An external coding agent can implement it | Demonstrated. Claude Code headless, 346 s, 81 turns |
-| 4. Implementation runs in an isolated worktree | Demonstrated. Nothing outside the worktree changed |
-| 5. The application can be previewed | Demonstrated. Ran in a browser, behaved as the rules say, and embedded in the canvas panel |
+| 4. Implementation runs in an isolated worktree | Demonstrated for running in a worktree. No write by the agent in the event stream targeted a path outside it; the boundary itself is unverified, because no write outside was attempted and the host did not check outside |
+| 5. The application can be previewed | Demonstrated. Ran in a browser, behaved as the rules say in the cases tried by hand (five notes added, a sixth refused, one removed), and embedded in the canvas panel |
 | 6. Rendering supports the foundational creative operations | Demonstrated for 16 checks. Four gaps in CanvasKit need other libraries |
 | 7. Design objects serialize and restore | Demonstrated |
 | 8. Persistent relationships connect design, specification and code | Demonstrated, in the probe and on the real agent output |
@@ -70,19 +70,19 @@ The eleven criteria written before the amendment:
 
 | Criterion | Result |
 |---|---|
-| 1. Doctor and a green check on a fresh project | Demonstrated |
-| 2. An agent run in a worktree ending with review items only | Demonstrated |
-| 3. Baseline test: five changes with and without VibeStack | Not run |
-| 4. Contract test for the `check --json` shape | Partly. The shape was read by the host on three runs; no standing test exists yet |
-| 5. CanvasKit probe | Partly. Outline and Booleans demonstrated (Booleans by point membership, not by area). The dither shader matched the reference but its frame rate on a large layer was not measured. Paragraph shaping ran; variable fonts and OpenType features were not tried |
-| 6. Lint spike | Partly. The conflict is demonstrated: the lint refused canvas code. Coexistence in separate packages is not tested. Decision 40 follows |
-| 7. Taffy against Yoga | Not run |
-| 8. Inline SVG with literal colors | Partly. A literal color in a style was refused; an inline SVG was not tried |
-| 9. Structural merge probe | Not run |
-| 10. `CLAUDE.md` after `vibestack link` | Partly. See decision 20 |
-| 11. Every pending-spike decision settled | Partly. 8 and 9 are candidates with evidence, 13 is replaced by 40, 11 is still pending |
+| 1. On the reference Mac, with VibeStack pinned to an exact release: `vibestack doctor` reports nothing missing, and `pnpm check` ends `next: all green` on a fresh `create-vibestack` project. Versions and time recorded. | Demonstrated |
+| 2. An agent run in a worktree: a new story is added to the template spec, the agent is started headless the way Studio starts it, no terminal input is given, and `vibestack check --json` run afterwards ends with `ok: true` or with review items only. | Demonstrated |
+| 3. The baseline test from the research standards: five change requests, each done once with VibeStack's rules and check loop and once without. The defects each lets through are recorded. | Not run |
+| 4. A contract test for the `check --json` result shape passes against the pinned release. | Partly. The shape was read by the host on three runs; no standing test exists yet |
+| 5. CanvasKit probe, in the browser and headless in Node: (a) outline of a stroked path returns a path whose anchor points can be read and moved; (b) union of two overlapping circles has an area within 0.1 percent of the exact value; (c) an ordered-dither shader runs on a 2000 by 2000 layer at 30 frames a second or better; (d) a paragraph is shaped with a variable font and one OpenType feature switched on. | Partly. Outline and Booleans demonstrated (Booleans by point membership, not by area). The dither shader matched the reference but its frame rate on a large layer was not measured. Paragraph shaping ran; variable fonts and OpenType features were not tried |
+| 6. Lint spike: a workspace package that uses `requestAnimationFrame` sits beside a VibeStack-checked app with `pnpm check` and `pnpm lint` both green. If not, the two-workspace fallback is adopted and logged. | Partly. The conflict is demonstrated: the lint refused canvas code. Coexistence in separate packages is not tested. Decision 40 follows |
+| 7. Layout engine: Taffy and Yoga each lay out a set of 50 flexbox and grid cases; the one closer to Chromium is chosen and the result logged. | Not run |
+| 8. An inline SVG with literal colors is added to the template app; what the lint does is recorded. | Partly. A literal color in a style was refused; an inline SVG was not tried |
+| 9. Structural merge probe: two branches that edit different nodes merge with no conflict; two that edit the same property of the same node report exactly one conflict. | Not run |
+| 10. `CLAUDE.md` is still tracked by git after `vibestack link`. | Partly. See decision 20 |
+| 11. Every decision marked "Pending spike" in `DECISIONS.md` is Accepted or Replaced, with the evidence. | Partly. 8 and 9 are candidates with evidence, 13 is replaced by 40, 11 is still pending |
 
-What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Josie has reviewed the report and the open items are either run or moved, by her decision, into a later phase.
+Of what was not run, the baseline test, the Taffy against Yoga comparison, the structural merge probe and the coexistence part of the lint spike are open tasks in `HANDOFF.md`. These items from the two tables above and from `PHASE_0_REPORT.md`, sections 3 and 17, have no task there yet and wait for Josie's decision to run them or move them: `vibestack init` on a throwaway existing repository outside this one, including what it does to a tracked `CLAUDE.md` (criterion 10); a standing contract test for `check --json` (criterion 4); the Boolean area comparison and the dither shader's frame rate on a large layer (criterion 5); a paragraph shaped in CanvasKit with a variable font and one OpenType feature (criterion 5), which the glyph outlines task touches only as a comparison; an inline SVG with literal colors under the lint (criterion 8); audio, tracking and 3D of any kind; the driver's operating system sandbox or a stricter permission mode; a sandboxed preview iframe; a run of Josie's own reusable code (point 15). Phase 0 closes when Josie has reviewed the report and the open items are either run or moved, by her decision, into a later phase.
 
 ## Phase 1: workspace foundation
 
@@ -98,7 +98,7 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 2. For every implemented command, over 1,000 random command sequences: apply then undo returns a document whose saved bytes equal the original.
 3. Save then load then save gives identical bytes. The same document always saves to the same bytes.
 4. IDs are unique, survive save and load, and a copy gets new IDs. Tested.
-5. Every enabled menu item, shortcut and palette entry maps to a command that has tests. A test walks them all. Planned capabilities appear only under View, Show planned features.
+5. Every enabled menu item, shortcut and palette entry maps to a command that has tests. A test walks them all. Planned menu items, shortcuts and palette entries appear only under View, Show planned features. The approved panels and the bottom tabs are always present in the default arrangement and show their status (criterion 16).
 6. On a 5,000-node document, pan and zoom hold a frame time of 20 milliseconds or less at the 95th percentile on the reference machine.
 7. Zoom from 1 percent to 6,400 percent with no drawn position off by more than half a pixel.
 8. Each command run through `packages/cli` gives the same document as the same command run in the interface.
@@ -134,7 +134,7 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 **Acceptance.**
 
 1. Steps 1 to 11 are completed without typing in a terminal.
-2. The frame in step 1 is made by direct manipulation. During a build run no file under `design/` is changed by the agent; a test asserts it.
+2. The frame in step 4 is made by direct manipulation. During a build run no file under `design/` is changed by the agent; a test asserts it.
 3. After acceptance, `vibestack check --frozen` exits 0 on `main`.
 4. After acceptance, the trace graph holds at least one link of each kind: frame to story, story to rule, rule to check, story to code, node to code. Each link opens the thing it points to.
 5. After a rejection, the commit of `main` is unchanged and `git status` is clean. Tested.
@@ -184,7 +184,7 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 
 **Goal.** The structured side: layout, components, variables, tokens.
 
-**Scope.** Registry section 15 except shared libraries, interactive states and prototype connections; assets panel; customizable workspaces and shortcuts.
+**Scope.** Registry section 15 except shared libraries, interactive states and prototype connections; assets panel; customizable workspaces and shortcuts. Widened 2026-12-07: responsive layouts, and the Phase 5 rows of registry sections 22 (explorer sorting, filtering, favorites, pinned pages, project duplication), 26 (components, instances, variants, component properties, libraries, assets, variables and styles in the layers panel), 28 (inspector sections for auto layout, flexbox, grid, constraints, responsive behavior, layout grids, spacing, variables and component properties) and 56.
 
 **Acceptance.**
 
@@ -194,12 +194,13 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 4. A variable or token change updates every bound node in one transaction and one undo step.
 5. A path drawn inside a component is still editable with the direct selection tool inside an instance's main component.
 6. A saved workspace restores panels exactly; a changed shortcut works and is shown in menus.
+7. Responsive behavior (proposed 2026-12-07): a frame resized to three stated widths keeps every constraint and auto layout rule, and each node's position matches the same layout in Chromium within 1 pixel at each width.
 
 ## Phase 6: agents and visual version control
 
 **Goal.** Agents at scale, and versions a designer can see.
 
-**Scope.** Design runs through agent tools, object, component and application scopes, parallel attempts, selective acceptance, conflicts, visual diff, object history, branch tools, counterexample view, pinned notes.
+**Scope.** Design runs through agent tools, object, component and application scopes, parallel attempts, selective acceptance, conflicts, visual diff, object history, branch tools, counterexample view, pinned notes. Widened 2026-12-07: the Phase 6 rows of registry sections 29, 59, 60 and 61: task delegation and dependencies, task queues, model routing and stacking, a second provider adapter, project and scoped memory, tool registration, MCP integration, skills and plugins, checkpointing, pause, resumption and checkpoint recovery, error recovery, evaluation, visual output comparison, agent creation and configuration, team conversations, the roles first delivered here, and configurable approval policies.
 
 **Acceptance.**
 
@@ -210,6 +211,12 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 5. The merge corpus (50 cases) reports every true conflict and no false one.
 6. Any two commits of a frame can be shown side by side, overlaid, and as a list of changed properties.
 7. Every transaction in the journal names its actor, command and, for agents, its run.
+8. Proposed 2026-12-07. A queue of five tasks with stated dependencies starts each task only after the tasks it depends on have finished, and a failed task holds back only the tasks that depend on it. Tested with a scripted fake agent.
+9. Proposed 2026-12-07. A run uses the model its role or assignment names, a stacked run uses two models in their stated parts, and the run record names every model used. A second provider's driver passes the same driver contract tests as the first.
+10. Proposed 2026-12-07. A run that is paused and resumed, and a run recovered from a checkpoint after its process is killed, each reach review without repeating work done before the pause or checkpoint. Tested.
+11. Proposed 2026-12-07. Each role first delivered in this phase is a saved configuration; a run in that role on its reference task is refused every command outside the role's allowed commands, and its output is editable.
+12. Proposed 2026-12-07. A policy changed by a person (a class set to ask or to refuse) takes effect on the next run, and an agent's attempt to change a policy is refused. Tested.
+13. Proposed 2026-12-07. Memory written by one run is available to a later run in the same scope and to no run outside that scope. Tested.
 
 ## Phase 7: effects engine and dithering
 
@@ -259,7 +266,7 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 
 ## Phase 10: color management, import and export
 
-**Scope.** Registry sections 14 and 20 not yet delivered.
+**Scope.** Registry sections 14 and 20 not yet delivered, and the rows of section 55 placed in Phase 10: the AEP and Blender evaluations, the three export kinds and the rule against promising lossless conversion.
 
 **Acceptance.**
 
@@ -268,11 +275,14 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 3. A document carries a color profile; print and screen previews differ as the profiles predict.
 4. Each export format opens in a reference reader; PNG, JPEG, WebP and TIFF at 1x, 2x and 3x; transparent backgrounds preserved; batch export of 50 artboards completes.
 5. PDF and SVG output keep vectors editable.
-6. Three written evaluations exist, for AI, PSD and Figma, each stating format availability, licensing, feasibility and a recommendation.
+6. Five written evaluations exist, for AI, PSD, AEP, Figma and Blender, each stating format availability, licensing, feasibility and a recommendation.
+7. Every export names its kind (editable export, rendered output or executable application) and states before it runs what it cannot carry. The full table per format and platform follows in Phase 16.
 
 ## Phase 11: advanced creative tools, charts and 3D
 
-**Scope.** Liquify tools, puppet warp, envelope, live paint, image trace, shaper, flare, perspective grid, dimensioning, symbol tools, charts, 3D and materials.
+**Scope.** Liquify tools, puppet warp, envelope, live paint, image trace, shaper, flare, perspective grid, dimensioning, symbol tools, charts, and the nine 3D rows of registry section 13 as effects on vector objects (extrusion, beveling, revolving, inflation, lighting, material properties, texture mapping, camera positioning, perspective). The 3D engine, scenes and imported assets are Phase 17. Whether these nine effects need the separate engine of decision 34 is unverified. The written evaluation `three.evaluateSeparateEngine` settles it: the registry moved that row from Phase 17 to this phase on 2026-12-07 so that it comes before the first 3D rows (decision 34).
+
+Proposed 2026-12-07, waiting for Josie's review like decision 34 itself: if the nine effects do need that engine, its adapter (`packages/three`) is brought forward to this phase, and the wider 2.5D, 3D and materials work stays in Phase 17. The procedural graphics of the amendment's section 33 are delivered by the procedural geometry nodes of Phase 14 and the procedural effects of Phase 15.
 
 **Acceptance.** Written per tool when the phase is planned in detail. Each tool meets the Phase 1 command standards and returns editable results.
 
@@ -351,12 +361,13 @@ What was not run is listed as open tasks in `HANDOFF.md`. Phase 0 closes when Jo
 5. A published table lists every format of the amendment's section 19 for each platform as editable export, rendered output or executable application, with what is lost. Nothing is called lossless that is not.
 6. The same audio file always produces the same amplitude and frequency band channels, and a property driven by them plays in time.
 7. The media cache stays under its set size, proxies are generated in the background, and a moved file can be relinked.
+8. A written codec evaluation exists: the licence and patent position of each codec, a tested table of what each platform and shell offers, the fallback, and the legal reading done before any build is distributed.
 
 ## Phase 17: tracking, 2.5D, 3D and materials
 
 **Goal.** Motion tracking and a 3D engine beside the 2D renderer, behind their own interfaces (decision 34).
 
-**Scope.** The tracking and video processing and the 2.5D, 3D and materials sections of the registry. Full modelling and simulation parity with a 3D application is not a goal.
+**Scope.** The tracking and video processing and the 2.5D, 3D and materials sections of the registry. Full Blender modeling and simulation parity is not an MVP requirement.
 
 **Acceptance.**
 

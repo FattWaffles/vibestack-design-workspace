@@ -30,13 +30,14 @@ Entries 1 to 22 were written on 2026-12-07 before the master amendment. Later th
 - Status: Proposed
 - Reason: the brief's core principle is that design, specification and implementation stay connected. One repository means one commit can hold a frame, its story and its implementation, and one branch isolates all three.
 - Consequence: project layout in `ARCHITECTURE.md`, "Project on disk".
+- Clarified 2026-12-07: see decision 38. The project repository is the generated application's repository and stands alone.
 
 ### 4. An agent run is isolated in its own git worktree and branch
 
 - Status: Proposed
 - Reason: VibeStack already provides and registers worktrees for agents. A worktree gives a run its own files, its own check and its own preview server, so runs can go in parallel and a rejected run leaves no trace on main.
 - Consequence: accepting a run is a merge the designer triggers. Rejecting removes the worktree.
-- Changed 2026-12-07, demonstrated: `vibestack worktrees add` made a registered worktree in 0.8 s and a real agent run stayed inside it. The new worktree needs `pnpm install` before an agent starts (7.3 s), and VibeStack's own `AGENTS.md` asks agents to merge and push, which the host must override.
+- Changed 2026-12-07, demonstrated: `vibestack worktrees add` made a registered worktree in 0.8 s and a real agent run worked inside it (no write in its event stream targeted a path outside; the boundary was not tested). The new worktree needs `pnpm install` before an agent starts (7.3 s), and VibeStack's own `AGENTS.md` asks agents to merge and push, which the host must override.
 
 ### 5. The design document is stored as deterministic JSON files with persistent IDs, merged by structure, with no CRDT for now
 
@@ -184,7 +185,7 @@ Entries 1 to 22 were written on 2026-12-07 before the master amendment. Later th
 
 - Status: Accepted as a requirement (amendment section 25); the design is Proposed. Amends decision 5
 - Decision: every change is a list of structured operations in a transaction. The log, with snapshots, carries undo and redo, autosave, crash recovery and object-level history. Git carries named checkpoints, branches, agent runs and implementation. Git is not written on every canvas operation. No CRDT library is adopted now; the document follows the compatibility rules listed in `ARCHITECTURE.md` so one can be added for collaboration (Phase 18).
-- Evidence: operations with inverses, transactions, undo of 200 random commands back to the exact starting document, and object-level history are demonstrated. Autosave, crash recovery and the on-disk log are designed, not tested.
+- Evidence: operations with inverses, transactions, undo of a random session of 300 steps (more than 200 committed commands) back to the exact starting document, and object-level history are demonstrated. Autosave, crash recovery and the on-disk log are designed, not tested.
 
 ### 27. Animation lives in the document as channels with a fixed resolution order
 
@@ -193,6 +194,8 @@ Entries 1 to 22 were written on 2026-12-07 before the master amendment. Later th
 - Reason: amendment section 13 asks for explicit conflict rules and no silent overwrite. The order follows the convention motion designers already know, where an expression sees the keyframed value.
 - Evidence: demonstrated in the probe (tests named "11." and "14."). Interactive state as a last stage is designed, not tested.
 - Detail: `MOTION_AND_NODES.md`.
+- Phase moves, 2026-12-07: `mode.motion` and `motion.timeline` moved from Phase 9 to Phase 13, and `motion.export` from Phase 9 to Phase 16. Reason: the amendment (sections 11 to 19) widened motion from one mode in Phase 9 to the motion work of Phases 13 to 16, and export needs the media pipeline of Phase 16. The registry notes and change log record the same moves.
+- Changed 2026-12-07: time remapping is delivered in Phase 13 with the timeline, as the roadmap's Phase 13 acceptance 3 already tests it; the registry row said Phase 15.
 
 ### 28. The node evaluation engine is the product's own
 
@@ -206,7 +209,7 @@ Entries 1 to 22 were written on 2026-12-07 before the master amendment. Later th
 - Status: Proposed
 - Decision: a small expression language with its own parser and evaluator. No JavaScript evaluation. Only listed names and functions exist. No file, network or system access is reachable, and each evaluation has a cost limit.
 - Reason: amendment section 14 requires a constrained environment. A sandbox around a full language is harder to keep closed than a language that cannot express the escape.
-- Evidence: demonstrated (sixteen hostile inputs refused; seeded results repeat).
+- Evidence: demonstrated for the evaluator (sixteen hostile inputs refused; seeded results repeat). The property link was a stand-in in that test; the real resolver is suspected to follow inherited names and is unverified.
 - Open: whether designers need the familiar scripting syntax of other motion tools. If so, a translator can target this language.
 
 ### 30. Build strategy: an independent application with replaceable engines
@@ -241,6 +244,7 @@ Entries 1 to 22 were written on 2026-12-07 before the master amendment. Later th
 - Status: Candidate, later phases
 - Decision: the 2D renderer carries 2.5D layers. Cameras, lights, materials and imported 3D assets use a separate engine behind an interface (three.js is the candidate). Tracking, stabilization, rotoscoping and background removal use a computer vision library (OpenCV and MediaPipe, both Apache-2.0, are candidates).
 - Reason: amendment sections 16 and 17 say not to assume the canvas renderer provides these. The probe confirms it does not.
+- Changed 2026-12-07: the evaluation of a separate 3D engine is due in Phase 11, before the first 3D rows; scene cameras, lights and materials stay in Phase 17.
 
 ### 35. Panel system
 
@@ -259,18 +263,20 @@ Entries 1 to 22 were written on 2026-12-07 before the master amendment. Later th
 - Status: Proposed
 - Decision: `tools/build_registry.py` writes `FEATURE_REGISTRY.md` from `registry/`. It fails if an id is duplicated or if any of the first 412 ids is missing.
 - Reason: the first registry was produced by a script that lived in a temporary folder and was lost. A registry that cannot be regenerated cannot be trusted to stay complete.
+- Phase moves, 2026-12-07, recorded here as `ROADMAP.md` requires: seven rows, `research.evidence`, `research.link.userStories`, `research.observedVsInferred`, `research.linkEvidence`, `inspector.researchEvidence`, `page.holds.researchEvidence` and `trace.rel.research`, moved from Phase 9 to Phase 2, because the Phase 2 scenario and its acceptance 14 link one piece of evidence to a story. The other evidence links and research workflows stay in Phase 9. The motion moves are under decision 27 and the 3D evaluation move under decision 34.
 
 ### 38. Generated applications live in their own repositories
 
 - Status: Proposed
 - Decision: an application the workspace creates is its own git repository, outside this product's repository and outside any other.
 - Reason: scaffolding a VibeStack project inside this repository registered a git hook in this repository's configuration and wrote a hook file into its `.git` folder. Both were removed. Demonstrated.
+- Relation to decision 3 (proposed 2026-12-07, waits for review): the project repository of decision 3 is the generated application's repository of this decision. The scaffolder creates it in a fresh folder, and `design/`, `spec/` and the application code live in it together, so one commit can still hold a frame, its story and its implementation. "Its own repository" means it is never nested inside this product's repository or any other. A second, separate application repository per project is not planned; if one is ever wanted, how trace links and acceptance cross repositories must be decided first.
 
 ### 39. Rendering approach
 
 - Status: Proposed
 - Decision: a GPU surface for interaction, the CPU path for reference tests and export, and cached tiles or recorded pictures for pan and zoom, with only changed regions redrawn.
-- Reason: measured on one machine at 2048 by 2048. GPU: 1,000 filled and stroked curved shapes in 17.5 ms a frame, 10,000 in 171 ms, 50,000 in 847 ms. CPU: 125 ms, 703 ms and 2,279 ms. Panning a cached image of the same scene: under 0.1 ms.
+- Reason: measured on one machine at 2048 by 2048. GPU: 1,000 filled and stroked curved shapes in 17.5 ms a frame, 10,000 in 171 ms, 50,000 in 847 ms. CPU: 125 ms, 703 ms and 2,279 ms. Panning a cached image of the same scene: under 0.1 ms. The GPU figures for 10,000 and 50,000 shapes and the cached pan figure were measured only in a hidden browser pane and were not repeated; the 1,000 shape figure repeated at 17.6 ms in a visible pane.
 
 ### 40. Only the behavioural core is checked by VibeStack
 
@@ -295,7 +301,7 @@ Answers change the plan. Questions the master amendment answered are kept with t
 10. **Research.** Answered by the amendment: a first-class capability with evidence, synthesis and traceability (section 10).
 11. **Print depth.** Partly answered: RGB and CMYK workflows where technically feasible. CanvasKit has no CMYK or ICC support, so print needs a color management library. Launch need or later is still open.
 12. **Sign-off default.** Open: confirm decision 16.
-13. **Default panel states on small windows.** New. With all six columns open at 233 px each, the canvas is 453 px wide on a 1440 px window, 741 at 1728 and 933 at 1920. Options are in `WORKSPACE_SPEC.md`. The six-column order is not in question; only which panels start collapsed or narrower on a small window.
+13. **Default panel states on small windows.** New. Computed, not measured: with the explorer, layers, inspector and agent window at 233 px and the tool rail at 55 px, the canvas is 453 px wide on a 1440 px window, 741 at 1728 and 933 at 1920. Options are in `WORKSPACE_SPEC.md`. The six-column order is not in question; only which panels start collapsed or narrower on a small window.
 14. **The local infrastructure audit and the shared repository.** New. `LOCAL_INFRASTRUCTURE_AUDIT.md` describes folders, client folder names and installed tools on Josie's machine. It is kept out of git by default. Say if it should be shared.
 15. **Interface framework.** New. React is assumed (VibeStack's template and the node editor candidate both use it). Confirm before Phase 1.
 16. **Expression syntax.** New. The product's own small language is proposed (decision 29). Is the familiar scripting syntax of other motion tools needed for people who bring expressions with them?

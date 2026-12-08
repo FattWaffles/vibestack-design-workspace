@@ -5,7 +5,7 @@ phase: 14
 depends: cmd.registry
 accept: Shown by unit test on the engine with its own counters and reference graphs.
 verify: Unit test; the Phase 0 probe tests are the model (`experiments/phase0/test/motion.test.ts`).
-intro: The engine is the product's own. The Phase 0 probe ran a small one with 16 node types; that is a probe, not the product engine.
+intro: The engine is the product's own. The Phase 0 probe ran a small one with 15 node types, of which the tests run five; that is a probe, not the product engine.
 ---
 nodeengine.realEvaluation | A real evaluation engine: every node computes | a=Every registered node type has an evaluation function and a fixture graph with reference outputs; the build fails for a node type without them
 nodeengine.typedDataFlow | Typed data flow between sockets | d=nodeengine.realEvaluation | a=Connecting sockets of different types is refused with a message naming both types; conversion happens only through explicit conversion nodes (shown as a probe in Phase 0)

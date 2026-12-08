@@ -98,7 +98,7 @@ The earlier measurements for the four-column arrangement (canvas 919 of 1440, dr
 
 ### What the six columns cost the canvas
 
-With all six open at these widths the fixed parts take 987 px. The canvas is 453 px wide on a 1440 px window, 741 at 1728 and 933 at 1920 (`experiments/phase0/results/layout-probe.json`). That is a proportion problem on a laptop, and no ratio fixes it. `WORKSPACE_SPEC.md`, section 14, puts three options to Josie for which panels start open on a small window, and a proposed minimum window of 987 by 610 with a canvas that never goes under 377. Until she chooses, this file sets the sizes of the panels, not their starting state.
+With all six open at these widths the fixed parts take 987 px. The canvas is 453 px wide on a 1440 px window, 741 at 1728 and 933 at 1920 (calculated from the intended widths, not measured; the layout the probe measured at 1440 had a 100 px inspector and a 586 px canvas, `experiments/phase0/results/layout-probe.json`). That is a proportion problem on a laptop, and no ratio fixes it. `WORKSPACE_SPEC.md`, section 14, puts three options to Josie for which panels start open on a small window, and a proposed minimum window of 987 by 610 with a canvas that never goes under 377. Until she chooses, this file sets the sizes of the panels, not their starting state.
 
 ## 3. Type
 
@@ -144,7 +144,7 @@ Rules:
 
 The proposal: the workspace's tokens live in `packages/design-system/tokens.json` in VibeStack's schema: 22 named colors per theme in `oklch()`, one radius, fonts, shadows, motion durations, text sizes. VibeStack's own check enforces contrast: 4.5 to 1 for text, 3 to 1 for the edge of a control and the focus ring. Values are set with the designer and are not invented here.
 
-This was written as a consequence of decision 13. Decision 40 amends that decision: only the behavioural core of the product is a VibeStack-checked specification, and the interface is built outside VibeStack's lint. Reason: in Phase 0 that lint refused effect hooks, timers, animation frames and literal colors in a canvas component. So keeping the workspace's own tokens in VibeStack's schema is now a choice, kept because the contrast check is useful. Whether VibeStack's token tools run on a package outside a VibeStack-checked workspace is unverified.
+This was written as a consequence of decision 13. Decision 40 replaces that decision: only the behavioural core of the product is a VibeStack-checked specification, and the interface is built outside VibeStack's lint. Reason: in Phase 0 that lint refused effect hooks, timers, animation frames and literal colors in a canvas component. So keeping the workspace's own tokens in VibeStack's schema is now a choice, kept because the contrast check is useful. Whether VibeStack's token tools run on a package outside a VibeStack-checked workspace is unverified.
 
 Additions the schema allows and this interface needs: text sizes `small`, `body`, `subhead`, `heading`; named z layers for canvas, panels, flyouts, menus, dialogs, toasts; motion durations `fast`, `base`, `slow`.
 
@@ -197,8 +197,8 @@ An original set, drawn for this product on one grid: 21 unit frame inside the 34
 - A drag is one undo step.
 - Space pans. Pinch and modifier-scroll zoom to the pointer.
 - Double-click enters a group, a component or text; Escape leaves.
-- Right-click always offers Assign to agent on an object, a layer, a component, a frame, a page, a composition, a node graph or a specification.
-- Collapsing the project explorer never moves, hides or covers the tool rail.
+- Right-click always offers Assign to agent on an object, a layer, a component, a frame, a page, a composition, a node graph, a specification or an entire project.
+- Collapsing the project explorer never hides or covers the tool rail. The rail stays directly right of the explorer or its rail, so its left edge follows the explorer's right edge (233 px open, 34 px collapsed at the starting sizes).
 - A section of the inspector shows only when it applies to the selection. A mixed value across a multi-selection shows as mixed, and typing sets it for all.
 - A value that keyframes, a node graph or an expression decides shows what decides it, beside the field.
 - Nothing an agent proposes appears as real artwork until accepted. Proposals are shown as outlines.
